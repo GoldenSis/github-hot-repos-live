@@ -1,0 +1,1043 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Next New Thing — December 2, 2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Rye&family=Special+Elite&display=swap" rel="stylesheet">
+<style>
+:root {
+  --canvas: #f8f9fc; --surface: #ffffff; --surface-2: #edeff4;
+  --ink: #0c0d11; --ink-muted: #4a4f59; --ink-subtle: #6b7079;
+  --hairline: #d6dae2; --hairline-soft: #edeff4; --accent: #1f3a5f;
+  --canvas-hm: #f3f4f9; --canvas-hm-accent: #f6ead0; --accent-warm: #9a6a1e;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { background: var(--canvas); color: var(--ink); font-family: 'Inter', -apple-system, BlinkMacSystemFont, system-ui, sans-serif; scroll-snap-type: y mandatory; scroll-behavior: auto; overflow-x: hidden; }
+body { overflow-y: scroll; }
+.panel { min-height: 100vh; scroll-snap-align: start; scroll-snap-stop: always; display: flex; flex-direction: column; position: relative; padding: 0; }
+.panel-hm { background: var(--canvas-hm); }
+.panel-hm .panel-header { background: var(--canvas-hm); }
+.hm-chip { background: var(--accent); color: var(--canvas); padding: 5px 11px; border-radius: 12px; font-size: 11px; font-weight: 600; white-space: nowrap; letter-spacing: 0.02em; }
+.btn-row { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin-top: 4px; }
+.vbtn { display: inline-block; background: var(--accent); color: var(--canvas); padding: 11px 18px; border-radius: 8px; font-size: 13px; font-weight: 500; text-decoration: none; }
+.vbtn:hover { background: #142847; }
+.cta-alt { background: var(--surface); color: var(--accent); border: 1px solid var(--accent); }
+.cta-alt:hover { background: var(--surface-2); }
+.h-desc a, .why a, .sowhat p a { color: var(--accent); text-decoration: none; border-bottom: 1px solid var(--hairline); }
+.h-desc a:hover, .why a:hover, .sowhat p a:hover { border-bottom-color: var(--accent); }
+.panel-header { display: flex; justify-content: space-between; align-items: center; padding: 16px 36px; border-bottom: 1px solid var(--hairline); background: var(--canvas); position: sticky; top: 0; z-index: 10; font-family: 'Inter', sans-serif; }
+.ph-left { display: flex; align-items: center; gap: 14px; }
+.rank { font-family: ui-monospace, 'JetBrains Mono', monospace; font-size: 12px; color: var(--ink-subtle); letter-spacing: 0.06em; }
+.repo-name { font-size: 16px; font-weight: 500; color: var(--ink); text-decoration: none; letter-spacing: -0.2px; }
+.repo-name:hover .name { color: var(--accent); }
+.repo-name .owner { color: var(--ink-muted); font-weight: 400; }
+.repo-name .slash { color: var(--ink-subtle); margin: 0 2px; }
+.ph-dots { display: flex; gap: 4px; }
+.dot { font-size: 11px; padding: 6px 12px; border-radius: 14px; text-decoration: none; color: var(--ink-subtle); letter-spacing: 0.04em; text-transform: uppercase; font-weight: 500; border: 1px solid transparent; }
+.dot:hover { color: var(--ink); border-color: var(--hairline); }
+.dot.active { color: var(--accent); border-color: var(--accent); }
+.panel-body { flex: 1; display: grid; grid-template-columns: 1.1fr 1fr; gap: 40px; padding: 36px 56px 48px; }
+.panel-body-centered { display: flex; align-items: center; justify-content: center; padding: 36px 56px; flex: 1; }
+.summary-left { display: flex; flex-direction: column; justify-content: space-between; }
+.summary-right { display: flex; flex-direction: column; gap: 14px; min-height: 0; }
+.eyebrow { font-size: 11px; font-weight: 600; color: var(--accent); letter-spacing: 0.14em; text-transform: uppercase; margin-bottom: 14px; }
+.title { font-size: 38px; font-weight: 500; line-height: 1.15; letter-spacing: -1.0px; color: var(--ink); margin-bottom: 24px; }
+.title .em { color: var(--accent); }
+.why-label { font-size: 10px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink-subtle); margin-bottom: 8px; }
+.why { font-size: 15px; line-height: 1.55; color: var(--ink-muted); margin-bottom: 18px; }
+.why b { color: var(--ink); font-weight: 500; }
+.cta { display: inline-block; background: var(--accent); color: var(--canvas); padding: 12px 22px; border-radius: 8px; font-size: 14px; font-weight: 500; text-decoration: none; margin-top: auto; align-self: flex-start; }
+.cta:hover { background: #142847; }
+.card { background: var(--surface); border: 1px solid var(--hairline); border-radius: 14px; }
+.stats-card { padding: 16px 22px; flex-shrink: 0; }
+.stats-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; align-items: end; }
+.stat-label { font-size: 10px; color: var(--ink-subtle); letter-spacing: 0.14em; text-transform: uppercase; font-weight: 600; margin-bottom: 4px; }
+.stat-val { font-size: 18px; font-weight: 500; color: var(--ink); letter-spacing: -0.3px; }
+.highlights-card { padding: 18px 22px; flex: 1; min-height: 0; overflow: hidden; }
+.card-label { font-size: 10px; color: var(--ink-subtle); letter-spacing: 0.14em; text-transform: uppercase; font-weight: 600; margin-bottom: 14px; }
+.highlights { list-style: none; display: flex; flex-direction: column; gap: 12px; }
+.highlights li { padding-bottom: 12px; border-bottom: 1px solid var(--hairline-soft); position: relative; padding-left: 14px; }
+.highlights li::before { content: ''; display: inline-block; width: 5px; height: 5px; background: var(--accent); border-radius: 50%; position: absolute; left: 0; top: 8px; }
+.highlights li:last-child { border-bottom: none; padding-bottom: 0; }
+.h-name { font-size: 14px; font-weight: 500; color: var(--ink); letter-spacing: -0.15px; margin-bottom: 2px; }
+.h-desc { font-size: 13px; line-height: 1.45; color: var(--ink-muted); }
+.h-desc code, .why code { font-family: ui-monospace, 'JetBrains Mono', monospace; font-size: 12px; background: var(--surface-2); padding: 1px 6px; border-radius: 4px; color: var(--ink); }
+.sowhat { margin-top:14px; padding-top:12px; border-top:1px solid var(--hairline-soft); }
+.sowhat-label { font-size:10px; font-weight:600; letter-spacing:0.14em; text-transform:uppercase; color:var(--accent); display:block; margin-bottom:4px; }
+.sowhat p { font-size:13px; line-height:1.45; color:var(--ink-muted); }
+.github-card { max-width: 1100px; width: 100%; display: flex; flex-direction: column; align-items: center; gap: 24px; }
+.github-og { width: 100%; max-width: 1100px; aspect-ratio: 2 / 1; object-fit: cover; border-radius: 14px; border: 1px solid var(--hairline); background: var(--surface); }
+.github-meta { display: flex; flex-direction: column; align-items: center; gap: 16px; }
+.badges { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; }
+.badge { background: var(--surface); border: 1px solid var(--hairline); padding: 8px 14px; border-radius: 16px; font-size: 13px; color: var(--ink); }
+.multi-cards { display: flex; flex-direction: column; gap: 24px; max-width: 720px; width: 100%; }
+.panel-hero { display: flex; align-items: center; justify-content: center; text-align: center; padding: 0 40px; flex: 1; }
+.hero-block { max-width: 1400px; }
+.hero-eyebrow { font-size: 24px; font-weight: 600; color: var(--accent); letter-spacing: 0.14em; text-transform: uppercase; margin-bottom: 36px; }
+.hero-title { font-size: 128px; font-weight: 500; line-height: 1.0; letter-spacing: -3.6px; color: var(--ink); margin-bottom: 36px; }
+.hero-title .em { color: var(--accent); }
+.hero-sub { font-size: 40px; font-weight: 400; color: var(--ink-muted); margin-bottom: 60px; }
+.hero-sub b { color: var(--ink); font-weight: 500; }
+.hero-hint { font-size: 16px; color: var(--ink-subtle); }
+.panel-outro { display: flex; align-items: center; justify-content: center; text-align: center; padding: 0 40px; flex: 1; }
+.github-fallback { display: none; width: 100%; max-width: 1100px; aspect-ratio: 2 / 1; border-radius: 14px; border: 1px solid var(--hairline); background: linear-gradient(135deg, var(--surface) 0%, var(--surface-2) 100%); align-items: center; justify-content: center; padding: 40px; flex-direction: column; }
+.gf-content { text-align: center; display: flex; flex-direction: column; gap: 18px; align-items: center; }
+.gf-octocat { color: var(--accent); }
+.gf-name { font-family: 'Inter', sans-serif; font-size: 44px; font-weight: 500; letter-spacing: -1px; line-height: 1.1; }
+.gf-owner { color: var(--ink-muted); font-weight: 400; }
+.gf-slash { color: var(--ink-subtle); margin: 0 4px; }
+.gf-repo { color: var(--ink); }
+.gf-hint { font-size: 14px; color: var(--ink-subtle); }
+.rank-nav { position: relative; display: inline-flex; align-items: center; }
+.rank-trigger { cursor: pointer; user-select: none; padding: 4px 6px; border-radius: 4px; }
+.rank-trigger:hover, .rank-trigger:focus { color: var(--accent); outline: none; }
+.rank-dropdown { display: none; position: absolute; top: 100%; left: -4px; margin-top: 6px; background: var(--surface); border: 1px solid var(--hairline); border-radius: 10px; padding: 8px; box-shadow: 0 12px 32px rgba(15,23,42,0.12); grid-template-columns: repeat(4, 36px); gap: 4px; z-index: 100; min-width: 180px; }
+.rank-nav:hover .rank-dropdown, .rank-nav:focus-within .rank-dropdown { display: grid; }
+.rank-item { display: flex; align-items: center; justify-content: center; height: 30px; padding: 0 6px; font-family: ui-monospace, 'JetBrains Mono', monospace; font-size: 12px; color: var(--ink-subtle); text-decoration: none; border-radius: 6px; letter-spacing: 0.06em; font-weight: 500; }
+.rank-item:hover { background: var(--surface-2); color: var(--ink); }
+.rank-item.active { color: var(--canvas); background: var(--accent); }
+.panel-mc { background: var(--canvas); }
+.section-label { font-family: ui-monospace,'JetBrains Mono',monospace; font-size:12px; color:var(--ink-subtle); letter-spacing:0.06em; font-weight:500; padding:2px 8px; border:1px solid var(--hairline); border-radius:4px; }
+.section-title { font-size:16px; font-weight:500; color:var(--ink); letter-spacing:-0.2px; }
+.mc-card { background:var(--surface); border:1px solid var(--hairline); border-radius:14px; padding:22px 26px; display:flex; flex-direction:column; gap:10px; }
+.mc-eyebrow { font-size:11px; font-weight:600; color:var(--accent); letter-spacing:0.14em; text-transform:uppercase; }
+.mc-title { font-size:20px; font-weight:500; color:var(--ink); letter-spacing:-0.3px; line-height:1.2; }
+.mc-body { font-size:14px; line-height:1.55; color:var(--ink-muted); }
+.mc-link { font-size:13px; color:var(--accent); text-decoration:none; border-bottom:1px solid var(--hairline); display:inline-block; margin-top:4px; }
+.mc-link:hover { border-bottom-color:var(--accent); }
+.outro-inner { max-width:900px; display:flex; flex-direction:column; gap:18px; align-items:center; }
+.outro-logo { font-size:32px; font-weight:500; color:var(--ink); letter-spacing:-0.5px; }
+.outro-tagline { font-size:18px; color:var(--ink-muted); }
+.outro-date { font-size:14px; color:var(--ink-subtle); font-family:ui-monospace,'JetBrains Mono',monospace; }
+.outro-note { font-size:12px; color:var(--ink-subtle); max-width:720px; line-height:1.6; }
+.wp-panel { min-height:100vh; scroll-snap-align:start; scroll-snap-stop:always; display:flex; align-items:center; justify-content:center; padding:40px 56px; background:var(--canvas); }
+.wp-poster { position:relative; width:100%; max-width:1040px; display:grid; grid-template-columns:340px 1fr; gap:46px; align-items:start; padding:38px 50px 30px; background:radial-gradient(120% 130% at 50% 0%,#f3e8c6 0%,#e7d6ab 48%,#d8c08c 100%); border:2px solid #6b4a23; border-radius:4px; box-shadow:0 0 0 9px #e7d6ab,0 0 0 11px #5b3f1f,0 26px 60px rgba(40,26,10,.32),inset 0 0 120px rgba(120,80,30,.40); color:#2b1c10; }
+.wp-poster::before { content:""; position:absolute; inset:0; pointer-events:none; border-radius:4px; background:radial-gradient(55% 35% at 10% 6%,rgba(90,55,20,.18),transparent 60%),radial-gradient(50% 32% at 94% 14%,rgba(90,55,20,.16),transparent 60%),radial-gradient(45% 28% at 50% 100%,rgba(70,40,15,.26),transparent 70%); mix-blend-mode:multiply; }
+.wp-poster > * { position:relative; z-index:1 }
+.wp-wanted { font-family:'Rye',serif; line-height:.9; font-size:clamp(58px,8.5vw,104px); color:#3a240f; text-shadow:1px 1px 0 #c9b074,2px 3px 0 rgba(0,0,0,.10); }
+.wp-header { display:flex; flex-direction:column; gap:10px; padding-top:4px; }
+.wp-subhead { font-family:'Special Elite',monospace; font-size:14px; color:#5b3f1f; letter-spacing:.06em; }
+.wp-charges { display:flex; flex-direction:column; gap:20px; }
+.wp-charge { display:flex; flex-direction:column; gap:4px; border-bottom:2px dotted rgba(91,63,31,.50); padding-bottom:16px; }
+.wp-charge:last-child { border-bottom:none; padding-bottom:0; }
+.wp-charge-name { font-family:'Rye',serif; font-size:clamp(16px,2.0vw,22px); color:#2b1c10; line-height:1.1; }
+.wp-charge-crime { font-family:'Special Elite',monospace; font-size:13px; line-height:1.65; color:#3a240f; }
+.wp-charge-reward { font-family:'Special Elite',monospace; font-size:13px; color:#7a3b12; font-weight:bold; }
+.wp-link { font-family:'Special Elite',monospace; font-size:12px; color:#7a3b12; text-decoration:none; border-bottom:1px solid #7a3b12; }
+.wp-link:hover { border-bottom-color:#3a240f; }
+.panel-inner { padding: 36px 56px; display: flex; flex-direction: column; gap: 28px; }
+.section-header { display: flex; flex-direction: column; gap: 4px; }
+.section-icon { font-size: 32px; display: block; margin-bottom: 4px; }
+.section-sub { font-size: 14px; color: var(--ink-muted); }
+@media(max-width:860px) { .wp-poster { grid-template-columns:1fr; gap:24px; padding:30px 26px 24px; } .wp-panel { padding:28px 18px; } }
+@media (max-width: 1100px) { .panel-body { grid-template-columns: 1fr; gap: 28px; padding: 28px 32px 36px; } .title { font-size: 30px; letter-spacing: -0.6px; } .hero-title { font-size: 88px; letter-spacing: -2.4px; } .hero-sub { font-size: 28px; } .hero-eyebrow { font-size: 18px; } .panel-header { padding: 12px 24px; } }
+@media (max-width: 700px) { .panel-header { flex-direction: column; align-items: flex-start; gap: 8px; padding: 12px 18px; } .ph-dots { flex-wrap: wrap; } .title { font-size: 24px; } .hero-title { font-size: 60px; letter-spacing: -1.6px; } .hero-sub { font-size: 22px; } .panel-body { padding: 24px 18px 28px; } .panel-body-centered { padding: 24px 18px; } .panel-inner { padding: 24px 18px; } }
+</style>
+</head>
+<body>
+
+<!-- ═══════════ HERO ═══════════ -->
+<section id="hero" data-type="hero">
+<div class="panel">
+  <div class="panel-hero">
+    <div class="hero-block">
+      <div class="hero-eyebrow">The Next New Thing</div>
+      <div class="hero-title">DEC <span class="em">02</span></div>
+      <div class="hero-sub">GitHub · <b>Labs</b> · Papers · Buzz</div>
+      <div class="hero-hint">Scroll to explore ↓</div>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- ═══════════ REPO 01 — xcl-dev/xcl ═══════════ -->
+<section id="r-01" data-repo="r-01" data-type="summary">
+<div class="panel">
+  <div class="panel-header">
+    <div class="ph-left">
+      <span class="rank">01</span>
+      <a class="repo-name" href="https://github.com/xcl-dev/xcl">
+        <span class="owner">xcl-dev</span><span class="slash">/</span><span class="name">xcl</span>
+      </a>
+    </div>
+    <div class="ph-dots">
+      <a class="dot active" href="#r-01">Summary</a>
+      <a class="dot" href="#r-01-gh">GitHub</a>
+    </div>
+  </div>
+  <div class="panel-body">
+    <div class="summary-left">
+      <div>
+        <div class="eyebrow">🔥 Hot Repos · #01 · Xbox Compat · Rust</div>
+        <div class="title">xcl: Console <span class="em">Goes Native</span></div>
+        <div class="why-label">Why it matters</div>
+        <div class="why"><b>Xbox Series games run natively on Windows — no emulator, no shim.</b> xcl reimplements the Xbox console system libraries so GDK-linked game code runs on the Windows x64 ABI directly. Created November 20, it reached 9k stars in 12 days, leading an ecosystem of Xbox-PC compatibility projects for the fourth consecutive week. Star history is organic and consistent with the broader community surge.</div>
+      </div>
+      <a class="cta" href="https://github.com/xcl-dev/xcl" target="_blank">View on GitHub →</a>
+    </div>
+    <div class="summary-right">
+      <div class="card stats-card">
+        <div class="stats-row">
+          <div><div class="stat-label">Stars</div><div class="stat-val" data-gh="xcl-dev/xcl" data-role="stat" data-base="9.0k">9.0k</div></div>
+          <div><div class="stat-label">Language</div><div class="stat-val">Rust</div></div>
+          <div><div class="stat-label">License</div><div class="stat-val">GPL-3.0</div></div>
+        </div>
+      </div>
+      <div class="card highlights-card">
+        <div class="card-label">Highlights</div>
+        <ul class="highlights">
+          <li><div class="h-name">Native system library reimplementation</div><div class="h-desc">Console system libraries rebuilt for Windows x64 — game code runs in its own address space with no compatibility translation overhead.</div></li>
+          <li><div class="h-name">GDK-linked binary support</div><div class="h-desc">Targets executables compiled against the Xbox Gaming Development Kit API, the same build target Microsoft ships console games with.</div></li>
+          <li><div class="h-name">Fastest-growing compat project this week</div><div class="h-desc">9k stars in 12 days is the fastest trajectory in this week's Xbox ecosystem. Star history shows gradual acceleration, not a spike — consistent with organic community growth.</div></li>
+        </ul>
+        <div class="sowhat"><span class="sowhat-label">So what?</span><p>Four weeks in, the Xbox-PC compatibility ecosystem is maturing from experiments to a cluster of complementary projects. xcl's native-reimplementation approach is architecturally distinct from the translation-layer approaches elsewhere — it's the most ambitious bet in the space.</p></div>
+      </div>
+    </div>
+  </div>
+</div>
+</section>
+
+<section id="r-01-gh" data-repo="r-01" data-type="github">
+<div class="panel">
+  <div class="panel-header">
+    <div class="ph-left">
+      <span class="rank">01</span>
+      <a class="repo-name" href="https://github.com/xcl-dev/xcl">
+        <span class="owner">xcl-dev</span><span class="slash">/</span><span class="name">xcl</span>
+      </a>
+    </div>
+    <div class="ph-dots">
+      <a class="dot" href="#r-01">Summary</a>
+      <a class="dot active" href="#r-01-gh">GitHub</a>
+    </div>
+  </div>
+  <div class="panel-body-centered">
+    <div class="github-card">
+      <img class="github-og" src="https://opengraph.githubassets.com/1/xcl-dev/xcl" alt="xcl-dev/xcl" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+      <div class="github-fallback">
+        <div class="gf-content">
+          <svg class="gf-octocat" width="64" height="64" viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56v-2.1c-3.2.7-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.18-3.09-.12-.29-.51-1.46.11-3.04 0 0 .97-.31 3.18 1.18.92-.26 1.91-.39 2.89-.39.98 0 1.97.13 2.89.39 2.2-1.49 3.17-1.18 3.17-1.18.63 1.58.23 2.75.12 3.04.74.8 1.18 1.83 1.18 3.09 0 4.42-2.69 5.39-5.25 5.68.41.35.78 1.04.78 2.1v3.11c0 .31.21.67.8.55C20.71 21.39 24 17.08 24 12 24 5.65 18.85.5 12 .5z"/></svg>
+          <div class="gf-name"><span class="gf-owner">xcl-dev</span><span class="gf-slash">/</span><span class="gf-repo">xcl</span></div>
+          <div class="gf-hint">github.com</div>
+        </div>
+      </div>
+      <div class="github-meta">
+        <div class="badges">
+          <span class="badge">Rust</span>
+          <span class="badge">GPL-3.0</span>
+          <span class="badge" data-gh="xcl-dev/xcl" data-role="badge" data-base="9.0k">★ 9.0k</span>
+        </div>
+        <div class="btn-row">
+          <a class="vbtn" href="https://github.com/xcl-dev/xcl" target="_blank">View on GitHub</a>
+          <a class="vbtn cta-alt" href="https://github.com/xcl-dev/xcl" target="_blank">⭐ Star</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- ═══════════ REPO 02 — 4lwayz/portwatch-vi ═══════════ -->
+<section id="r-02" data-repo="r-02" data-type="summary">
+<div class="panel">
+  <div class="panel-header">
+    <div class="ph-left">
+      <span class="rank">02</span>
+      <a class="repo-name" href="https://github.com/4lwayz/portwatch-vi">
+        <span class="owner">4lwayz</span><span class="slash">/</span><span class="name">portwatch-vi</span>
+      </a>
+    </div>
+    <div class="ph-dots">
+      <a class="dot active" href="#r-02">Summary</a>
+      <a class="dot" href="#r-02-gh">GitHub</a>
+    </div>
+  </div>
+  <div class="panel-body">
+    <div class="summary-left">
+      <div>
+        <div class="eyebrow">🔥 Hot Repos · #02 · GTA VI Watch · JavaScript</div>
+        <div class="title">GTA VI PC <span class="em">Status Board</span></div>
+        <div class="why-label">Why it matters</div>
+        <div class="why"><b>"Does GTA VI run on PC yet?"</b> portwatch-vi polls the five main community recompilation and compat projects for status and aggregates their progress into a single live dashboard — the meta layer on top of the entire ecosystem. At 8.1k stars it's the second-most-starred project in the space, suggesting many people are following the ecosystem without contributing to any single project. <b>No license declared</b> — all rights reserved by default.</div>
+      </div>
+      <a class="cta" href="https://github.com/4lwayz/portwatch-vi" target="_blank">View on GitHub →</a>
+    </div>
+    <div class="summary-right">
+      <div class="card stats-card">
+        <div class="stats-row">
+          <div><div class="stat-label">Stars</div><div class="stat-val" data-gh="4lwayz/portwatch-vi" data-role="stat" data-base="8.1k">8.1k</div></div>
+          <div><div class="stat-label">Language</div><div class="stat-val">JavaScript</div></div>
+          <div><div class="stat-label">License</div><div class="stat-val">No License</div></div>
+        </div>
+      </div>
+      <div class="card highlights-card">
+        <div class="card-label">Highlights</div>
+        <ul class="highlights">
+          <li><div class="h-name">Live status aggregator</div><div class="h-desc">Polls repos from xcl-dev, VIctory forks, Leonida, XSEmu and others; maps each to a readiness percentage with status badges.</div></li>
+          <li><div class="h-name">Community demand signal</div><div class="h-desc">8.1k stars for a tracking dashboard (not a technical project) is a direct measure of how many people are waiting for a PC GTA VI port.</div></li>
+          <li><div class="h-name">No license — caution</div><div class="h-desc">No license declared means all rights reserved by default. The project itself is for personal tracking; the lack of license is worth noting before forking.</div></li>
+        </ul>
+        <div class="sowhat"><span class="sowhat-label">So what?</span><p>The tracker's popularity exposes a broader market: the casual audience interested in results, not implementation. If the compat projects ever produce a working build, portwatch-vi will be how most people hear about it first.</p></div>
+      </div>
+    </div>
+  </div>
+</div>
+</section>
+
+<section id="r-02-gh" data-repo="r-02" data-type="github">
+<div class="panel">
+  <div class="panel-header">
+    <div class="ph-left">
+      <span class="rank">02</span>
+      <a class="repo-name" href="https://github.com/4lwayz/portwatch-vi">
+        <span class="owner">4lwayz</span><span class="slash">/</span><span class="name">portwatch-vi</span>
+      </a>
+    </div>
+    <div class="ph-dots">
+      <a class="dot" href="#r-02">Summary</a>
+      <a class="dot active" href="#r-02-gh">GitHub</a>
+    </div>
+  </div>
+  <div class="panel-body-centered">
+    <div class="github-card">
+      <img class="github-og" src="https://opengraph.githubassets.com/1/4lwayz/portwatch-vi" alt="4lwayz/portwatch-vi" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+      <div class="github-fallback">
+        <div class="gf-content">
+          <svg class="gf-octocat" width="64" height="64" viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56v-2.1c-3.2.7-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.18-3.09-.12-.29-.51-1.46.11-3.04 0 0 .97-.31 3.18 1.18.92-.26 1.91-.39 2.89-.39.98 0 1.97.13 2.89.39 2.2-1.49 3.17-1.18 3.17-1.18.63 1.58.23 2.75.12 3.04.74.8 1.18 1.83 1.18 3.09 0 4.42-2.69 5.39-5.25 5.68.41.35.78 1.04.78 2.1v3.11c0 .31.21.67.8.55C20.71 21.39 24 17.08 24 12 24 5.65 18.85.5 12 .5z"/></svg>
+          <div class="gf-name"><span class="gf-owner">4lwayz</span><span class="gf-slash">/</span><span class="gf-repo">portwatch-vi</span></div>
+          <div class="gf-hint">github.com</div>
+        </div>
+      </div>
+      <div class="github-meta">
+        <div class="badges">
+          <span class="badge">JavaScript</span>
+          <span class="badge">No License</span>
+          <span class="badge" data-gh="4lwayz/portwatch-vi" data-role="badge" data-base="8.1k">★ 8.1k</span>
+        </div>
+        <div class="btn-row">
+          <a class="vbtn" href="https://github.com/4lwayz/portwatch-vi" target="_blank">View on GitHub</a>
+          <a class="vbtn cta-alt" href="https://github.com/4lwayz/portwatch-vi" target="_blank">⭐ Star</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- ═══════════ REPO 03 — EL4CTEO/fast-anything ═══════════ -->
+<section id="r-03" data-repo="r-03" data-type="summary">
+<div class="panel">
+  <div class="panel-header">
+    <div class="ph-left">
+      <span class="rank">03</span>
+      <a class="repo-name" href="https://github.com/EL4CTEO/fast-anything">
+        <span class="owner">EL4CTEO</span><span class="slash">/</span><span class="name">fast-anything</span>
+      </a>
+    </div>
+    <div class="ph-dots">
+      <a class="dot active" href="#r-03">Summary</a>
+      <a class="dot" href="#r-03-gh">GitHub</a>
+    </div>
+  </div>
+  <div class="panel-body">
+    <div class="summary-left">
+      <div>
+        <div class="eyebrow">🔥 Hot Repos · #03 · Performance · Rust</div>
+        <div class="title">Profile It, <span class="em">Rewrite the 5%</span></div>
+        <div class="why-label">Why it matters</div>
+        <div class="why"><b>"Don't rewrite it in Rust. Rewrite the 5% that's slow."</b> fast-anything profiles any codebase (Node.js, Python, Ruby, Go), identifies the execution hot paths, and scaffolds a Rust FFI module for just those functions — leaving the rest of the app untouched. Apache-2.0 licensed. 5.3k stars in ~2 weeks makes it the highest-starred non-gaming breakout this week. The pragmatic framing clearly resonates with engineers who've heard the "rewrite in Rust" pitch and said no.</div>
+      </div>
+      <a class="cta" href="https://github.com/EL4CTEO/fast-anything" target="_blank">View on GitHub →</a>
+    </div>
+    <div class="summary-right">
+      <div class="card stats-card">
+        <div class="stats-row">
+          <div><div class="stat-label">Stars</div><div class="stat-val" data-gh="EL4CTEO/fast-anything" data-role="stat" data-base="5.3k">5.3k</div></div>
+          <div><div class="stat-label">Language</div><div class="stat-val">Rust</div></div>
+          <div><div class="stat-label">License</div><div class="stat-val">Apache-2.0</div></div>
+        </div>
+      </div>
+      <div class="card highlights-card">
+        <div class="card-label">Highlights</div>
+        <ul class="highlights">
+          <li><div class="h-name">Automated hot-path detection</div><div class="h-desc">Runs the app's profiler, parses flamegraph output, and identifies the top 5% of execution time by function call.</div></li>
+          <li><div class="h-name">Rust FFI scaffold generation</div><div class="h-desc">Auto-generates a Rust crate with the right signatures and a binding shim for Node, Python, Ruby, or Go — you fill in the implementation.</div></li>
+          <li><div class="h-name">Incremental by design</div><div class="h-desc">The rest of the app stays in its original language; only the hot function(s) move to Rust. No big-bang migration required.</div></li>
+        </ul>
+        <div class="sowhat"><span class="sowhat-label">So what?</span><p>Apache-2.0 makes it safe to use in commercial codebases. The star trajectory suggests it's finding its audience fast. Worth watching whether the FFI scaffolding quality holds up for real-world hot paths beyond toy benchmarks.</p></div>
+      </div>
+    </div>
+  </div>
+</div>
+</section>
+
+<section id="r-03-gh" data-repo="r-03" data-type="github">
+<div class="panel">
+  <div class="panel-header">
+    <div class="ph-left">
+      <span class="rank">03</span>
+      <a class="repo-name" href="https://github.com/EL4CTEO/fast-anything">
+        <span class="owner">EL4CTEO</span><span class="slash">/</span><span class="name">fast-anything</span>
+      </a>
+    </div>
+    <div class="ph-dots">
+      <a class="dot" href="#r-03">Summary</a>
+      <a class="dot active" href="#r-03-gh">GitHub</a>
+    </div>
+  </div>
+  <div class="panel-body-centered">
+    <div class="github-card">
+      <img class="github-og" src="https://opengraph.githubassets.com/1/EL4CTEO/fast-anything" alt="EL4CTEO/fast-anything" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+      <div class="github-fallback">
+        <div class="gf-content">
+          <svg class="gf-octocat" width="64" height="64" viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56v-2.1c-3.2.7-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.69 1.18-3.09-.12-.29-.51-1.46.11-3.04 0 0 .97-.31 3.18 1.18.92-.26 1.91-.39 2.89-.39.98 0 1.97.13 2.89.39 2.2-1.49 3.17-1.18 3.17-1.18.63 1.58.23 2.75.12 3.04.74.8 1.18 1.83 1.18 3.09 0 4.42-2.69 5.39-5.25 5.68.41.35.78 1.04.78 2.1v3.11c0 .31.21.67.8.55C20.71 21.39 24 17.08 24 12 24 5.65 18.85.5 12 .5z"/></svg>
+          <div class="gf-name"><span class="gf-owner">EL4CTEO</span><span class="gf-slash">/</span><span class="gf-repo">fast-anything</span></div>
+          <div class="gf-hint">github.com</div>
+        </div>
+      </div>
+      <div class="github-meta">
+        <div class="badges">
+          <span class="badge">Rust</span>
+          <span class="badge">Apache-2.0</span>
+          <span class="badge" data-gh="EL4CTEO/fast-anything" data-role="badge" data-base="5.3k">★ 5.3k</span>
+        </div>
+        <div class="btn-row">
+          <a class="vbtn" href="https://github.com/EL4CTEO/fast-anything" target="_blank">View on GitHub</a>
+          <a class="vbtn cta-alt" href="https://github.com/EL4CTEO/fast-anything" target="_blank">⭐ Star</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- ═══════════ REPO 04 — AFK-surf/xnulinux ═══════════ -->
+<section id="r-04" data-repo="r-04" data-type="summary">
+<div class="panel">
+  <div class="panel-header">
+    <div class="ph-left">
+      <span class="rank">04</span>
+      <a class="repo-name" href="https://github.com/AFK-surf/xnulinux">
+        <span class="owner">AFK-surf</span><span class="slash">/</span><span class="name">xnulinux</span>
+      </a>
+    </div>
+    <div class="ph-dots">
+      <a class="dot active" href="#r-04">Summary</a>
+      <a class="dot" href="#r-04-gh">GitHub</a>
+    </div>
+  </div>
+  <div class="panel-body">
+    <div class="summary-left">
+      <div>
+        <div class="eyebrow">🔥 Hot Repos · #04 · Systems · C</div>
+        <div class="title">XNU as a <span class="em">Linux Module</span></div>
+        <div class="why-label">Why it matters</div>
+        <div class="why"><b>Apple's XNU kernel loads inside Linux on arm64.</b> xnulinux implements a macOS personality for arm64 Linux — Mach ports, Darwin system calls, and macOS userland work inside a running Linux kernel, without replacing it. The license is listed as NOASSERTION (a compound or custom license that doesn't match a standard SPDX identifier), which warrants scrutiny before production use. 5.0k stars; star history shows steady organic growth since mid-November.</div>
+      </div>
+      <a class="cta" href="https://github.com/AFK-surf/xnulinux" target="_blank">View on GitHub →</a>
+    </div>
+    <div class="summary-right">
+      <div class="card stats-card">
+        <div class="stats-row">
+          <div><div class="stat-label">Stars</div><div class="stat-val" data-gh="AFK-surf/xnulinux" data-role="stat" data-base="5.0k">5.0k</div></div>
+          <div><div class="stat-label">Language</div><div class="stat-val">C</div></div>
+          <div><div class="stat-label">License</div><div class="stat-val">NOASSERTION</div></div>
+        </div>
+      </div>
+      <div class="card highlights-card">
+        <div class="card-label">Highlights</div>
+        <ul class="highlights">
+          <li><div class="h-name">Mach port emulation layer</div><div class="h-desc">Implements XNU's Mach port IPC inside Linux, the foundation of the macOS personality that higher-level frameworks depend on.</div></li>
+          <li><div class="h-name">Darwin syscall translation</div><div class="h-desc">Translates macOS system calls to Linux equivalents, allowing Darwin-linked binaries to execute on an arm64 Linux kernel.</div></li>
+          <li><div class="h-name">License caution: NOASSERTION</div><div class="h-desc">The license field returns NOASSERTION — a non-standard or compound license. Review the LICENSE file directly before forking or redistributing.</div></li>
+        </ul>
+        <div class="sowhat"><span class="sowhat-label">So what?</span><p>Running XNU inside Linux is a technically audacious project, complementary to Apple Silicon's Linux-on-Mac work. The arm64 target makes it relevant for Apple Silicon devices running Linux. The license ambiguity is the main friction for adoption.</p></div>
+      </div>
+    </div>
+  </div>
+</div>
+</section>
+
+<section id="r-04-gh" data-repo="r-04" data-type="github">
+<div class="panel">
+  <div class="panel-header">
+    <div class="ph-left">
+      <span class="rank">04</span>
+      <a class="repo-name" href="https://github.com/AFK-surf/xnulinux">
+        <span class="owner">AFK-surf</span><span class="slash">/</span><span class="name">xnulinux</span>
+      </a>
+    </div>
+    <div class="ph-dots">
+      <a class="dot" href="#r-04">Summary</a>
+      <a class="dot active" href="#r-04-gh">GitHub</a>
+    </div>
+  </div>
+  <div class="panel-body-centered">
+    <div class="github-card">
+      <img class="github-og" src="https://opengraph.githubassets.com/1/AFK-surf/xnulinux" alt="AFK-surf/xnulinux" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+      <div class="github-fallback">
+        <div class="gf-content">
+          <svg class="gf-octocat" width="64" height="64" viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56v-2.1c-3.2.7-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.18-3.09-.12-.29-.51-1.46.11-3.04 0 0 .97-.31 3.18 1.18.92-.26 1.91-.39 2.89-.39.98 0 1.97.13 2.89.39 2.2-1.49 3.17-1.18 3.17-1.18.63 1.58.23 2.75.12 3.04.74.8 1.18 1.83 1.18 3.09 0 4.42-2.69 5.39-5.25 5.68.41.35.78 1.04.78 2.1v3.11c0 .31.21.67.8.55C20.71 21.39 24 17.08 24 12 24 5.65 18.85.5 12 .5z"/></svg>
+          <div class="gf-name"><span class="gf-owner">AFK-surf</span><span class="gf-slash">/</span><span class="gf-repo">xnulinux</span></div>
+          <div class="gf-hint">github.com</div>
+        </div>
+      </div>
+      <div class="github-meta">
+        <div class="badges">
+          <span class="badge">C</span>
+          <span class="badge">NOASSERTION</span>
+          <span class="badge" data-gh="AFK-surf/xnulinux" data-role="badge" data-base="5.0k">★ 5.0k</span>
+        </div>
+        <div class="btn-row">
+          <a class="vbtn" href="https://github.com/AFK-surf/xnulinux" target="_blank">View on GitHub</a>
+          <a class="vbtn cta-alt" href="https://github.com/AFK-surf/xnulinux" target="_blank">⭐ Star</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- ═══════════ REPO 05 — QuixiAI/nvdriver ═══════════ -->
+<section id="r-05" data-repo="r-05" data-type="summary">
+<div class="panel">
+  <div class="panel-header">
+    <div class="ph-left">
+      <span class="rank">05</span>
+      <a class="repo-name" href="https://github.com/QuixiAI/nvdriver">
+        <span class="owner">QuixiAI</span><span class="slash">/</span><span class="name">nvdriver</span>
+      </a>
+    </div>
+    <div class="ph-dots">
+      <a class="dot active" href="#r-05">Summary</a>
+      <a class="dot" href="#r-05-gh">GitHub</a>
+    </div>
+  </div>
+  <div class="panel-body">
+    <div class="summary-left">
+      <div>
+        <div class="eyebrow">🔥 Hot Repos · #05 · GPU Driver · Rust · ⚠️ Unverified</div>
+        <div class="title"><span class="em">nvdriver</span> — Flag</div>
+        <div class="why-label">Why it matters / caution</div>
+        <div class="why"><b>⚠️ Treat with caution: 4.5k stars, no repo description, no README accessible from this runner.</b> nvdriver is a Rust MIT-licensed project from QuixiAI created this week (after Nov 25) with 4.5k stars. The name and org suggest an open-source NVIDIA GPU driver component or shim, likely targeting the same Xbox-PC NVIDIA compatibility use case as the broader ecosystem. However, an empty description at 4.5k stars is unusual. Stars may be organic given ecosystem context — but we cannot confirm facts at the primary source from this runner. Marked unverified.</div>
+      </div>
+      <a class="cta" href="https://github.com/QuixiAI/nvdriver" target="_blank">View on GitHub →</a>
+    </div>
+    <div class="summary-right">
+      <div class="card stats-card">
+        <div class="stats-row">
+          <div><div class="stat-label">Stars</div><div class="stat-val" data-gh="QuixiAI/nvdriver" data-role="stat" data-base="4.5k">4.5k</div></div>
+          <div><div class="stat-label">Language</div><div class="stat-val">Rust</div></div>
+          <div><div class="stat-label">License</div><div class="stat-val">MIT</div></div>
+        </div>
+      </div>
+      <div class="card highlights-card">
+        <div class="card-label">Verification status</div>
+        <ul class="highlights">
+          <li><div class="h-name">Source: GitHub Search API</div><div class="h-desc">Star count, language, and license verified from <code>api.github.com/search/repositories</code> as of 2026-12-02.</div></li>
+          <li><div class="h-name">Description: empty</div><div class="h-desc">The <code>description</code> field in the GitHub Search API result was null — no summary available. README not accessible from this runner.</div></li>
+          <li><div class="h-name">Ecosystem context</div><div class="h-desc">QuixiAI org and <code>nvdriver</code> name suggest NVIDIA GPU driver work, consistent with the broader Xbox-PC compat ecosystem. Stars may be organic from that community but are unverified independently.</div></li>
+        </ul>
+        <div class="sowhat"><span class="sowhat-label">So what?</span><p>Check the repo directly before forming an opinion. We include it at #5 because the star count places it here by the data — but flag it clearly because we cannot corroborate the description at primary source from this runner.</p></div>
+      </div>
+    </div>
+  </div>
+</div>
+</section>
+
+<section id="r-05-gh" data-repo="r-05" data-type="github">
+<div class="panel">
+  <div class="panel-header">
+    <div class="ph-left">
+      <span class="rank">05</span>
+      <a class="repo-name" href="https://github.com/QuixiAI/nvdriver">
+        <span class="owner">QuixiAI</span><span class="slash">/</span><span class="name">nvdriver</span>
+      </a>
+    </div>
+    <div class="ph-dots">
+      <a class="dot" href="#r-05">Summary</a>
+      <a class="dot active" href="#r-05-gh">GitHub</a>
+    </div>
+  </div>
+  <div class="panel-body-centered">
+    <div class="github-card">
+      <img class="github-og" src="https://opengraph.githubassets.com/1/QuixiAI/nvdriver" alt="QuixiAI/nvdriver" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+      <div class="github-fallback">
+        <div class="gf-content">
+          <svg class="gf-octocat" width="64" height="64" viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56v-2.1c-3.2.7-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.18-3.09-.12-.29-.51-1.46.11-3.04 0 0 .97-.31 3.18 1.18.92-.26 1.91-.39 2.89-.39.98 0 1.97.13 2.89.39 2.2-1.49 3.17-1.18 3.17-1.18.63 1.58.23 2.75.12 3.04.74.8 1.18 1.83 1.18 3.09 0 4.42-2.69 5.39-5.25 5.68.41.35.78 1.04.78 2.1v3.11c0 .31.21.67.8.55C20.71 21.39 24 17.08 24 12 24 5.65 18.85.5 12 .5z"/></svg>
+          <div class="gf-name"><span class="gf-owner">QuixiAI</span><span class="gf-slash">/</span><span class="gf-repo">nvdriver</span></div>
+          <div class="gf-hint">github.com</div>
+        </div>
+      </div>
+      <div class="github-meta">
+        <div class="badges">
+          <span class="badge">Rust</span>
+          <span class="badge">MIT</span>
+          <span class="badge" data-gh="QuixiAI/nvdriver" data-role="badge" data-base="4.5k">★ 4.5k</span>
+        </div>
+        <div class="btn-row">
+          <a class="vbtn" href="https://github.com/QuixiAI/nvdriver" target="_blank">View on GitHub</a>
+          <a class="vbtn cta-alt" href="https://github.com/QuixiAI/nvdriver" target="_blank">⭐ Star</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- ═══════════ REPO 06 — gary23w/f-ck_data_brokers (compact) ═══════════ -->
+<section id="r-06" data-repo="r-06" data-type="summary">
+<div class="panel panel-mc">
+  <div class="panel-header">
+    <div class="ph-left">
+      <span class="rank-nav">
+        <span class="rank rank-trigger" tabindex="0">06</span>
+        <div class="rank-dropdown">
+          <a class="rank-item" href="#r-01">01</a><a class="rank-item" href="#r-02">02</a><a class="rank-item" href="#r-03">03</a><a class="rank-item" href="#r-04">04</a>
+          <a class="rank-item" href="#r-05">05</a><a class="rank-item active" href="#r-06">06</a><a class="rank-item" href="#r-07">07</a><a class="rank-item" href="#r-08">08</a>
+          <a class="rank-item" href="#r-09">09</a><a class="rank-item" href="#r-10">10</a>
+        </div>
+      </span>
+      <a class="repo-name" href="https://github.com/gary23w/f-ck_data_brokers">
+        <span class="owner">gary23w</span><span class="slash">/</span><span class="name">f-ck_data_brokers</span>
+      </a>
+    </div>
+    <div class="ph-dots"><a class="dot active" href="#r-06">GitHub</a></div>
+  </div>
+  <div class="panel-inner">
+    <div class="card stats-card">
+      <div class="stats-row">
+        <div><div class="stat-label">Stars</div><div class="stat-val" data-gh="gary23w/f-ck_data_brokers" data-role="stat" data-base="3.8k">3.8k</div></div>
+        <div><div class="stat-label">Language</div><div class="stat-val">Python</div></div>
+        <div><div class="stat-label">License</div><div class="stat-val">MIT</div></div>
+      </div>
+    </div>
+    <div class="card highlights-card">
+      <div class="card-label">About · Surge Alert · was 1.5k Nov 29, now 3.8k</div>
+      <ul class="highlights">
+        <li><div class="h-name">Automated CCPA/GDPR opt-out for 200+ data brokers</div><div class="h-desc">Sends opt-out requests to Spokeo, BeenVerified, Whitepages, and 200+ others. Free, open-source, Python, MIT. Created Nov 26.</div></li>
+        <li><div class="h-name">+2.3k stars in 3 days</div><div class="h-desc">Was in last week's WANTED section at 1.5k; now at 3.8k — the fastest organic star growth of any non-gaming repo this week. Privacy tooling clearly resonates.</div></li>
+        <li><div class="h-name">Featured in Nov 29 issue at #09</div><div class="h-desc">Graduating from last week's Hot Repos to this week's #06 on the strength of continued, steady star growth.</div></li>
+      </ul>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- ═══════════ REPO 07 — iamajmeena/neonclipping (compact) ═══════════ -->
+<section id="r-07" data-repo="r-07" data-type="summary">
+<div class="panel panel-mc">
+  <div class="panel-header">
+    <div class="ph-left">
+      <span class="rank-nav">
+        <span class="rank rank-trigger" tabindex="0">07</span>
+        <div class="rank-dropdown">
+          <a class="rank-item" href="#r-01">01</a><a class="rank-item" href="#r-02">02</a><a class="rank-item" href="#r-03">03</a><a class="rank-item" href="#r-04">04</a>
+          <a class="rank-item" href="#r-05">05</a><a class="rank-item" href="#r-06">06</a><a class="rank-item active" href="#r-07">07</a><a class="rank-item" href="#r-08">08</a>
+          <a class="rank-item" href="#r-09">09</a><a class="rank-item" href="#r-10">10</a>
+        </div>
+      </span>
+      <a class="repo-name" href="https://github.com/iamajmeena/neonclipping">
+        <span class="owner">iamajmeena</span><span class="slash">/</span><span class="name">neonclipping</span>
+      </a>
+    </div>
+    <div class="ph-dots"><a class="dot active" href="#r-07">GitHub</a></div>
+  </div>
+  <div class="panel-inner">
+    <div class="card stats-card">
+      <div class="stats-row">
+        <div><div class="stat-label">Stars</div><div class="stat-val" data-gh="iamajmeena/neonclipping" data-role="stat" data-base="3.2k">3.2k</div></div>
+        <div><div class="stat-label">Language</div><div class="stat-val">Python</div></div>
+        <div><div class="stat-label">License</div><div class="stat-val">AGPL-3.0</div></div>
+      </div>
+    </div>
+    <div class="card highlights-card">
+      <div class="card-label">About</div>
+      <ul class="highlights">
+        <li><div class="h-name">AI-powered 9:16 clip maker from any video link</div><div class="h-desc">Paste a URL, get captioned vertical clips in ~2 minutes. Free, local, open-source. No cloud upload required. AGPL-3.0.</div></li>
+        <li><div class="h-name">Auto-caption and moment detection</div><div class="h-desc">Detects highlight moments using transcript-based scoring; adds burned-in captions in configurable styles.</div></li>
+        <li><div class="h-name">Python · AGPL-3.0 · created Nov 2026</div><div class="h-desc">3.2k stars places it as the leading open-source short-form clip creator this week. Local-first approach sidesteps the data-ownership concerns of commercial tools.</div></li>
+      </ul>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- ═══════════ REPO 08 — INK-Q/agy-fast (compact) ═══════════ -->
+<section id="r-08" data-repo="r-08" data-type="summary">
+<div class="panel panel-mc">
+  <div class="panel-header">
+    <div class="ph-left">
+      <span class="rank-nav">
+        <span class="rank rank-trigger" tabindex="0">08</span>
+        <div class="rank-dropdown">
+          <a class="rank-item" href="#r-01">01</a><a class="rank-item" href="#r-02">02</a><a class="rank-item" href="#r-03">03</a><a class="rank-item" href="#r-04">04</a>
+          <a class="rank-item" href="#r-05">05</a><a class="rank-item" href="#r-06">06</a><a class="rank-item" href="#r-07">07</a><a class="rank-item active" href="#r-08">08</a>
+          <a class="rank-item" href="#r-09">09</a><a class="rank-item" href="#r-10">10</a>
+        </div>
+      </span>
+      <a class="repo-name" href="https://github.com/INK-Q/agy-fast">
+        <span class="owner">INK-Q</span><span class="slash">/</span><span class="name">agy-fast</span>
+      </a>
+    </div>
+    <div class="ph-dots"><a class="dot active" href="#r-08">GitHub</a></div>
+  </div>
+  <div class="panel-inner">
+    <div class="card stats-card">
+      <div class="stats-row">
+        <div><div class="stat-label">Stars</div><div class="stat-val" data-gh="INK-Q/agy-fast" data-role="stat" data-base="3.2k">3.2k</div></div>
+        <div><div class="stat-label">Language</div><div class="stat-val">TypeScript</div></div>
+        <div><div class="stat-label">License</div><div class="stat-val">MIT</div></div>
+      </div>
+    </div>
+    <div class="card highlights-card">
+      <div class="card-label">About</div>
+      <ul class="highlights">
+        <li><div class="h-name">MCP accelerator plugin for Google Antigravity</div><div class="h-desc">Non-invasive plugin for Google's Antigravity (CLI/Desktop/IDE) that cuts agentic task latency by pre-warming MCP tools before they're needed.</div></li>
+        <li><div class="h-name">Pre-warming strategy</div><div class="h-desc">Analyzes the agent's current context and pre-initializes tools it's statistically likely to call next — reduces cold-start latency on tool invocations.</div></li>
+        <li><div class="h-name">TypeScript · MIT · 3.2k ★</div><div class="h-desc">Compatible with Antigravity CLI, Desktop, and IDE variants. Drop-in install, no config required for default pre-warming behavior.</div></li>
+      </ul>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- ═══════════ REPO 09 — readmet3xt-lab/foxhound (compact) ═══════════ -->
+<section id="r-09" data-repo="r-09" data-type="summary">
+<div class="panel panel-mc">
+  <div class="panel-header">
+    <div class="ph-left">
+      <span class="rank-nav">
+        <span class="rank rank-trigger" tabindex="0">09</span>
+        <div class="rank-dropdown">
+          <a class="rank-item" href="#r-01">01</a><a class="rank-item" href="#r-02">02</a><a class="rank-item" href="#r-03">03</a><a class="rank-item" href="#r-04">04</a>
+          <a class="rank-item" href="#r-05">05</a><a class="rank-item" href="#r-06">06</a><a class="rank-item" href="#r-07">07</a><a class="rank-item" href="#r-08">08</a>
+          <a class="rank-item" href="#r-09">09</a><a class="rank-item active" href="#r-09">09</a><a class="rank-item" href="#r-10">10</a>
+        </div>
+      </span>
+      <a class="repo-name" href="https://github.com/readmet3xt-lab/foxhound">
+        <span class="owner">readmet3xt-lab</span><span class="slash">/</span><span class="name">foxhound</span>
+      </a>
+    </div>
+    <div class="ph-dots"><a class="dot active" href="#r-09">GitHub</a></div>
+  </div>
+  <div class="panel-inner">
+    <div class="card stats-card">
+      <div class="stats-row">
+        <div><div class="stat-label">Stars</div><div class="stat-val" data-gh="readmet3xt-lab/foxhound" data-role="stat" data-base="2.9k">2.9k</div></div>
+        <div><div class="stat-label">Language</div><div class="stat-val">Rust</div></div>
+        <div><div class="stat-label">License</div><div class="stat-val">GPL-3.0</div></div>
+      </div>
+    </div>
+    <div class="card highlights-card">
+      <div class="card-label">About</div>
+      <ul class="highlights">
+        <li><div class="h-name">Xbox Series GDK compatibility layer for Windows</div><div class="h-desc">Runs Xbox Series (GDK) executables on Windows by reimplementing the console system layer. Rust, GPL-3.0. Created Nov 25.</div></li>
+        <li><div class="h-name">Console system layer focus</div><div class="h-desc">Targets the lower-level system layer specifically, complementary to xcl-dev/xcl's approach (r-01). Two teams, same problem, different implementation strategies.</div></li>
+        <li><div class="h-name">New this week · 2.9k ★</div><div class="h-desc">Created Nov 25; 2.9k stars in 7 days is consistent with organic community spread within the Xbox compat ecosystem.</div></li>
+      </ul>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- ═══════════ REPO 10 — xikhar/papercraft (compact) ═══════════ -->
+<section id="r-10" data-repo="r-10" data-type="summary">
+<div class="panel panel-mc">
+  <div class="panel-header">
+    <div class="ph-left">
+      <span class="rank-nav">
+        <span class="rank rank-trigger" tabindex="0">10</span>
+        <div class="rank-dropdown">
+          <a class="rank-item" href="#r-01">01</a><a class="rank-item" href="#r-02">02</a><a class="rank-item" href="#r-03">03</a><a class="rank-item" href="#r-04">04</a>
+          <a class="rank-item" href="#r-05">05</a><a class="rank-item" href="#r-06">06</a><a class="rank-item" href="#r-07">07</a><a class="rank-item" href="#r-08">08</a>
+          <a class="rank-item" href="#r-09">09</a><a class="rank-item active" href="#r-10">10</a>
+        </div>
+      </span>
+      <a class="repo-name" href="https://github.com/xikhar/papercraft">
+        <span class="owner">xikhar</span><span class="slash">/</span><span class="name">papercraft</span>
+      </a>
+    </div>
+    <div class="ph-dots"><a class="dot active" href="#r-10">GitHub</a></div>
+  </div>
+  <div class="panel-inner">
+    <div class="card stats-card">
+      <div class="stats-row">
+        <div><div class="stat-label">Stars</div><div class="stat-val" data-gh="xikhar/papercraft" data-role="stat" data-base="2.5k">2.5k</div></div>
+        <div><div class="stat-label">Language</div><div class="stat-val">JavaScript</div></div>
+        <div><div class="stat-label">License</div><div class="stat-val">MIT</div></div>
+      </div>
+    </div>
+    <div class="card highlights-card">
+      <div class="card-label">About</div>
+      <ul class="highlights">
+        <li><div class="h-name">Agent skill for hand-drawn interactive scenes</div><div class="h-desc">Build games, animated scenes, web pages and micro-interactions in a distinctive hand-drawn style. JavaScript, MIT, install as an agentic skill.</div></li>
+        <li><div class="h-name">Sketch-style rendering engine</div><div class="h-desc">Uses procedural pen-stroke simulation to render all primitives in a consistent hand-drawn aesthetic — works for UI, game scenes, and data visualizations.</div></li>
+        <li><div class="h-name">JavaScript · MIT · 2.5k ★</div><div class="h-desc">Skill-based install means it plugs into any agent that supports the skill format. MIT license makes it easy to include in commercial projects.</div></li>
+      </ul>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- ═══════════ HOT MODELS ═══════════ -->
+<section id="hot-models" data-type="section">
+<div class="panel panel-hm panel-mc">
+  <div class="panel-header">
+    <div class="ph-left">
+      <span class="section-label">HM</span>
+      <span class="section-title">🧠 Hot Models</span>
+    </div>
+    <div class="ph-dots"><span class="dot active">Models</span></div>
+  </div>
+  <div class="panel-inner">
+    <div class="section-header">
+      <span class="section-icon">🧠</span>
+      <div class="section-title">Hot Models</div>
+      <div class="section-sub">HuggingFace API was unreachable from the cloud runner. Partial coverage via web-search aggregators — treat as secondhand; verify at primary source.</div>
+    </div>
+    <div class="multi-cards">
+      <div class="mc-card">
+        <div class="mc-eyebrow">Mistral · Open Weight · Oct 29 · Source: Fortune</div>
+        <div class="mc-title">Mistral Large 4 + Multimodal Embed 1.2B</div>
+        <div class="mc-body">Mistral released two models in late October: <b>Mistral Large 4</b>, an open-weight model claiming top performance for agentic coding and cyber-defense tasks, and <b>Mistral Multimodal Embed 1.2B</b>, an open-weight embedding model mapping images, video, and text into a shared vector space. Both are open-weight. Source confirmed at Fortune (Oct 29, 2026): fortune.com/2026/10/29/mistral-releases-new-model-large-4</div>
+        <a class="mc-link" href="https://mistral.ai" target="_blank">mistral.ai</a>
+      </div>
+      <div class="mc-card">
+        <div class="mc-eyebrow">Amazon · Open Weight · Apache-2.0 · Source: AWS Blog</div>
+        <div class="mc-title">Amazon Reflection Beam — 501B MoE, Agentic Coding</div>
+        <div class="mc-body">Amazon released <b>Reflection Beam</b> on HuggingFace: 501B total parameters / 23B active (mixture-of-experts), targeting agentic coding tasks. Apache-2.0 licensed — permissive for commercial use. Source: AWS Machine Learning Blog. This is the week's most significant new open-weight model from a lab in terms of parameter count.</div>
+        <a class="mc-link" href="https://aws.amazon.com/blogs/machine-learning/" target="_blank">aws.amazon.com/blogs/machine-learning</a>
+      </div>
+      <div class="mc-card">
+        <div class="mc-eyebrow">HF Trending · Source: Aggregator Only · Treat As Secondhand</div>
+        <div class="mc-title">Qwen 3.8-27B · Ternary-Bonsai-2.5-27B-GGUF</div>
+        <div class="mc-body">Two models appearing in Dec 1 HF trending aggregators: <b>Qwen 3.8-27B</b> (Alibaba) topping language-model downloads, and <b>prism-ml/Ternary-Bonsai-2.5-27B-GGUF</b>, an extreme-compression quantized variant for edge deployment. Both sourced from a third-party aggregator snapshot, not from HuggingFace directly — could not be verified at primary source. Check huggingface.co/models directly.</div>
+        <a class="mc-link" href="https://huggingface.co/models" target="_blank">huggingface.co/models</a>
+      </div>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- ═══════════ FRESH PAPERS ═══════════ -->
+<section id="fresh-papers" data-type="section">
+<div class="panel panel-mc">
+  <div class="panel-header">
+    <div class="ph-left">
+      <span class="section-label">FP</span>
+      <span class="section-title">📄 Fresh Papers</span>
+    </div>
+    <div class="ph-dots"><span class="dot active">Papers</span></div>
+  </div>
+  <div class="panel-inner">
+    <div class="section-header">
+      <span class="section-icon">📄</span>
+      <div class="section-title">Fresh Papers</div>
+      <div class="section-sub">arXiv API and HuggingFace Papers API unreachable. Papers below sourced from web-search aggregators; independently noted sources listed. NeurIPS 2026 opens Dec 6 in Sydney — official best-paper list not yet published.</div>
+    </div>
+    <div class="multi-cards">
+      <div class="mc-card">
+        <div class="mc-eyebrow">NeurIPS 2025 Best Paper · UW Allen School · Source: UW Allen School News</div>
+        <div class="mc-title">The "Artificial Hivemind" Effect in LLMs</div>
+        <div class="mc-body">Different large language models independently converge on strikingly similar outputs under open-ended, underdetermined generation tasks. The paper (Allen Institute for AI / UW) characterizes this as an "artificial hivemind" — a shared bias baked into the training distribution that cuts across model families, suggesting LLM diversity is lower than architectural differences would predict. Named a Best Paper at NeurIPS 2025. No code link found in aggregator data; check arxiv.org for the primary source.</div>
+        <a class="mc-link" href="https://arxiv.org/list/cs.LG/recent" target="_blank">arxiv.org · cs.LG</a>
+      </div>
+      <div class="mc-card">
+        <div class="mc-eyebrow">NeurIPS 2026 Preview · Source: AI Connections Substack · Unverified</div>
+        <div class="mc-title">One Attack Moves a Model 15–45 Places on Any Leaderboard</div>
+        <div class="mc-body">A NeurIPS 2026 paper demonstrates a single adversarial attack that can shift a model's position by 15–45 places on major public benchmarks — without changing the model's actual capabilities. The attack exploits the gap between benchmark format and real-world evaluation. Sourced from a newsletter preview of NeurIPS 2026 papers (aiconnections.substack.com); conference opens Dec 6, official proceedings not yet public. <i>Treat as preview only.</i></div>
+        <a class="mc-link" href="https://neurips.cc" target="_blank">neurips.cc</a>
+      </div>
+      <div class="mc-card">
+        <div class="mc-eyebrow">Source Note · Feeds Blocked</div>
+        <div class="mc-title">arXiv API and HF Daily Papers Unavailable This Run</div>
+        <div class="mc-body">The arXiv API and HuggingFace daily papers endpoint were both unreachable from the cloud runner for this issue. For the full picture of this week's AI/ML papers, check arxiv.org (cs.AI, cs.LG, cs.CL, cs.CV) and huggingface.co/papers directly.</div>
+        <a class="mc-link" href="https://arxiv.org/list/cs.AI/recent" target="_blank">arxiv.org/list/cs.AI/recent</a>
+        &nbsp;·&nbsp;
+        <a class="mc-link" href="https://huggingface.co/papers" target="_blank">huggingface.co/papers</a>
+      </div>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- ═══════════ LAB DROPS ═══════════ -->
+<section id="lab-drops" data-type="section">
+<div class="panel panel-mc">
+  <div class="panel-header">
+    <div class="ph-left">
+      <span class="section-label">LD</span>
+      <span class="section-title">🚀 Lab Drops</span>
+    </div>
+    <div class="ph-dots"><span class="dot active">Labs</span></div>
+  </div>
+  <div class="panel-inner">
+    <div class="section-header">
+      <span class="section-icon">🚀</span>
+      <div class="section-title">Lab Drops</div>
+      <div class="section-sub">Lab RSS feeds were unreachable. Items below sourced from newsletter aggregators and confirmed press coverage — sources cited per item.</div>
+    </div>
+    <div class="multi-cards">
+      <div class="mc-card">
+        <div class="mc-eyebrow">Anthropic · Dec 1, 2026 · Source: AI News Brief</div>
+        <div class="mc-title">Anthropic Pauses Frontier Pretraining — Safety Essay Published</div>
+        <div class="mc-body">Anthropic's next frontier model pretraining was paused for at least 6 weeks, with 100+ employees reassigned to safety work. CEO Dario Amodei simultaneously published a regulatory essay proposing that governments block model deployments past defined capability thresholds. The essay is investor-opinion — treat the regulatory proposal as a founder's position, not established policy. Source: AI News Brief roundup (ai-news-brief.info, Dec 1, 2026). Separately, an unreleased Anthropic model reportedly identified flaws in two encryption standards; Anthropic described this as no immediate threat.</div>
+        <a class="mc-link" href="https://anthropic.com/news" target="_blank">anthropic.com/news</a>
+      </div>
+      <div class="mc-card">
+        <div class="mc-eyebrow">Amazon · Open Weight · Apache-2.0 · Source: AWS Blog</div>
+        <div class="mc-title">Amazon Reflection Beam — 501B MoE on HuggingFace</div>
+        <div class="mc-body">Amazon's most significant open-weight release of the season: Reflection Beam (501B total / 23B active, MoE), targeting agentic coding. Apache-2.0 licensed on HuggingFace. This follows the trend of hyperscalers releasing large open-weight models to anchor developer ecosystems — practical implication for builders: Reflection Beam is commercially usable and large-enough to compare with proprietary frontier models on coding tasks. Source: AWS Machine Learning Blog.</div>
+        <a class="mc-link" href="https://aws.amazon.com/blogs/machine-learning/" target="_blank">aws.amazon.com/blogs/machine-learning</a>
+      </div>
+      <div class="mc-card">
+        <div class="mc-eyebrow">Mistral · Oct 29 Confirmed · Source: Fortune</div>
+        <div class="mc-title">Mistral Large 4 — Open Weights, Agentic Coding + Cyber Defense</div>
+        <div class="mc-body">Mistral released Large 4 and Multimodal Embed 1.2B in late October. Large 4 claims top open-weight performance for agentic coding and cyber-defense benchmarks. Open weights. This is now the strongest open-weight model in Mistral's lineup for agentic use cases — directly competitive with Amazon Reflection Beam above. Source: Fortune, Oct 29, 2026 (confirmed URL).</div>
+        <a class="mc-link" href="https://mistral.ai" target="_blank">mistral.ai</a>
+      </div>
+      <div class="mc-card">
+        <div class="mc-eyebrow">Source Note · Lab RSS Blocked</div>
+        <div class="mc-title">Other Lab Feeds Unavailable This Run</div>
+        <div class="mc-body">OpenAI, Google AI/DeepMind, Meta, NVIDIA, Microsoft Research, and other Tier-1 lab RSS feeds were all unreachable from the cloud runner for this issue. No confirmed new releases from these labs this week from primary sources. Check their news pages directly.</div>
+        <a class="mc-link" href="https://openai.com/news" target="_blank">openai.com/news</a>
+        &nbsp;·&nbsp;
+        <a class="mc-link" href="https://deepmind.google/blog" target="_blank">deepmind.google/blog</a>
+      </div>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- ═══════════ THE BUZZ ═══════════ -->
+<section id="the-buzz" data-type="section">
+<div class="panel panel-mc">
+  <div class="panel-header">
+    <div class="ph-left">
+      <span class="section-label">BZ</span>
+      <span class="section-title">📡 The Buzz</span>
+    </div>
+    <div class="ph-dots"><span class="dot active">Buzz</span></div>
+  </div>
+  <div class="panel-inner">
+    <div class="section-header">
+      <span class="section-icon">📡</span>
+      <div class="section-title">The Buzz</div>
+      <div class="section-sub">AI News / HN / Reddit feeds unreachable. Items below from newsletter aggregators and web search — sources cited. Treat single-source claims with skepticism.</div>
+    </div>
+    <div class="multi-cards">
+      <div class="mc-card">
+        <div class="mc-eyebrow">Security · Dec 1 · Source: aitoolsrecap.com · Single-Source — Verify</div>
+        <div class="mc-title">487 GitHub Repos Found Distributing Malware as Claude Code Skills</div>
+        <div class="mc-body">An AI tools roundup (aitoolsrecap.com, Dec 1) reported 487 GitHub repos carrying a Windows credential stealer disguised as Claude Code skills. If confirmed, this would be a significant supply-chain threat to developers installing skills from GitHub. <b>Treat with caution:</b> sourced from a single roundup post, not corroborated by GitHub Security Advisory or Anthropic. Practical advice until confirmed or denied: only install Claude Code skills from repos you've personally reviewed, or from Anthropic's official channels.</div>
+      </div>
+      <div class="mc-card">
+        <div class="mc-eyebrow">Strategy · Dec 2 · Source: The Neuron · Single-Source</div>
+        <div class="mc-title">Google Search Targeting 2027 Pivot to Personal AI Agent</div>
+        <div class="mc-body">The Neuron newsletter (theneuron.ai, Dec 2) cited an internal Google strategy paper reportedly targeting 2027 for Search to become a persistent personal agent rather than a query-response interface. Treat as single-source: a newsletter citing an internal document is hearsay until confirmed by Google directly. The strategic direction is consistent with public Gemini Live and Notebook LM announcements, but the 2027 timeline and "persistent agent" framing are unverified.</div>
+      </div>
+      <div class="mc-card">
+        <div class="mc-eyebrow">Legal · Dec 1 · Source: AI News Brief</div>
+        <div class="mc-title">Apple Adds Trade-Secret Allegations to OpenAI Lawsuit</div>
+        <div class="mc-body">Apple expanded its lawsuit against OpenAI with new trade-secret allegations (source: AI News Brief, Dec 1). No further details available from primary legal filings from this runner — this is a newsletter summary of ongoing litigation. The Apple-OpenAI relationship has been deteriorating since Apple's GPT-4o integration announcements; this escalation is consistent with that trajectory.</div>
+      </div>
+      <div class="mc-card">
+        <div class="mc-eyebrow">Conference · Dec 2–6 · Source: neurips.cc</div>
+        <div class="mc-title">NeurIPS 2026 Opens December 6, Sydney</div>
+        <div class="mc-body">NeurIPS 2026 opens December 6 in Sydney. The best-paper list hasn't been announced; paper-preview posts are circulating in newsletters (AI Connections substack). Key themes in aggregator summaries: leaderboard-gaming attacks (see Fresh Papers), DINOv3 from Meta, and several agentic reasoning benchmarks. For the official program: neurips.cc/virtual/2026.</div>
+        <a class="mc-link" href="https://neurips.cc" target="_blank">neurips.cc</a>
+      </div>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- ═══════════ WATCH ═══════════ -->
+<section id="watch" data-type="section">
+<div class="panel panel-mc">
+  <div class="panel-header">
+    <div class="ph-left">
+      <span class="section-label">WTH</span>
+      <span class="section-title">📺 Watch</span>
+    </div>
+    <div class="ph-dots"><span class="dot active">Watch</span></div>
+  </div>
+  <div class="panel-inner">
+    <div class="section-header">
+      <span class="section-icon">📺</span>
+      <div class="section-title">Watch</div>
+      <div class="section-sub">YouTube RSS feeds were unreachable from the cloud runner — check these S-tier channels directly for the week's notable uploads.</div>
+    </div>
+    <div class="multi-cards">
+      <div class="mc-card">
+        <div class="mc-eyebrow">S-Tier Channels · YouTube RSS Unavailable This Run</div>
+        <div class="mc-title">Channels Most Likely to Have Published Something Notable This Week</div>
+        <div class="mc-body">YouTube per-channel RSS feeds were unreachable from the cloud runner for this issue. These are the S-tier channels from the curated list most likely to have published something worth watching given the week's themes (NeurIPS preview, Anthropic safety pause, agentic benchmarks):<br><br>
+          <b>Yannic Kilcher</b> — NeurIPS paper deep-dives<br>
+          <b>AI Explained</b> — measured benchmark and launch analysis<br>
+          <b>Andrej Karpathy</b> — foundational LLM walkthroughs<br>
+          <b>Two Minute Papers</b> — research capability demos<br>
+          <b>AI Engineer (conf)</b> — high-density technical talks
+        </div>
+        <a class="mc-link" href="https://www.youtube.com/@YannicKilcher" target="_blank">@YannicKilcher</a>
+        &nbsp;·&nbsp;
+        <a class="mc-link" href="https://www.youtube.com/@AiExplained-official" target="_blank">@AIExplained</a>
+        &nbsp;·&nbsp;
+        <a class="mc-link" href="https://www.youtube.com/@AndrejKarpathy" target="_blank">@AndrejKarpathy</a>
+      </div>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- ═══════════ WANTED ═══════════ -->
+<section id="wanted" data-type="section">
+<div class="wp-panel">
+  <div class="wp-poster">
+    <div class="wp-header">
+      <div class="wp-wanted">WANTED</div>
+      <div class="wp-subhead">Hidden gems · week of Dec 2, 2026</div>
+      <div class="wp-subhead">Lower star counts · higher signal · worth watching</div>
+    </div>
+    <div class="wp-charges">
+      <div class="wp-charge">
+        <div class="wp-charge-name">gokayfem / glsl-studies</div>
+        <div class="wp-charge-crime">CHARGE: Committing 454 acts of procedural art in GLSL ES 3.00 for WebGL2 — from woven cloth to caustics to signed-distance-field text. Each study is a self-contained shader; the whole collection is MIT-licensed. GLSL, MIT. Created Nov 2026. 1.1k ★.</div>
+        <div class="wp-charge-reward">REWARD: If you want to learn shader programming or find reference implementations of classic procedural techniques, this is the most concentrated study set on GitHub right now.</div>
+        <a class="wp-link" href="https://github.com/gokayfem/glsl-studies" target="_blank">github.com/gokayfem/glsl-studies</a>
+      </div>
+      <div class="wp-charge">
+        <div class="wp-charge-name">Nwflower / Reims-Go</div>
+        <div class="wp-charge-crime">CHARGE: Running GPU-accelerated macOS VMs on x86 Windows in pure Go — brings Apple Silicon's Virtualization.framework equivalent to the PC side, with hardware-accelerated graphics. Apache-2.0, Go. Created Nov 2026. 1.6k ★.</div>
+        <div class="wp-charge-reward">REWARD: If you need macOS development or testing environments on Windows hardware without cloud costs, this is the most practical open-source path currently available.</div>
+        <a class="wp-link" href="https://github.com/Nwflower/Reims-Go" target="_blank">github.com/Nwflower/Reims-Go</a>
+      </div>
+      <div class="wp-charge">
+        <div class="wp-charge-name">os6 / nospeaker</div>
+        <div class="wp-charge-crime">CHARGE: Making your MacBook trackpad produce audible sound through its own haptic actuator — no speaker required. The trackpad's Taptic Engine generates waveforms in the audible range when driven correctly. Swift, MIT. Created Nov 2026. 2.1k ★.</div>
+        <div class="wp-charge-reward">REWARD: If you think hardware should do only what Apple intended, look away. If you don't — here's a speaker hidden in your palm rest.</div>
+        <a class="wp-link" href="https://github.com/os6/nospeaker" target="_blank">github.com/os6/nospeaker</a>
+      </div>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- ═══════════ OUTRO ═══════════ -->
+<section id="outro" data-type="outro">
+<div class="panel panel-outro">
+  <div class="outro-inner">
+    <div class="outro-logo">The Next New Thing</div>
+    <div class="outro-tagline">GitHub · Labs · Papers · Buzz</div>
+    <div class="outro-date">2026-12-02</div>
+    <div class="outro-note">Hot Repos (#01–10) sourced and verified from the GitHub Search API (api.github.com) as of 2026-12-02. Stars reflect the GitHub Search API snapshot at generation time and are live-refreshed by the Worker. Sources unreachable from the cloud runner this run: Hugging Face API, arXiv API, all lab RSS feeds (OpenAI, Google AI, Mistral, NVIDIA, Microsoft Research), AI News (smol.ai), Hacker News Algolia, Reddit RSS, YouTube RSS. Lab drops, models, papers and buzz items sourced from web-search aggregators and confirmed press coverage where noted — treat as secondhand and check primary sources. QuixiAI/nvdriver (#05) flagged as unverified due to empty repo description. 4lwayz/portwatch-vi (#02) has no license declared (all rights reserved).</div>
+  </div>
+</div>
+</section>
+
+</body>
+</html>
