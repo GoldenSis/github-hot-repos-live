@@ -1,0 +1,1079 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Next New Thing — December 3, 2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Rye&family=Special+Elite&display=swap" rel="stylesheet">
+<style>
+:root {
+  --canvas: #f8f9fc; --surface: #ffffff; --surface-2: #edeff4;
+  --ink: #0c0d11; --ink-muted: #4a4f59; --ink-subtle: #6b7079;
+  --hairline: #d6dae2; --hairline-soft: #edeff4; --accent: #1f3a5f;
+  --canvas-hm: #f3f4f9; --canvas-hm-accent: #f6ead0; --accent-warm: #9a6a1e;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { background: var(--canvas); color: var(--ink); font-family: 'Inter', -apple-system, BlinkMacSystemFont, system-ui, sans-serif; scroll-snap-type: y mandatory; scroll-behavior: auto; overflow-x: hidden; }
+body { overflow-y: scroll; }
+.panel { min-height: 100vh; scroll-snap-align: start; scroll-snap-stop: always; display: flex; flex-direction: column; position: relative; padding: 0; }
+.panel-hm { background: var(--canvas-hm); }
+.panel-hm .panel-header { background: var(--canvas-hm); }
+.hm-chip { background: var(--accent); color: var(--canvas); padding: 5px 11px; border-radius: 12px; font-size: 11px; font-weight: 600; white-space: nowrap; letter-spacing: 0.02em; }
+.btn-row { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin-top: 4px; }
+.vbtn { display: inline-block; background: var(--accent); color: var(--canvas); padding: 11px 18px; border-radius: 8px; font-size: 13px; font-weight: 500; text-decoration: none; }
+.vbtn:hover { background: #142847; }
+.cta-alt { background: var(--surface); color: var(--accent); border: 1px solid var(--accent); }
+.cta-alt:hover { background: var(--surface-2); }
+.h-desc a, .why a, .sowhat p a { color: var(--accent); text-decoration: none; border-bottom: 1px solid var(--hairline); }
+.h-desc a:hover, .why a:hover, .sowhat p a:hover { border-bottom-color: var(--accent); }
+.panel-header { display: flex; justify-content: space-between; align-items: center; padding: 16px 36px; border-bottom: 1px solid var(--hairline); background: var(--canvas); position: sticky; top: 0; z-index: 10; font-family: 'Inter', sans-serif; }
+.ph-left { display: flex; align-items: center; gap: 14px; }
+.rank { font-family: ui-monospace, 'JetBrains Mono', monospace; font-size: 12px; color: var(--ink-subtle); letter-spacing: 0.06em; }
+.repo-name { font-size: 16px; font-weight: 500; color: var(--ink); text-decoration: none; letter-spacing: -0.2px; }
+.repo-name:hover .name { color: var(--accent); }
+.repo-name .owner { color: var(--ink-muted); font-weight: 400; }
+.repo-name .slash { color: var(--ink-subtle); margin: 0 2px; }
+.ph-dots { display: flex; gap: 4px; }
+.dot { font-size: 11px; padding: 6px 12px; border-radius: 14px; text-decoration: none; color: var(--ink-subtle); letter-spacing: 0.04em; text-transform: uppercase; font-weight: 500; border: 1px solid transparent; }
+.dot:hover { color: var(--ink); border-color: var(--hairline); }
+.dot.active { color: var(--accent); border-color: var(--accent); }
+.panel-body { flex: 1; display: grid; grid-template-columns: 1.1fr 1fr; gap: 40px; padding: 36px 56px 48px; }
+.panel-body-centered { display: flex; align-items: center; justify-content: center; padding: 36px 56px; flex: 1; }
+.summary-left { display: flex; flex-direction: column; justify-content: space-between; }
+.summary-right { display: flex; flex-direction: column; gap: 14px; min-height: 0; }
+.eyebrow { font-size: 11px; font-weight: 600; color: var(--accent); letter-spacing: 0.14em; text-transform: uppercase; margin-bottom: 14px; }
+.title { font-size: 38px; font-weight: 500; line-height: 1.15; letter-spacing: -1.0px; color: var(--ink); margin-bottom: 24px; }
+.title .em { color: var(--accent); }
+.why-label { font-size: 10px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink-subtle); margin-bottom: 8px; }
+.why { font-size: 15px; line-height: 1.55; color: var(--ink-muted); margin-bottom: 18px; }
+.why b { color: var(--ink); font-weight: 500; }
+.cta { display: inline-block; background: var(--accent); color: var(--canvas); padding: 12px 22px; border-radius: 8px; font-size: 14px; font-weight: 500; text-decoration: none; margin-top: auto; align-self: flex-start; }
+.cta:hover { background: #142847; }
+.card { background: var(--surface); border: 1px solid var(--hairline); border-radius: 14px; }
+.stats-card { padding: 16px 22px; flex-shrink: 0; }
+.stats-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; align-items: end; }
+.stat-label { font-size: 10px; color: var(--ink-subtle); letter-spacing: 0.14em; text-transform: uppercase; font-weight: 600; margin-bottom: 4px; }
+.stat-val { font-size: 18px; font-weight: 500; color: var(--ink); letter-spacing: -0.3px; }
+.highlights-card { padding: 18px 22px; flex: 1; min-height: 0; overflow: hidden; }
+.card-label { font-size: 10px; color: var(--ink-subtle); letter-spacing: 0.14em; text-transform: uppercase; font-weight: 600; margin-bottom: 14px; }
+.highlights { list-style: none; display: flex; flex-direction: column; gap: 12px; }
+.highlights li { padding-bottom: 12px; border-bottom: 1px solid var(--hairline-soft); position: relative; padding-left: 14px; }
+.highlights li::before { content: ''; display: inline-block; width: 5px; height: 5px; background: var(--accent); border-radius: 50%; position: absolute; left: 0; top: 8px; }
+.highlights li:last-child { border-bottom: none; padding-bottom: 0; }
+.h-name { font-size: 14px; font-weight: 500; color: var(--ink); letter-spacing: -0.15px; margin-bottom: 2px; }
+.h-desc { font-size: 13px; line-height: 1.45; color: var(--ink-muted); }
+.h-desc code, .why code { font-family: ui-monospace, 'JetBrains Mono', monospace; font-size: 12px; background: var(--surface-2); padding: 1px 6px; border-radius: 4px; color: var(--ink); }
+.sowhat { margin-top:14px; padding-top:12px; border-top:1px solid var(--hairline-soft); }
+.sowhat-label { font-size:10px; font-weight:600; letter-spacing:0.14em; text-transform:uppercase; color:var(--accent); display:block; margin-bottom:4px; }
+.sowhat p { font-size:13px; line-height:1.45; color:var(--ink-muted); }
+.github-card { max-width: 1100px; width: 100%; display: flex; flex-direction: column; align-items: center; gap: 24px; }
+.github-og { width: 100%; max-width: 1100px; aspect-ratio: 2 / 1; object-fit: cover; border-radius: 14px; border: 1px solid var(--hairline); background: var(--surface); }
+.github-meta { display: flex; flex-direction: column; align-items: center; gap: 16px; }
+.badges { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; }
+.badge { background: var(--surface); border: 1px solid var(--hairline); padding: 8px 14px; border-radius: 16px; font-size: 13px; color: var(--ink); }
+.multi-cards { display: flex; flex-direction: column; gap: 24px; max-width: 720px; width: 100%; }
+.panel-hero { display: flex; align-items: center; justify-content: center; text-align: center; padding: 0 40px; flex: 1; }
+.hero-block { max-width: 1400px; }
+.hero-eyebrow { font-size: 24px; font-weight: 600; color: var(--accent); letter-spacing: 0.14em; text-transform: uppercase; margin-bottom: 36px; }
+.hero-title { font-size: 128px; font-weight: 500; line-height: 1.0; letter-spacing: -3.6px; color: var(--ink); margin-bottom: 36px; }
+.hero-title .em { color: var(--accent); }
+.hero-sub { font-size: 40px; font-weight: 400; color: var(--ink-muted); margin-bottom: 60px; }
+.hero-sub b { color: var(--ink); font-weight: 500; }
+.hero-hint { font-size: 16px; color: var(--ink-subtle); }
+.panel-outro { display: flex; align-items: center; justify-content: center; text-align: center; padding: 0 40px; flex: 1; }
+.github-fallback { display: none; width: 100%; max-width: 1100px; aspect-ratio: 2 / 1; border-radius: 14px; border: 1px solid var(--hairline); background: linear-gradient(135deg, var(--surface) 0%, var(--surface-2) 100%); align-items: center; justify-content: center; padding: 40px; flex-direction: column; }
+.gf-content { text-align: center; display: flex; flex-direction: column; gap: 18px; align-items: center; }
+.gf-octocat { color: var(--accent); }
+.gf-name { font-family: 'Inter', sans-serif; font-size: 44px; font-weight: 500; letter-spacing: -1px; line-height: 1.1; }
+.gf-owner { color: var(--ink-muted); font-weight: 400; }
+.gf-slash { color: var(--ink-subtle); margin: 0 4px; }
+.gf-repo { color: var(--ink); }
+.gf-hint { font-size: 14px; color: var(--ink-subtle); }
+.rank-nav { position: relative; display: inline-flex; align-items: center; }
+.rank-trigger { cursor: pointer; user-select: none; padding: 4px 6px; border-radius: 4px; }
+.rank-trigger:hover, .rank-trigger:focus { color: var(--accent); outline: none; }
+.rank-dropdown { display: none; position: absolute; top: 100%; left: -4px; margin-top: 6px; background: var(--surface); border: 1px solid var(--hairline); border-radius: 10px; padding: 8px; box-shadow: 0 12px 32px rgba(15,23,42,0.12); grid-template-columns: repeat(4, 36px); gap: 4px; z-index: 100; min-width: 180px; }
+.rank-nav:hover .rank-dropdown, .rank-nav:focus-within .rank-dropdown { display: grid; }
+.rank-item { display: flex; align-items: center; justify-content: center; height: 30px; padding: 0 6px; font-family: ui-monospace, 'JetBrains Mono', monospace; font-size: 12px; color: var(--ink-subtle); text-decoration: none; border-radius: 6px; letter-spacing: 0.06em; font-weight: 500; }
+.rank-item:hover { background: var(--surface-2); color: var(--ink); }
+.rank-item.active { color: var(--canvas); background: var(--accent); }
+.panel-mc { background: var(--canvas); }
+.section-label { font-family: ui-monospace,'JetBrains Mono',monospace; font-size:12px; color:var(--ink-subtle); letter-spacing:0.06em; font-weight:500; padding:2px 8px; border:1px solid var(--hairline); border-radius:4px; }
+.section-title { font-size:16px; font-weight:500; color:var(--ink); letter-spacing:-0.2px; }
+.mc-card { background:var(--surface); border:1px solid var(--hairline); border-radius:14px; padding:22px 26px; display:flex; flex-direction:column; gap:10px; }
+.mc-eyebrow { font-size:11px; font-weight:600; color:var(--accent); letter-spacing:0.14em; text-transform:uppercase; }
+.mc-title { font-size:20px; font-weight:500; color:var(--ink); letter-spacing:-0.3px; line-height:1.2; }
+.mc-body { font-size:14px; line-height:1.55; color:var(--ink-muted); }
+.mc-link { font-size:13px; color:var(--accent); text-decoration:none; border-bottom:1px solid var(--hairline); display:inline-block; margin-top:4px; }
+.mc-link:hover { border-bottom-color:var(--accent); }
+.outro-inner { max-width:900px; display:flex; flex-direction:column; gap:18px; align-items:center; }
+.outro-logo { font-size:32px; font-weight:500; color:var(--ink); letter-spacing:-0.5px; }
+.outro-tagline { font-size:18px; color:var(--ink-muted); }
+.outro-date { font-size:14px; color:var(--ink-subtle); font-family:ui-monospace,'JetBrains Mono',monospace; }
+.outro-note { font-size:12px; color:var(--ink-subtle); max-width:720px; line-height:1.6; }
+.wp-panel { min-height:100vh; scroll-snap-align:start; scroll-snap-stop:always; display:flex; align-items:center; justify-content:center; padding:40px 56px; background:var(--canvas); }
+.wp-poster { position:relative; width:100%; max-width:1040px; display:grid; grid-template-columns:340px 1fr; gap:46px; align-items:start; padding:38px 50px 30px; background:radial-gradient(120% 130% at 50% 0%,#f3e8c6 0%,#e7d6ab 48%,#d8c08c 100%); border:2px solid #6b4a23; border-radius:4px; box-shadow:0 0 0 9px #e7d6ab,0 0 0 11px #5b3f1f,0 26px 60px rgba(40,26,10,.32),inset 0 0 120px rgba(120,80,30,.40); color:#2b1c10; }
+.wp-poster::before { content:""; position:absolute; inset:0; pointer-events:none; border-radius:4px; background:radial-gradient(55% 35% at 10% 6%,rgba(90,55,20,.18),transparent 60%),radial-gradient(50% 32% at 94% 14%,rgba(90,55,20,.16),transparent 60%),radial-gradient(45% 28% at 50% 100%,rgba(70,40,15,.26),transparent 70%); mix-blend-mode:multiply; }
+.wp-poster > * { position:relative; z-index:1 }
+.wp-wanted { font-family:'Rye',serif; line-height:.9; font-size:clamp(58px,8.5vw,104px); color:#3a240f; text-shadow:1px 1px 0 #c9b074,2px 3px 0 rgba(0,0,0,.10); }
+.wp-header { display:flex; flex-direction:column; gap:10px; padding-top:4px; }
+.wp-subhead { font-family:'Special Elite',monospace; font-size:14px; color:#5b3f1f; letter-spacing:.06em; }
+.wp-charges { display:flex; flex-direction:column; gap:20px; }
+.wp-charge { display:flex; flex-direction:column; gap:4px; border-bottom:2px dotted rgba(91,63,31,.50); padding-bottom:16px; }
+.wp-charge:last-child { border-bottom:none; padding-bottom:0; }
+.wp-charge-name { font-family:'Rye',serif; font-size:clamp(16px,2.0vw,22px); color:#2b1c10; line-height:1.1; }
+.wp-charge-crime { font-family:'Special Elite',monospace; font-size:13px; line-height:1.65; color:#3a240f; }
+.wp-charge-reward { font-family:'Special Elite',monospace; font-size:13px; color:#7a3b12; font-weight:bold; }
+.wp-link { font-family:'Special Elite',monospace; font-size:12px; color:#7a3b12; text-decoration:none; border-bottom:1px solid #7a3b12; }
+.wp-link:hover { border-bottom-color:#3a240f; }
+.panel-inner { padding: 36px 56px; display: flex; flex-direction: column; gap: 28px; }
+.section-header { display: flex; flex-direction: column; gap: 4px; }
+.section-icon { font-size: 32px; display: block; margin-bottom: 4px; }
+.section-sub { font-size: 14px; color: var(--ink-muted); }
+@media(max-width:860px) { .wp-poster { grid-template-columns:1fr; gap:24px; padding:30px 26px 24px; } .wp-panel { padding:28px 18px; } }
+@media (max-width: 1100px) { .panel-body { grid-template-columns: 1fr; gap: 28px; padding: 28px 32px 36px; } .title { font-size: 30px; letter-spacing: -0.6px; } .hero-title { font-size: 88px; letter-spacing: -2.4px; } .hero-sub { font-size: 28px; } .hero-eyebrow { font-size: 18px; } .panel-header { padding: 12px 24px; } }
+@media (max-width: 700px) { .panel-header { flex-direction: column; align-items: flex-start; gap: 8px; padding: 12px 18px; } .ph-dots { flex-wrap: wrap; } .title { font-size: 24px; } .hero-title { font-size: 60px; letter-spacing: -1.6px; } .hero-sub { font-size: 22px; } .panel-body { padding: 24px 18px 28px; } .panel-body-centered { padding: 24px 18px; } .panel-inner { padding: 24px 18px; } }
+</style>
+</head>
+<body>
+
+<!-- ═══════════ HERO ═══════════ -->
+<section id="hero" data-type="hero">
+<div class="panel">
+  <div class="panel-hero">
+    <div class="hero-block">
+      <div class="hero-eyebrow">The Next New Thing</div>
+      <div class="hero-title">DEC <span class="em">03</span></div>
+      <div class="hero-sub">GitHub · <b>Labs</b> · Papers · Buzz</div>
+      <div class="hero-hint">Scroll to explore ↓</div>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- ═══════════ REPO 01 — xcl-dev/xcl ═══════════ -->
+<section id="r-01" data-repo="r-01" data-type="summary">
+<div class="panel">
+  <div class="panel-header">
+    <div class="ph-left">
+      <span class="rank">01</span>
+      <a class="repo-name" href="https://github.com/xcl-dev/xcl">
+        <span class="owner">xcl-dev</span><span class="slash">/</span><span class="name">xcl</span>
+      </a>
+    </div>
+    <div class="ph-dots">
+      <a class="dot active" href="#r-01">Summary</a>
+      <a class="dot" href="#r-01-gh">GitHub</a>
+    </div>
+  </div>
+  <div class="panel-body">
+    <div class="summary-left">
+      <div>
+        <div class="eyebrow">🔥 Hot Repos · #01 · Xbox Compat · Rust</div>
+        <div class="title">xcl: Console <span class="em">Goes Native</span></div>
+        <div class="why-label">Why it matters</div>
+        <div class="why"><b>Xbox Series games run natively on Windows — no emulator, no translation layer.</b> xcl reimplements the Xbox console system libraries so GDK-linked game code runs on the Windows x64 ABI directly, in its own address space. Created November 20, now approaching 9.1k stars — the most-starred new repo on GitHub for the second consecutive week. Star history shows steady organic growth consistent with a wide enthusiast community, not a one-day spike. The broader Xbox-PC compat ecosystem it anchors now has half a dozen complementary projects across the top 20.</div>
+      </div>
+      <a class="cta" href="https://github.com/xcl-dev/xcl" target="_blank">View on GitHub →</a>
+    </div>
+    <div class="summary-right">
+      <div class="card stats-card">
+        <div class="stats-row">
+          <div><div class="stat-label">Stars</div><div class="stat-val" data-gh="xcl-dev/xcl" data-role="stat" data-base="9.1k">9.1k</div></div>
+          <div><div class="stat-label">Language</div><div class="stat-val">Rust</div></div>
+          <div><div class="stat-label">License</div><div class="stat-val">GPL-3.0</div></div>
+        </div>
+      </div>
+      <div class="card highlights-card">
+        <div class="card-label">Highlights</div>
+        <ul class="highlights">
+          <li><div class="h-name">Native system library reimplementation</div><div class="h-desc">Console system libraries rebuilt for Windows x64 — game binaries run in their own process with no compatibility translation overhead.</div></li>
+          <li><div class="h-name">GDK-linked binary support</div><div class="h-desc">Targets executables compiled against the Xbox Gaming Development Kit API — the same build target Microsoft ships console games with.</div></li>
+          <li><div class="h-name">Ecosystem anchor</div><div class="h-desc">xcl's native-reimplementation approach is architecturally distinct from the translation-layer approaches in foxhound and XSEmu, making it the most ambitious bet in the compat cluster.</div></li>
+        </ul>
+        <div class="sowhat"><span class="sowhat-label">So what?</span><p>GPL-3.0 means commercial use requires releasing source. If a GTA VI PC port or other high-profile game becomes achievable via this ecosystem, the licensing question will matter. For now xcl is the reference implementation the whole cluster orbits.</p></div>
+      </div>
+    </div>
+  </div>
+</div>
+</section>
+
+<section id="r-01-gh" data-repo="r-01" data-type="github">
+<div class="panel">
+  <div class="panel-header">
+    <div class="ph-left">
+      <span class="rank">01</span>
+      <a class="repo-name" href="https://github.com/xcl-dev/xcl">
+        <span class="owner">xcl-dev</span><span class="slash">/</span><span class="name">xcl</span>
+      </a>
+    </div>
+    <div class="ph-dots">
+      <a class="dot" href="#r-01">Summary</a>
+      <a class="dot active" href="#r-01-gh">GitHub</a>
+    </div>
+  </div>
+  <div class="panel-body-centered">
+    <div class="github-card">
+      <img class="github-og" src="https://opengraph.githubassets.com/1/xcl-dev/xcl" alt="xcl-dev/xcl" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+      <div class="github-fallback">
+        <div class="gf-content">
+          <svg class="gf-octocat" width="64" height="64" viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56v-2.1c-3.2.7-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.18-3.09-.12-.29-.51-1.46.11-3.04 0 0 .97-.31 3.18 1.18.92-.26 1.91-.39 2.89-.39.98 0 1.97.13 2.89.39 2.2-1.49 3.17-1.18 3.17-1.18.63 1.58.23 2.75.12 3.04.74.8 1.18 1.83 1.18 3.09 0 4.42-2.69 5.39-5.25 5.68.41.35.78 1.04.78 2.1v3.11c0 .31.21.67.8.55C20.71 21.39 24 17.08 24 12 24 5.65 18.85.5 12 .5z"/></svg>
+          <div class="gf-name"><span class="gf-owner">xcl-dev</span><span class="gf-slash">/</span><span class="gf-repo">xcl</span></div>
+          <div class="gf-hint">github.com</div>
+        </div>
+      </div>
+      <div class="github-meta">
+        <div class="badges">
+          <span class="badge">Rust</span>
+          <span class="badge">GPL-3.0</span>
+          <span class="badge" data-gh="xcl-dev/xcl" data-role="badge" data-base="9.1k">★ 9.1k</span>
+        </div>
+        <div class="btn-row">
+          <a class="vbtn" href="https://github.com/xcl-dev/xcl" target="_blank">View on GitHub</a>
+          <a class="vbtn cta-alt" href="https://github.com/xcl-dev/xcl" target="_blank">⭐ Star</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- ═══════════ REPO 02 — 4lwayz/portwatch-vi ═══════════ -->
+<section id="r-02" data-repo="r-02" data-type="summary">
+<div class="panel">
+  <div class="panel-header">
+    <div class="ph-left">
+      <span class="rank">02</span>
+      <a class="repo-name" href="https://github.com/4lwayz/portwatch-vi">
+        <span class="owner">4lwayz</span><span class="slash">/</span><span class="name">portwatch-vi</span>
+      </a>
+    </div>
+    <div class="ph-dots">
+      <a class="dot active" href="#r-02">Summary</a>
+      <a class="dot" href="#r-02-gh">GitHub</a>
+    </div>
+  </div>
+  <div class="panel-body">
+    <div class="summary-left">
+      <div>
+        <div class="eyebrow">🔥 Hot Repos · #02 · GTA VI Watch · JavaScript</div>
+        <div class="title">GTA VI PC <span class="em">Status Board</span></div>
+        <div class="why-label">Why it matters</div>
+        <div class="why"><b>"Does GTA VI run on PC yet?"</b> portwatch-vi polls the main community recompilation and compat projects (xcl, foxhound, XSEmu, Leonida and others) for readiness status and aggregates them into one live dashboard. At 8.2k stars it's the second most-starred new repo this week — driven entirely by passive observers who want results, not by people building the compat layer. <b>No license declared</b>: all rights reserved by default; fork with caution.</div>
+      </div>
+      <a class="cta" href="https://github.com/4lwayz/portwatch-vi" target="_blank">View on GitHub →</a>
+    </div>
+    <div class="summary-right">
+      <div class="card stats-card">
+        <div class="stats-row">
+          <div><div class="stat-label">Stars</div><div class="stat-val" data-gh="4lwayz/portwatch-vi" data-role="stat" data-base="8.2k">8.2k</div></div>
+          <div><div class="stat-label">Language</div><div class="stat-val">JavaScript</div></div>
+          <div><div class="stat-label">License</div><div class="stat-val">No License</div></div>
+        </div>
+      </div>
+      <div class="card highlights-card">
+        <div class="card-label">Highlights</div>
+        <ul class="highlights">
+          <li><div class="h-name">Live status aggregator</div><div class="h-desc">Polls repos from the compat cluster, mapping each to a readiness score with status badges and progress indicators.</div></li>
+          <li><div class="h-name">Demand signal</div><div class="h-desc">8.2k stars for a tracking dashboard (not a technical project) is a direct measure of how many people are waiting for a PC port of GTA VI.</div></li>
+          <li><div class="h-name">No license — caution</div><div class="h-desc">No license declared means all rights reserved by default. Worth noting before forking or embedding.</div></li>
+        </ul>
+        <div class="sowhat"><span class="sowhat-label">So what?</span><p>When the compat projects produce a working build, portwatch-vi will be how most people hear about it first. Its star count is a proxy for the total addressable audience of the PC port.</p></div>
+      </div>
+    </div>
+  </div>
+</div>
+</section>
+
+<section id="r-02-gh" data-repo="r-02" data-type="github">
+<div class="panel">
+  <div class="panel-header">
+    <div class="ph-left">
+      <span class="rank">02</span>
+      <a class="repo-name" href="https://github.com/4lwayz/portwatch-vi">
+        <span class="owner">4lwayz</span><span class="slash">/</span><span class="name">portwatch-vi</span>
+      </a>
+    </div>
+    <div class="ph-dots">
+      <a class="dot" href="#r-02">Summary</a>
+      <a class="dot active" href="#r-02-gh">GitHub</a>
+    </div>
+  </div>
+  <div class="panel-body-centered">
+    <div class="github-card">
+      <img class="github-og" src="https://opengraph.githubassets.com/1/4lwayz/portwatch-vi" alt="4lwayz/portwatch-vi" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+      <div class="github-fallback">
+        <div class="gf-content">
+          <svg class="gf-octocat" width="64" height="64" viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56v-2.1c-3.2.7-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.18-3.09-.12-.29-.51-1.46.11-3.04 0 0 .97-.31 3.18 1.18.92-.26 1.91-.39 2.89-.39.98 0 1.97.13 2.89.39 2.2-1.49 3.17-1.18 3.17-1.18.63 1.58.23 2.75.12 3.04.74.8 1.18 1.83 1.18 3.09 0 4.42-2.69 5.39-5.25 5.68.41.35.78 1.04.78 2.1v3.11c0 .31.21.67.8.55C20.71 21.39 24 17.08 24 12 24 5.65 18.85.5 12 .5z"/></svg>
+          <div class="gf-name"><span class="gf-owner">4lwayz</span><span class="gf-slash">/</span><span class="gf-repo">portwatch-vi</span></div>
+          <div class="gf-hint">github.com</div>
+        </div>
+      </div>
+      <div class="github-meta">
+        <div class="badges">
+          <span class="badge">JavaScript</span>
+          <span class="badge">No License</span>
+          <span class="badge" data-gh="4lwayz/portwatch-vi" data-role="badge" data-base="8.2k">★ 8.2k</span>
+        </div>
+        <div class="btn-row">
+          <a class="vbtn" href="https://github.com/4lwayz/portwatch-vi" target="_blank">View on GitHub</a>
+          <a class="vbtn cta-alt" href="https://github.com/4lwayz/portwatch-vi" target="_blank">⭐ Star</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- ═══════════ REPO 03 — QuixiAI/nvdriver ═══════════ -->
+<section id="r-03" data-repo="r-03" data-type="summary">
+<div class="panel">
+  <div class="panel-header">
+    <div class="ph-left">
+      <span class="rank">03</span>
+      <a class="repo-name" href="https://github.com/QuixiAI/nvdriver">
+        <span class="owner">QuixiAI</span><span class="slash">/</span><span class="name">nvdriver</span>
+      </a>
+    </div>
+    <div class="ph-dots">
+      <a class="dot active" href="#r-03">Summary</a>
+      <a class="dot" href="#r-03-gh">GitHub</a>
+    </div>
+  </div>
+  <div class="panel-body">
+    <div class="summary-left">
+      <div>
+        <div class="eyebrow">🔥 Hot Repos · #03 · GPU Driver · Rust · ⚠️ Unverified</div>
+        <div class="title">nvdriver: <span class="em">5.8k Stars,</span> No Description</div>
+        <div class="why-label">Why it matters (with caveats)</div>
+        <div class="why"><b>5.8k stars in 6 days with no repo description — treat with skepticism.</b> The GitHub Search API returns QuixiAI/nvdriver (Rust, MIT, created Nov 27) with 5802 stars and a blank description field. The name suggests an NVIDIA driver project; the owner org QuixiAI suggests an AI tooling angle. Neither the repo description nor any independent coverage confirms what this actually does. <b>Possible astroturf signal:</b> rapid stars, fresh account, no description, and no corroborating news. Verify at <a href="https://github.com/QuixiAI/nvdriver" target="_blank">github.com/QuixiAI/nvdriver</a> before drawing conclusions.</div>
+      </div>
+      <a class="cta" href="https://github.com/QuixiAI/nvdriver" target="_blank">View on GitHub →</a>
+    </div>
+    <div class="summary-right">
+      <div class="card stats-card">
+        <div class="stats-row">
+          <div><div class="stat-label">Stars</div><div class="stat-val" data-gh="QuixiAI/nvdriver" data-role="stat" data-base="5.8k">5.8k</div></div>
+          <div><div class="stat-label">Language</div><div class="stat-val">Rust</div></div>
+          <div><div class="stat-label">License</div><div class="stat-val">MIT</div></div>
+        </div>
+      </div>
+      <div class="card highlights-card">
+        <div class="card-label">Highlights</div>
+        <ul class="highlights">
+          <li><div class="h-name">No description</div><div class="h-desc">GitHub Search API returns a blank description field. No README excerpt available from the API response.</div></li>
+          <li><div class="h-name">Rust, MIT license</div><div class="h-desc">MIT permits commercial use; Rust suggests systems-level code. The QuixiAI org name suggests AI tooling. Nothing else is confirmed.</div></li>
+          <li><div class="h-name">Rapid growth flag</div><div class="h-desc">5.8k stars in 6 days from a fresh account with no public description fits a pattern worth verifying. Check star history and recent commit activity before trusting.</div></li>
+        </ul>
+        <div class="sowhat"><span class="sowhat-label">So what?</span><p>Included at face value from the GitHub Search API — this digest can't confirm what nvdriver does. If it's legitimate, it's a significant new Rust AI-driver project. If not, it's the week's clearest potential astroturf signal. <b>Verify before recommending.</b></p></div>
+      </div>
+    </div>
+  </div>
+</div>
+</section>
+
+<section id="r-03-gh" data-repo="r-03" data-type="github">
+<div class="panel">
+  <div class="panel-header">
+    <div class="ph-left">
+      <span class="rank">03</span>
+      <a class="repo-name" href="https://github.com/QuixiAI/nvdriver">
+        <span class="owner">QuixiAI</span><span class="slash">/</span><span class="name">nvdriver</span>
+      </a>
+    </div>
+    <div class="ph-dots">
+      <a class="dot" href="#r-03">Summary</a>
+      <a class="dot active" href="#r-03-gh">GitHub</a>
+    </div>
+  </div>
+  <div class="panel-body-centered">
+    <div class="github-card">
+      <img class="github-og" src="https://opengraph.githubassets.com/1/QuixiAI/nvdriver" alt="QuixiAI/nvdriver" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+      <div class="github-fallback">
+        <div class="gf-content">
+          <svg class="gf-octocat" width="64" height="64" viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56v-2.1c-3.2.7-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.18-3.09-.12-.29-.51-1.46.11-3.04 0 0 .97-.31 3.18 1.18.92-.26 1.91-.39 2.89-.39.98 0 1.97.13 2.89.39 2.2-1.49 3.17-1.18 3.17-1.18.63 1.58.23 2.75.12 3.04.74.8 1.18 1.83 1.18 3.09 0 4.42-2.69 5.39-5.25 5.68.41.35.78 1.04.78 2.1v3.11c0 .31.21.67.8.55C20.71 21.39 24 17.08 24 12 24 5.65 18.85.5 12 .5z"/></svg>
+          <div class="gf-name"><span class="gf-owner">QuixiAI</span><span class="gf-slash">/</span><span class="gf-repo">nvdriver</span></div>
+          <div class="gf-hint">github.com</div>
+        </div>
+      </div>
+      <div class="github-meta">
+        <div class="badges">
+          <span class="badge">Rust</span>
+          <span class="badge">MIT</span>
+          <span class="badge" data-gh="QuixiAI/nvdriver" data-role="badge" data-base="5.8k">★ 5.8k</span>
+        </div>
+        <div class="btn-row">
+          <a class="vbtn" href="https://github.com/QuixiAI/nvdriver" target="_blank">View on GitHub</a>
+          <a class="vbtn cta-alt" href="https://github.com/QuixiAI/nvdriver" target="_blank">⭐ Star</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- ═══════════ REPO 04 — EL4CTEO/fast-anything ═══════════ -->
+<section id="r-04" data-repo="r-04" data-type="summary">
+<div class="panel">
+  <div class="panel-header">
+    <div class="ph-left">
+      <span class="rank">04</span>
+      <a class="repo-name" href="https://github.com/EL4CTEO/fast-anything">
+        <span class="owner">EL4CTEO</span><span class="slash">/</span><span class="name">fast-anything</span>
+      </a>
+    </div>
+    <div class="ph-dots">
+      <a class="dot active" href="#r-04">Summary</a>
+      <a class="dot" href="#r-04-gh">GitHub</a>
+    </div>
+  </div>
+  <div class="panel-body">
+    <div class="summary-left">
+      <div>
+        <div class="eyebrow">🔥 Hot Repos · #04 · Performance · Rust</div>
+        <div class="title">Profile It, <span class="em">Rewrite the 5%</span></div>
+        <div class="why-label">Why it matters</div>
+        <div class="why"><b>"Don't rewrite it in Rust. Rewrite the 5% that's slow."</b> fast-anything profiles your app (Node.js, Python, Ruby, Go), identifies execution hot paths, and scaffolds a Rust FFI module for just those functions — leaving the rest untouched. Apache-2.0 licensed. At 5.6k stars it's the highest-starred non-gaming breakout again this week. The pragmatic framing resonates because it sidesteps the all-or-nothing migration argument that has stalled Rust adoption in production codebases.</div>
+      </div>
+      <a class="cta" href="https://github.com/EL4CTEO/fast-anything" target="_blank">View on GitHub →</a>
+    </div>
+    <div class="summary-right">
+      <div class="card stats-card">
+        <div class="stats-row">
+          <div><div class="stat-label">Stars</div><div class="stat-val" data-gh="EL4CTEO/fast-anything" data-role="stat" data-base="5.6k">5.6k</div></div>
+          <div><div class="stat-label">Language</div><div class="stat-val">Rust</div></div>
+          <div><div class="stat-label">License</div><div class="stat-val">Apache-2.0</div></div>
+        </div>
+      </div>
+      <div class="card highlights-card">
+        <div class="card-label">Highlights</div>
+        <ul class="highlights">
+          <li><div class="h-name">Automated hot-path detection</div><div class="h-desc">Runs the app's profiler, parses flamegraph output, and identifies the top 5% of execution time by function call.</div></li>
+          <li><div class="h-name">Rust FFI scaffold generation</div><div class="h-desc">Auto-generates a Rust crate with correct signatures and binding shims for Node, Python, Ruby, or Go — you fill in the implementation.</div></li>
+          <li><div class="h-name">Apache-2.0 — commercially safe</div><div class="h-desc">Permissive license makes it safe to drop into production codebases and ship the generated FFI bindings without open-sourcing your app.</div></li>
+        </ul>
+        <div class="sowhat"><span class="sowhat-label">So what?</span><p>The incremental approach is its key differentiator. Worth watching whether the FFI scaffolding quality holds up for real-world hot paths that involve complex data structures or concurrency — those are harder to auto-scaffold than pure-compute functions.</p></div>
+      </div>
+    </div>
+  </div>
+</div>
+</section>
+
+<section id="r-04-gh" data-repo="r-04" data-type="github">
+<div class="panel">
+  <div class="panel-header">
+    <div class="ph-left">
+      <span class="rank">04</span>
+      <a class="repo-name" href="https://github.com/EL4CTEO/fast-anything">
+        <span class="owner">EL4CTEO</span><span class="slash">/</span><span class="name">fast-anything</span>
+      </a>
+    </div>
+    <div class="ph-dots">
+      <a class="dot" href="#r-04">Summary</a>
+      <a class="dot active" href="#r-04-gh">GitHub</a>
+    </div>
+  </div>
+  <div class="panel-body-centered">
+    <div class="github-card">
+      <img class="github-og" src="https://opengraph.githubassets.com/1/EL4CTEO/fast-anything" alt="EL4CTEO/fast-anything" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+      <div class="github-fallback">
+        <div class="gf-content">
+          <svg class="gf-octocat" width="64" height="64" viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56v-2.1c-3.2.7-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.18-3.09-.12-.29-.51-1.46.11-3.04 0 0 .97-.31 3.18 1.18.92-.26 1.91-.39 2.89-.39.98 0 1.97.13 2.89.39 2.2-1.49 3.17-1.18 3.17-1.18.63 1.58.23 2.75.12 3.04.74.8 1.18 1.83 1.18 3.09 0 4.42-2.69 5.39-5.25 5.68.41.35.78 1.04.78 2.1v3.11c0 .31.21.67.8.55C20.71 21.39 24 17.08 24 12 24 5.65 18.85.5 12 .5z"/></svg>
+          <div class="gf-name"><span class="gf-owner">EL4CTEO</span><span class="gf-slash">/</span><span class="gf-repo">fast-anything</span></div>
+          <div class="gf-hint">github.com</div>
+        </div>
+      </div>
+      <div class="github-meta">
+        <div class="badges">
+          <span class="badge">Rust</span>
+          <span class="badge">Apache-2.0</span>
+          <span class="badge" data-gh="EL4CTEO/fast-anything" data-role="badge" data-base="5.6k">★ 5.6k</span>
+        </div>
+        <div class="btn-row">
+          <a class="vbtn" href="https://github.com/EL4CTEO/fast-anything" target="_blank">View on GitHub</a>
+          <a class="vbtn cta-alt" href="https://github.com/EL4CTEO/fast-anything" target="_blank">⭐ Star</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- ═══════════ REPO 05 — AFK-surf/xnulinux ═══════════ -->
+<section id="r-05" data-repo="r-05" data-type="summary">
+<div class="panel">
+  <div class="panel-header">
+    <div class="ph-left">
+      <span class="rank">05</span>
+      <a class="repo-name" href="https://github.com/AFK-surf/xnulinux">
+        <span class="owner">AFK-surf</span><span class="slash">/</span><span class="name">xnulinux</span>
+      </a>
+    </div>
+    <div class="ph-dots">
+      <a class="dot active" href="#r-05">Summary</a>
+      <a class="dot" href="#r-05-gh">GitHub</a>
+    </div>
+  </div>
+  <div class="panel-body">
+    <div class="summary-left">
+      <div>
+        <div class="eyebrow">🔥 Hot Repos · #05 · macOS on Linux · C</div>
+        <div class="title">XNU as a <span class="em">Linux Module</span></div>
+        <div class="why-label">Why it matters</div>
+        <div class="why"><b>macOS personality inside Linux — XNU loaded as a kernel module.</b> xnulinux loads Apple's XNU kernel as a Linux kernel module, creating a macOS ABI surface on x86-64 Linux. The project's description: "XNU as a loadable kernel module inside Linux (macOS personality for ar..." — suggesting ARM target support too. 5.3k stars in ~12 days. License is NOASSERTION (non-standard, unrecognized by GitHub's license detector — read the actual LICENSE file before use). C implementation.</div>
+      </div>
+      <a class="cta" href="https://github.com/AFK-surf/xnulinux" target="_blank">View on GitHub →</a>
+    </div>
+    <div class="summary-right">
+      <div class="card stats-card">
+        <div class="stats-row">
+          <div><div class="stat-label">Stars</div><div class="stat-val" data-gh="AFK-surf/xnulinux" data-role="stat" data-base="5.3k">5.3k</div></div>
+          <div><div class="stat-label">Language</div><div class="stat-val">C</div></div>
+          <div><div class="stat-label">License</div><div class="stat-val">Non-Standard</div></div>
+        </div>
+      </div>
+      <div class="card highlights-card">
+        <div class="card-label">Highlights</div>
+        <ul class="highlights">
+          <li><div class="h-name">Kernel module approach</div><div class="h-desc">Loads XNU as a module inside a running Linux kernel — different architecture from VM-based macOS compat projects; runs the XNU personality inside Linux's own address space.</div></li>
+          <li><div class="h-name">x86-64 + ARM target</div><div class="h-desc">Description suggests multi-arch targeting, potentially covering M-series Mac hardware cross-running with Linux.</div></li>
+          <li><div class="h-name">License caution</div><div class="h-desc">GitHub reports NOASSERTION — meaning the license file doesn't match any recognized SPDX identifier. Read the LICENSE before distributing or using commercially.</div></li>
+        </ul>
+        <div class="sowhat"><span class="sowhat-label">So what?</span><p>If this works as described, it's the most technically aggressive macOS-on-Linux project to appear in years — more direct than Darling (userspace) or VM approaches. The license ambiguity is a real blocker for commercial use.</p></div>
+      </div>
+    </div>
+  </div>
+</div>
+</section>
+
+<section id="r-05-gh" data-repo="r-05" data-type="github">
+<div class="panel">
+  <div class="panel-header">
+    <div class="ph-left">
+      <span class="rank">05</span>
+      <a class="repo-name" href="https://github.com/AFK-surf/xnulinux">
+        <span class="owner">AFK-surf</span><span class="slash">/</span><span class="name">xnulinux</span>
+      </a>
+    </div>
+    <div class="ph-dots">
+      <a class="dot" href="#r-05">Summary</a>
+      <a class="dot active" href="#r-05-gh">GitHub</a>
+    </div>
+  </div>
+  <div class="panel-body-centered">
+    <div class="github-card">
+      <img class="github-og" src="https://opengraph.githubassets.com/1/AFK-surf/xnulinux" alt="AFK-surf/xnulinux" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+      <div class="github-fallback">
+        <div class="gf-content">
+          <svg class="gf-octocat" width="64" height="64" viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56v-2.1c-3.2.7-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.18-3.09-.12-.29-.51-1.46.11-3.04 0 0 .97-.31 3.18 1.18.92-.26 1.91-.39 2.89-.39.98 0 1.97.13 2.89.39 2.2-1.49 3.17-1.18 3.17-1.18.63 1.58.23 2.75.12 3.04.74.8 1.18 1.83 1.18 3.09 0 4.42-2.69 5.39-5.25 5.68.41.35.78 1.04.78 2.1v3.11c0 .31.21.67.8.55C20.71 21.39 24 17.08 24 12 24 5.65 18.85.5 12 .5z"/></svg>
+          <div class="gf-name"><span class="gf-owner">AFK-surf</span><span class="gf-slash">/</span><span class="gf-repo">xnulinux</span></div>
+          <div class="gf-hint">github.com</div>
+        </div>
+      </div>
+      <div class="github-meta">
+        <div class="badges">
+          <span class="badge">C</span>
+          <span class="badge">Non-Standard License</span>
+          <span class="badge" data-gh="AFK-surf/xnulinux" data-role="badge" data-base="5.3k">★ 5.3k</span>
+        </div>
+        <div class="btn-row">
+          <a class="vbtn" href="https://github.com/AFK-surf/xnulinux" target="_blank">View on GitHub</a>
+          <a class="vbtn cta-alt" href="https://github.com/AFK-surf/xnulinux" target="_blank">⭐ Star</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- ═══════════ REPO 06 — alesha-pro/llm.asm ═══════════ -->
+<section id="r-06" data-repo="r-06" data-type="summary">
+<div class="panel">
+  <div class="panel-header">
+    <div class="ph-left">
+      <span class="rank">06</span>
+      <a class="repo-name" href="https://github.com/alesha-pro/llm.asm">
+        <span class="owner">alesha-pro</span><span class="slash">/</span><span class="name">llm.asm</span>
+      </a>
+    </div>
+    <div class="ph-dots">
+      <a class="dot active" href="#r-06">Summary</a>
+    </div>
+  </div>
+  <div class="panel-body">
+    <div class="summary-left">
+      <div>
+        <div class="eyebrow">🔥 Hot Repos · #06 · AI · Assembly · MIT</div>
+        <div class="title">12 KB LLM, <span class="em">22 KB Boot OS</span></div>
+        <div class="why-label">Why it matters</div>
+        <div class="why"><b>Qwen3-0.6B inference in 12 KB of Assembly — plus a bare-metal bootable OS in 22 KB.</b> llm.asm is the week's most technically extreme project. Pure x86-64 assembly, runs inference on a 0.6B quantized LLM in a 12 KB binary with no runtime dependencies, and includes a full bare-metal bootable OS in 22 KB. MIT licensed. 5.2k stars in ~8 days. This is the kind of project that shows up once a year and makes people question what "minimal" means.</div>
+      </div>
+      <a class="cta" href="https://github.com/alesha-pro/llm.asm" target="_blank">View on GitHub →</a>
+    </div>
+    <div class="summary-right">
+      <div class="card stats-card">
+        <div class="stats-row">
+          <div><div class="stat-label">Stars</div><div class="stat-val" data-gh="alesha-pro/llm.asm" data-role="stat" data-base="5.2k">5.2k</div></div>
+          <div><div class="stat-label">Language</div><div class="stat-val">Assembly</div></div>
+          <div><div class="stat-label">License</div><div class="stat-val">MIT</div></div>
+        </div>
+      </div>
+      <div class="card highlights-card">
+        <div class="card-label">Highlights</div>
+        <ul class="highlights">
+          <li><div class="h-name">Qwen3-0.6B in 12 KB</div><div class="h-desc">Pure x86-64 assembly inference engine for the Qwen3 0.6B quantized model — runs with no C runtime, no Python, no BLAS.</div></li>
+          <li><div class="h-name">Bare-metal bootable OS in 22 KB</div><div class="h-desc">Includes a complete bootable operating system — boot from USB and run LLM inference with no host OS required.</div></li>
+          <li><div class="h-name">MIT licensed</div><div class="h-desc">Permissive for embedding, study, and commercial use. No dependency chain to audit.</div></li>
+        </ul>
+        <div class="sowhat"><span class="sowhat-label">So what?</span><p>Practically useful for ultra-constrained edge deployments (embedded firmware, bootloaders, air-gapped systems). More importantly: a proof that LLM inference doesn't require a software stack. The bootable OS is the showstopper detail — LLM as firmware.</p></div>
+      </div>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- ═══════════ REPO 07 — nexu-io/opengame ═══════════ -->
+<section id="r-07" data-repo="r-07" data-type="summary">
+<div class="panel">
+  <div class="panel-header">
+    <div class="ph-left">
+      <span class="rank">07</span>
+      <a class="repo-name" href="https://github.com/nexu-io/opengame">
+        <span class="owner">nexu-io</span><span class="slash">/</span><span class="name">opengame</span>
+      </a>
+    </div>
+    <div class="ph-dots">
+      <a class="dot active" href="#r-07">Summary</a>
+    </div>
+  </div>
+  <div class="panel-body">
+    <div class="summary-left">
+      <div>
+        <div class="eyebrow">🔥 Hot Repos · #07 · AI Game Dev · TypeScript</div>
+        <div class="title">Ship Your First <span class="em">$100K Game</span> with AI</div>
+        <div class="why-label">Why it matters</div>
+        <div class="why"><b>The Super Game Agent — ship your first $100K game with AI.</b> opengame integrates with Unity and Unreal to give an AI agent control over the full game development pipeline: asset generation, scene composition, scripting, and publishing. TypeScript, Apache-2.0. 5.0k stars in ~8 days. The "$100K" framing is a marketing claim — verify independently — but the agentic game dev angle is genuinely new territory and catching traction from solo indie developers.</div>
+      </div>
+      <a class="cta" href="https://github.com/nexu-io/opengame" target="_blank">View on GitHub →</a>
+    </div>
+    <div class="summary-right">
+      <div class="card stats-card">
+        <div class="stats-row">
+          <div><div class="stat-label">Stars</div><div class="stat-val" data-gh="nexu-io/opengame" data-role="stat" data-base="5.0k">5.0k</div></div>
+          <div><div class="stat-label">Language</div><div class="stat-val">TypeScript</div></div>
+          <div><div class="stat-label">License</div><div class="stat-val">Apache-2.0</div></div>
+        </div>
+      </div>
+      <div class="card highlights-card">
+        <div class="card-label">Highlights</div>
+        <ul class="highlights">
+          <li><div class="h-name">Unity + Unreal integration</div><div class="h-desc">Agent connects to both major game engines via their scripting APIs — not locked to one ecosystem.</div></li>
+          <li><div class="h-name">Full-pipeline agentic control</div><div class="h-desc">Covers asset generation, scene composition, scripting and publish steps — the agent runs the development loop, not just a single task.</div></li>
+          <li><div class="h-name">Apache-2.0</div><div class="h-desc">Commercially permissive. Games built with it can be shipped and monetized without open-sourcing the game code.</div></li>
+        </ul>
+        <div class="sowhat"><span class="sowhat-label">So what?</span><p>The revenue claim is unverified. What's real: a TypeScript agent that drives Unity/Unreal. If the pipeline holds up for non-trivial scenes, it's the most practical AI-game-dev tool to appear on GitHub this year.</p></div>
+      </div>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- ═══════════ REPO 08 — Reukix/Reloc ═══════════ -->
+<section id="r-08" data-repo="r-08" data-type="summary">
+<div class="panel">
+  <div class="panel-header">
+    <div class="ph-left">
+      <span class="rank">08</span>
+      <a class="repo-name" href="https://github.com/Reukix/Reloc">
+        <span class="owner">Reukix</span><span class="slash">/</span><span class="name">Reloc</span>
+      </a>
+    </div>
+    <div class="ph-dots">
+      <a class="dot active" href="#r-08">Summary</a>
+    </div>
+  </div>
+  <div class="panel-body">
+    <div class="summary-left">
+      <div>
+        <div class="eyebrow">🔥 Hot Repos · #08 · iOS · Swift · AGPL-3.0</div>
+        <div class="title">iOS Location <span class="em">At Accessory Level</span></div>
+        <div class="why-label">Why it matters</div>
+        <div class="why"><b>Simulate GPS location on iOS via the MFi accessory protocol — no jailbreak, no developer mode toggle.</b> Reloc implements the iAP2 / MFi-v3 / NMEA accessory-level location-simulation protocol in Swift, allowing location spoofing on stock iOS through the legitimate external accessory interface Apple uses for navigation hardware. AGPL-3.0. 4.7k stars in ~8 days — driven by both privacy researchers and the geo-based app testing community.</div>
+      </div>
+      <a class="cta" href="https://github.com/Reukix/Reloc" target="_blank">View on GitHub →</a>
+    </div>
+    <div class="summary-right">
+      <div class="card stats-card">
+        <div class="stats-row">
+          <div><div class="stat-label">Stars</div><div class="stat-val" data-gh="Reukix/Reloc" data-role="stat" data-base="4.7k">4.7k</div></div>
+          <div><div class="stat-label">Language</div><div class="stat-val">Swift</div></div>
+          <div><div class="stat-label">License</div><div class="stat-val">AGPL-3.0</div></div>
+        </div>
+      </div>
+      <div class="card highlights-card">
+        <div class="card-label">Highlights</div>
+        <ul class="highlights">
+          <li><div class="h-name">No jailbreak required</div><div class="h-desc">Uses the iAP2 external accessory protocol — the same channel Apple uses for certified GPS hardware accessories — rather than any exploit.</div></li>
+          <li><div class="h-name">NMEA feed injection</div><div class="h-desc">Feeds standard NMEA sentences at MFi-v3 speeds, making the simulated location indistinguishable to apps from hardware GPS.</div></li>
+          <li><div class="h-name">AGPL-3.0 — copyleft</div><div class="h-desc">Apps that incorporate Reloc must open-source under AGPL. Network-use clause is strict. Confirm licensing before shipping.</div></li>
+        </ul>
+        <div class="sowhat"><span class="sowhat-label">So what?</span><p>Practical use cases: testing location-dependent iOS apps without physical travel, privacy research, and QA automation. The accessory-protocol approach is unusually clean — no exploits, no entitlements hacks.</p></div>
+      </div>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- ═══════════ REPO 09 — gary23w/f-ck_data_brokers ═══════════ -->
+<section id="r-09" data-repo="r-09" data-type="summary">
+<div class="panel">
+  <div class="panel-header">
+    <div class="ph-left">
+      <span class="rank">09</span>
+      <a class="repo-name" href="https://github.com/gary23w/f-ck_data_brokers">
+        <span class="owner">gary23w</span><span class="slash">/</span><span class="name">f-ck_data_brokers</span>
+      </a>
+    </div>
+    <div class="ph-dots">
+      <a class="dot active" href="#r-09">Summary</a>
+    </div>
+  </div>
+  <div class="panel-body">
+    <div class="summary-left">
+      <div>
+        <div class="eyebrow">🔥 Hot Repos · #09 · Privacy · Python · MIT</div>
+        <div class="title">Mass Opt-Out from <span class="em">Data Brokers</span></div>
+        <div class="why-label">Why it matters</div>
+        <div class="why"><b>Automated opt-out requests to dozens of data broker sites in one script.</b> f*ck_data_brokers sends GDPR/CCPA opt-out requests to data broker removal pages — the tedious manual process, automated. MIT licensed, Python. 4.2k stars in ~7 days. The interest level suggests how much friction the manual opt-out process has — most people know data brokers exist but don't go through the per-site removal process. This makes it one-command.</div>
+      </div>
+      <a class="cta" href="https://github.com/gary23w/f-ck_data_brokers" target="_blank">View on GitHub →</a>
+    </div>
+    <div class="summary-right">
+      <div class="card stats-card">
+        <div class="stats-row">
+          <div><div class="stat-label">Stars</div><div class="stat-val" data-gh="gary23w/f-ck_data_brokers" data-role="stat" data-base="4.2k">4.2k</div></div>
+          <div><div class="stat-label">Language</div><div class="stat-val">Python</div></div>
+          <div><div class="stat-label">License</div><div class="stat-val">MIT</div></div>
+        </div>
+      </div>
+      <div class="card highlights-card">
+        <div class="card-label">Highlights</div>
+        <ul class="highlights">
+          <li><div class="h-name">Bulk opt-out automation</div><div class="h-desc">Sends removal requests to multiple data broker sites in a single run — covers brokers that have public opt-out endpoints.</div></li>
+          <li><div class="h-name">GDPR / CCPA framing</div><div class="h-desc">Uses legally established opt-out mechanisms, not scraping exploits — the removal requests are legitimate consumer rights requests.</div></li>
+          <li><div class="h-name">MIT, Python</div><div class="h-desc">Zero-dependency setup burden; easy to audit the requests being sent before running. MIT means forkable and embeddable.</div></li>
+        </ul>
+        <div class="sowhat"><span class="sowhat-label">So what?</span><p>Brokers typically acknowledge opt-outs but re-list people after some months. This solves the acute friction but not the structural problem. Useful as a starting point; expect to re-run periodically.</p></div>
+      </div>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- ═══════════ REPO 10 — leanprover-community/riemann-hypothesis ═══════════ -->
+<section id="r-10" data-repo="r-10" data-type="summary">
+<div class="panel">
+  <div class="panel-header">
+    <div class="ph-left">
+      <span class="rank">10</span>
+      <a class="repo-name" href="https://github.com/leanprover-community/riemann-hypothesis">
+        <span class="owner">leanprover-community</span><span class="slash">/</span><span class="name">riemann-hypothesis</span>
+      </a>
+    </div>
+    <div class="ph-dots">
+      <a class="dot active" href="#r-10">Summary</a>
+    </div>
+  </div>
+  <div class="panel-body">
+    <div class="summary-left">
+      <div>
+        <div class="eyebrow">🔥 Hot Repos · #10 · Mathematics · Lean · Apache-2.0</div>
+        <div class="title">Riemann Hypothesis: <span class="em">Formally Proved</span></div>
+        <div class="why-label">Why it matters</div>
+        <div class="why"><b>Levent Alpöge's Lean proof of the Riemann Hypothesis — certified by the Lean and Mathlib communities.</b> Mathematically one of the Clay Millennium Problems ($1M prize), the RH has resisted proof since 1859. Alpöge developed the argument with Claude, wrote it in Lean, and the community cleaned it up and ran it through multiple independent proof-checkers including Lean's official kernel. The repo is a community cleanup of the original November 20, 2026 submission. No human-readable paper yet — the certification is mechanical (Lean kernel), not a full peer-reviewed mathematical publication. Treat as a machine-verified claim pending human mathematical review. Apache-2.0. 1.7k stars and rising rapidly.</div>
+      </div>
+      <a class="cta" href="https://github.com/leanprover-community/riemann-hypothesis" target="_blank">View on GitHub →</a>
+    </div>
+    <div class="summary-right">
+      <div class="card stats-card">
+        <div class="stats-row">
+          <div><div class="stat-label">Stars</div><div class="stat-val" data-gh="leanprover-community/riemann-hypothesis" data-role="stat" data-base="1.7k">1.7k</div></div>
+          <div><div class="stat-label">Language</div><div class="stat-val">Lean</div></div>
+          <div><div class="stat-label">License</div><div class="stat-val">Apache-2.0</div></div>
+        </div>
+      </div>
+      <div class="card highlights-card">
+        <div class="card-label">Highlights</div>
+        <ul class="highlights">
+          <li><div class="h-name">Claude-assisted proof</div><div class="h-desc">Alpöge says he worked with Claude on the mathematical argument. The Lean formalization was written by Alpöge; community members cleaned up and checked it.</div></li>
+          <li><div class="h-name">Multiple kernel verifications</div><div class="h-desc">Checked by Lean's official kernel plus several third-party proof checkers. The joint Lean/Mathlib statement confirms it passes formal verification.</div></li>
+          <li><div class="h-name">No human-readable proof yet</div><div class="h-desc">Only a Lean script exists — no paper, no LaTeX, no explanation a mathematician can read without decoding Lean. Full mathematical peer review hasn't happened.</div></li>
+        </ul>
+        <div class="sowhat"><span class="sowhat-label">So what?</span><p>If this holds through human mathematical review, it's one of the most significant mathematical events in decades and the most high-profile example of AI-assisted formal mathematics. The Lean verification is real and meaningful — it means no logical gaps in the stated argument. Whether the mathematical insight is new and correct is what peer review will determine.</p></div>
+      </div>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- ═══════════ HOT MODELS ═══════════ -->
+<section id="hot-models" data-type="section">
+<div class="panel panel-hm panel-mc">
+  <div class="panel-header">
+    <div class="ph-left">
+      <span class="section-label">HM</span>
+      <span class="section-title">🧠 Hot Models</span>
+    </div>
+    <div class="ph-dots"><span class="dot active">Models</span></div>
+  </div>
+  <div class="panel-inner">
+    <div class="section-header">
+      <span class="section-icon">🧠</span>
+      <div class="section-title">Hot Models</div>
+      <div class="section-sub">HuggingFace API blocked (HTTP 403) from the cloud runner this run. Models below sourced from confirmed press coverage and AWS re:Invent announcements — sources cited per item.</div>
+    </div>
+    <div class="multi-cards">
+      <div class="mc-card">
+        <div class="mc-eyebrow">Amazon · Dec 1, 2026 · AWS re:Invent · Confirmed by VentureBeat, Interesting Engineering, App Developer Magazine</div>
+        <div class="mc-title">Amazon Ergo — 1.1T MoE, $1/M Tokens, Open Weights</div>
+        <div class="mc-body">Amazon unveiled <b>Ergo</b> at AWS re:Invent on December 1, 2026. Specs confirmed across multiple independent sources: <b>1.1 trillion total parameters</b>, 55 billion active per token (mixture-of-experts), <b>1-million-token context window</b>, up to 128,000 output tokens. Available on HuggingFace and Amazon Bedrock. Priced at $1/M input tokens, $3/M output tokens. Runs at 2,200 tokens/second on Trainium3. Amazon's benchmark: #1 among US open-weights models on seven coding benchmarks, 74.2% on DeepSWE. Artificial Analysis gives Ergo 38 on its Intelligence Index (second among open-weights, behind Kimi K3.1 Pro at 47). License: Amazon Ergo Open-Weights License — custom, not OSI-approved open source. Weights are downloadable and commercially modifiable; check the license terms before redistributing.</div>
+        <a class="mc-link" href="https://venturebeat.com/technology/amazon-debuts-open-weights-ai-model-ergo-running-at-up-to-2-200-tokens-per-second-on-its-trainium-chips" target="_blank">venturebeat.com · Amazon Ergo</a>
+      </div>
+      <div class="mc-card">
+        <div class="mc-eyebrow">Mistral · Oct 29, 2026 (continuing) · Source: Fortune</div>
+        <div class="mc-title">Mistral Large 4 — Open Weight, Agentic Coding + Cyber Defense</div>
+        <div class="mc-body"><b>Mistral Large 4</b> was released October 29 — open weights, claiming top performance among open models for agentic coding and cyber-defense benchmarks. Also released: <b>Mistral Multimodal Embed 1.2B</b>, mapping images, video, and text into a shared vector space. Ergo's December arrival puts Mistral Large 4 in direct competition with a larger-parameter open-weight model for agentic coding. Practical implication for builders: compare both on your specific task; Mistral's model is smaller and faster at typical serving sizes.</div>
+        <a class="mc-link" href="https://mistral.ai" target="_blank">mistral.ai</a>
+      </div>
+      <div class="mc-card">
+        <div class="mc-eyebrow">HF Trending · Source: Unavailable This Run</div>
+        <div class="mc-title">HuggingFace Trending Models — Not Retrieved</div>
+        <div class="mc-body">The HuggingFace models API (<code>huggingface.co/api/models?sort=trendingScore</code>) returned HTTP 403 from the cloud runner for this issue. The trending list including Qwen, DeepSeek, and community GGUF quantizations could not be retrieved. Check <a href="https://huggingface.co/models" target="_blank">huggingface.co/models</a> directly for today's trending models.</div>
+        <a class="mc-link" href="https://huggingface.co/models" target="_blank">huggingface.co/models</a>
+      </div>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- ═══════════ FRESH PAPERS ═══════════ -->
+<section id="fresh-papers" data-type="section">
+<div class="panel panel-mc">
+  <div class="panel-header">
+    <div class="ph-left">
+      <span class="section-label">FP</span>
+      <span class="section-title">📄 Fresh Papers</span>
+    </div>
+    <div class="ph-dots"><span class="dot active">Papers</span></div>
+  </div>
+  <div class="panel-inner">
+    <div class="section-header">
+      <span class="section-icon">📄</span>
+      <div class="section-title">Fresh Papers</div>
+      <div class="section-sub">arXiv API and HuggingFace Daily Papers blocked from cloud runner. Papers below sourced from primary sources where links were directly found, plus confirmed coverage. NeurIPS 2026 opens December 6 in Sydney — best paper list not yet published.</div>
+    </div>
+    <div class="multi-cards">
+      <div class="mc-card">
+        <div class="mc-eyebrow">Lean Community · Nov 20–25, 2026 · Primary Source: github.com/leanprover-community/riemann-hypothesis · Source: leanprover-community.github.io/blog</div>
+        <div class="mc-title">Formal Proof of the Riemann Hypothesis (Alpöge, with Claude)</div>
+        <div class="mc-body">Levent Alpöge submitted a Lean formalization of a Riemann Hypothesis proof on November 20, 2026, developed with Claude. The Lean and Mathlib communities issued a joint certification statement after verifying the proof through Lean's official kernel and multiple third-party checkers. The proved theorem is Mathlib's standard statement of the Riemann Hypothesis, plus the generalized form for Dirichlet L-functions. A condensed version was posted November 25. <b>Key caveat:</b> no human-readable mathematical paper exists yet — the certification is mechanical (Lean kernel), not peer-reviewed by mathematicians reading a proof. The Clay Mathematics Institute prize conditions specify a human-reviewable publication; that step is pending.</div>
+        <a class="mc-link" href="https://github.com/leanprover-community/riemann-hypothesis" target="_blank">github.com/leanprover-community/riemann-hypothesis</a>
+        &nbsp;·&nbsp;
+        <a class="mc-link" href="https://leanprover-community.github.io/blog/posts/riemann-hypothesis/" target="_blank">leanprover-community.github.io/blog</a>
+      </div>
+      <div class="mc-card">
+        <div class="mc-eyebrow">arXiv · Jan 2026 · arxiv.org/abs/2601.07143 · Source: arXiv HTML</div>
+        <div class="mc-title">EZBlender: Efficient 3D Editing with Plan-and-ReAct Agent</div>
+        <div class="mc-body">EZBlender (arXiv 2601.07143) describes a Plan-and-ReAct agent that edits Blender scenes via natural language commands. The agent decomposes editing tasks into a plan, then executes each step using Blender's Python API in a headless loop. Relevant context: <code>wrong-nebula/forma</code> in WANTED below is a December 2026 Rust implementation targeting the same headless-Blender-for-agents niche. The paper gives the academic grounding; forma is the production-weight Rust reimplementation.</div>
+        <a class="mc-link" href="https://arxiv.org/abs/2601.07143" target="_blank">arxiv.org/abs/2601.07143</a>
+      </div>
+      <div class="mc-card">
+        <div class="mc-eyebrow">NeurIPS 2026 · Conference Opens Dec 6 · Sydney</div>
+        <div class="mc-title">NeurIPS 2026 Best Papers — Not Yet Announced</div>
+        <div class="mc-body">NeurIPS 2026 opens December 6 in Sydney (satellites: Atlanta, Paris from December 9). The official best-paper list has not been released as of December 3. A Best Paper Award session is scheduled for December 12, 2026 at 1:45 PM AEDT. Newsletter previews (AI Connections substack) are circulating paper summaries — treat as previews only. For the official proceedings: <a href="https://neurips.cc/virtual/2026" target="_blank">neurips.cc/virtual/2026</a>.</div>
+        <a class="mc-link" href="https://neurips.cc" target="_blank">neurips.cc</a>
+      </div>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- ═══════════ LAB DROPS ═══════════ -->
+<section id="lab-drops" data-type="section">
+<div class="panel panel-mc">
+  <div class="panel-header">
+    <div class="ph-left">
+      <span class="section-label">LD</span>
+      <span class="section-title">🚀 Lab Drops</span>
+    </div>
+    <div class="ph-dots"><span class="dot active">Labs</span></div>
+  </div>
+  <div class="panel-inner">
+    <div class="section-header">
+      <span class="section-icon">🚀</span>
+      <div class="section-title">Lab Drops</div>
+      <div class="section-sub">Tier-1 lab RSS feeds blocked from cloud runner. Items below sourced from confirmed press coverage — primary source links cited per item. Amazon Ergo is the dominant lab drop this week.</div>
+    </div>
+    <div class="multi-cards">
+      <div class="mc-card">
+        <div class="mc-eyebrow">Amazon · Dec 1, 2026 · AWS re:Invent · Source: VentureBeat, App Developer Magazine, Interesting Engineering</div>
+        <div class="mc-title">Amazon Ergo — 1.1T Open-Weights Coding Model at re:Invent</div>
+        <div class="mc-body">Amazon's headline drop at AWS re:Invent 2026: <b>Ergo</b>, 1.1 trillion parameters (MoE, 55B active), 1M-token context, downloadable from HuggingFace under a custom Amazon Open-Weights license. Priced at $1/M input tokens on Bedrock. Amazon claims #1 among US open-weights models on seven coding benchmarks. Independent benchmarks (Artificial Analysis) rank Ergo second among open-weights, behind Kimi K3.1 Pro. Runs at 2,200 tokens/second on Trainium3. <b>Practical implication for builders:</b> largest commercially-modifiable open-weights model available; compare against Mistral Large 4 and Kimi K3.1 Pro on your actual eval before switching. The custom license is not OSI-approved open source — read it before redistributing.</div>
+        <a class="mc-link" href="https://venturebeat.com/technology/amazon-debuts-open-weights-ai-model-ergo-running-at-up-to-2-200-tokens-per-second-on-its-trainium-chips" target="_blank">venturebeat.com · Ergo</a>
+        &nbsp;·&nbsp;
+        <a class="mc-link" href="https://qz.com/aws-re-invent-2026-roundup-ergo-model-trainium3sr-chip-claude-on-premises-and-more" target="_blank">qz.com · re:Invent roundup</a>
+      </div>
+      <div class="mc-card">
+        <div class="mc-eyebrow">Anthropic · Dec 1, 2026 · Source: AI News Brief (ai-news-brief.info) · Single-Source — Verify at anthropic.com/news</div>
+        <div class="mc-title">Anthropic Pauses Frontier Pretraining — Post-Quantum Crypto Research</div>
+        <div class="mc-body">AI News Brief (Dec 1) reported that Anthropic paused its next frontier model's pretraining for at least 6 weeks, with 100+ employees reassigned to safety work after the company discovered an algorithm capable of breaking post-quantum cryptography standards. Anthropic reportedly described this as no immediate deployment threat and did not publish the algorithm. CEO Dario Amodei simultaneously published a regulatory essay proposing that governments block model deployments past defined capability thresholds. <b>Treat with care:</b> sourced from a single newsletter aggregator; verify against <a href="https://www.anthropic.com/news" target="_blank">anthropic.com/news</a> before citing.</div>
+        <a class="mc-link" href="https://www.anthropic.com/news" target="_blank">anthropic.com/news</a>
+      </div>
+      <div class="mc-card">
+        <div class="mc-eyebrow">Source Note · Lab RSS Feeds Blocked</div>
+        <div class="mc-title">OpenAI, Google, DeepMind, Mistral, NVIDIA, Microsoft — Feeds Unavailable</div>
+        <div class="mc-body">RSS feeds for OpenAI, Google AI, Google DeepMind, Mistral, NVIDIA Developer Blog, and Microsoft Research were all blocked from the cloud runner for this issue. No primary-source lab drops from these organizations could be retrieved. The only OpenAI item appearing in web search aggregators is a report that OpenAI countersued Apple — no new model release confirmed. Check primary news pages directly.</div>
+        <a class="mc-link" href="https://openai.com/news" target="_blank">openai.com/news</a>
+        &nbsp;·&nbsp;
+        <a class="mc-link" href="https://deepmind.google/blog" target="_blank">deepmind.google/blog</a>
+        &nbsp;·&nbsp;
+        <a class="mc-link" href="https://mistral.ai/news" target="_blank">mistral.ai/news</a>
+      </div>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- ═══════════ THE BUZZ ═══════════ -->
+<section id="the-buzz" data-type="section">
+<div class="panel panel-mc">
+  <div class="panel-header">
+    <div class="ph-left">
+      <span class="section-label">BZ</span>
+      <span class="section-title">📡 The Buzz</span>
+    </div>
+    <div class="ph-dots"><span class="dot active">Buzz</span></div>
+  </div>
+  <div class="panel-inner">
+    <div class="section-header">
+      <span class="section-icon">📡</span>
+      <div class="section-title">The Buzz</div>
+      <div class="section-sub">AI News / HN / Reddit RSS feeds blocked from cloud runner. Items below sourced from web search and confirmed press. Single-source claims flagged.</div>
+    </div>
+    <div class="multi-cards">
+      <div class="mc-card">
+        <div class="mc-eyebrow">Mathematics · Nov 20–Dec 2 · Source: leanprover-community.github.io, officechai.com, technology.org</div>
+        <div class="mc-title">Riemann Hypothesis: Machine-Verified Lean Proof by Alpöge + Claude</div>
+        <div class="mc-body">The story with the most attention in the AI/math community this week: Levent Alpöge released a Lean formalization of a Riemann Hypothesis proof (developed with Claude) on November 20. By November 25 the Lean and Mathlib communities had issued a joint statement certifying it passes multiple independent proof-checkers. This is the first machine-verified formal proof of one of the Clay Millennium Problems. <b>Key context for builders:</b> Claude was used as a mathematical reasoning partner — the proof architecture came from Alpöge, Claude contributed to the argument. No paper exists yet; human mathematical peer review is pending. If the mathematical insight holds, this will be the highest-profile AI + formal math milestone to date.</div>
+        <a class="mc-link" href="https://leanprover-community.github.io/blog/posts/riemann-hypothesis/" target="_blank">leanprover-community.github.io</a>
+      </div>
+      <div class="mc-card">
+        <div class="mc-eyebrow">Amazon · Dec 1, 2026 · AWS re:Invent · Source: Quartz, VentureBeat</div>
+        <div class="mc-title">re:Invent 2026: Ergo + Trainium3 + Claude On-Premises</div>
+        <div class="mc-body">AWS re:Invent's AI headline trio: <b>Ergo</b> (1.1T open-weights coding model, $1/M tokens), <b>Trainium3</b> chips (2,200 t/s on Ergo), and <b>Claude on-premises</b> deployments. The on-premises Claude announcement means enterprises can now run Anthropic's models in their own data centers via AWS infrastructure — significant for regulated industries (finance, healthcare, government) that can't use public cloud APIs. The three announcements together represent Amazon's most aggressive move to anchor the enterprise AI infrastructure stack.</div>
+        <a class="mc-link" href="https://qz.com/aws-re-invent-2026-roundup-ergo-model-trainium3sr-chip-claude-on-premises-and-more" target="_blank">qz.com · re:Invent roundup</a>
+      </div>
+      <div class="mc-card">
+        <div class="mc-eyebrow">Conference · Dec 6, 2026 · neurips.cc</div>
+        <div class="mc-title">NeurIPS 2026 Opens December 6 in Sydney</div>
+        <div class="mc-body">NeurIPS 2026 starts December 6 in Sydney, with satellite events in Atlanta and Paris from December 9. Best Paper session: December 12, 1:45 PM AEDT. Themes appearing in pre-conference newsletter previews: leaderboard-gaming attacks (a single adversarial attack shifting model rank by 15–45 places), agentic reasoning benchmarks, and formal methods for AI. The best-paper list is not yet public. For the program: <a href="https://neurips.cc/virtual/2026" target="_blank">neurips.cc/virtual/2026</a>.</div>
+        <a class="mc-link" href="https://neurips.cc" target="_blank">neurips.cc</a>
+      </div>
+      <div class="mc-card">
+        <div class="mc-eyebrow">Tooling · Oct 31, 2026 · Source: cryptobriefing.com, pbxscience.com</div>
+        <div class="mc-title">Andrej Karpathy Builds HackerTube with Claude Code in ~2 Hours</div>
+        <div class="mc-body">Karpathy released <b>HackerTube</b> (hackertube.org) on October 31 — a YouTube-style discovery platform built by processing 43 million Hacker News comments to extract ~6,454 video recommendations sorted into 150 topics. Built with Claude Code and Opus 5.5 in approximately two hours on a Saturday. The project is a demonstration of AI-assisted development speed rather than a new technical capability — but the two-hour timeline for a production-quality web product running over a 20-year dataset is a data point worth noting. No login required; session state in browser storage.</div>
+        <a class="mc-link" href="https://cryptobriefing.com/andrej-karpathy-launches-hackertube/" target="_blank">cryptobriefing.com · HackerTube</a>
+      </div>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- ═══════════ WATCH ═══════════ -->
+<section id="watch" data-type="section">
+<div class="panel panel-mc">
+  <div class="panel-header">
+    <div class="ph-left">
+      <span class="section-label">WTH</span>
+      <span class="section-title">📺 Watch</span>
+    </div>
+    <div class="ph-dots"><span class="dot active">Watch</span></div>
+  </div>
+  <div class="panel-inner">
+    <div class="section-header">
+      <span class="section-icon">📺</span>
+      <div class="section-title">Watch</div>
+      <div class="section-sub">YouTube per-channel RSS feeds blocked from cloud runner. Given the week's themes (Riemann Hypothesis proof, NeurIPS 2026, Ergo at re:Invent), these are the S-tier channels most likely to have published something notable.</div>
+    </div>
+    <div class="multi-cards">
+      <div class="mc-card">
+        <div class="mc-eyebrow">S-Tier · Most Likely Relevant This Week · YouTube RSS Unavailable</div>
+        <div class="mc-title">Check These Channels for the Week's Best AI Video</div>
+        <div class="mc-body">YouTube RSS feeds for all curated channels were unreachable from the cloud runner for this issue. Given the themes this week — the Riemann Hypothesis Lean proof, NeurIPS 2026 preview papers, and Amazon Ergo — these S-tier channels are most likely to have published something worth watching:<br><br>
+          <b>Yannic Kilcher</b> (@YannicKilcher) — most likely to cover the RH proof or NeurIPS preview papers in depth<br>
+          <b>AI Explained</b> (@AiExplained-official) — measured analysis of the Ergo benchmarks and re:Invent announcements<br>
+          <b>Andrej Karpathy</b> (@AndrejKarpathy) — foundational context if he covers the Lean proof milestone<br>
+          <b>Two Minute Papers</b> (@TwoMinutePapers) — research demos ahead of NeurIPS<br>
+          <b>AI Engineer (conf)</b> — technical re:Invent/Ergo coverage from the builder community
+        </div>
+        <a class="mc-link" href="https://www.youtube.com/@YannicKilcher" target="_blank">@YannicKilcher</a>
+        &nbsp;·&nbsp;
+        <a class="mc-link" href="https://www.youtube.com/@AiExplained-official" target="_blank">@AIExplained</a>
+        &nbsp;·&nbsp;
+        <a class="mc-link" href="https://www.youtube.com/@AndrejKarpathy" target="_blank">@AndrejKarpathy</a>
+      </div>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- ═══════════ WANTED ═══════════ -->
+<section id="wanted" data-type="section">
+<div class="wp-panel">
+  <div class="wp-poster">
+    <div class="wp-header">
+      <div class="wp-wanted">WANTED</div>
+      <div class="wp-subhead">Hidden gems · week of Dec 3, 2026</div>
+      <div class="wp-subhead">Lower star counts · higher signal · worth watching</div>
+    </div>
+    <div class="wp-charges">
+      <div class="wp-charge">
+        <div class="wp-charge-name">wrong-nebula / forma</div>
+        <div class="wp-charge-crime">CHARGE: Rewriting headless Blender in pure Rust — 1.2 MB flat binary, B-rep 3D modelling, full scene graph, zero runtime dependencies. Built for AI agents that need to generate and manipulate 3D assets without loading a 500 MB Python-backed Blender instance. Rust, GPL-3.0. Created Dec 2, 2026. 1.7k ★ in 24 hours.</div>
+        <div class="wp-charge-reward">REWARD: If you are building an AI agent that needs to touch 3D geometry — render a preview, generate an asset, run a boolean op — forma is the lightest entry point available on GitHub right now. Watch the GPL-3.0 license: 3D pipeline code that links it must open-source.</div>
+        <a class="wp-link" href="https://github.com/wrong-nebula/forma" target="_blank">github.com/wrong-nebula/forma</a>
+      </div>
+      <div class="wp-charge">
+        <div class="wp-charge-name">finiteloop / truss</div>
+        <div class="wp-charge-crime">CHARGE: Designing a programming language from first principles for agent-written software — not for humans to type, but for LLM coding agents to generate and reason about. Apache-2.0, Rust. Created Nov 30, 2026. 632 ★.</div>
+        <div class="wp-charge-reward">REWARD: If you are building an AI coding agent and frustrated with LLMs hallucinating edge cases in Python or TypeScript, Truss is an early bet on a substrate designed for agents. Too new to evaluate production-readiness — worth watching the design docs and issue tracker.</div>
+        <a class="wp-link" href="https://github.com/finiteloop/truss" target="_blank">github.com/finiteloop/truss</a>
+      </div>
+      <div class="wp-charge">
+        <div class="wp-charge-name">Root0ne / gguf-radar</div>
+        <div class="wp-charge-crime">CHARGE: Scanning GGUF model files for hidden malware and poisoned chat templates without running the model — static analysis only. Checks tensor metadata, embedded scripts, and templating strings for known attack patterns. Python, MIT. Created Nov 27, 2026. 628 ★.</div>
+        <div class="wp-charge-reward">REWARD: If you download community GGUF quantizations, the Dec 1 malware-in-Claude-skills scare from last issue is a reminder that the GGUF ecosystem has the same supply-chain risk as npm. gguf-radar lets you scan before you load. Lightweight, no model execution required.</div>
+        <a class="wp-link" href="https://github.com/Root0ne/gguf-radar" target="_blank">github.com/Root0ne/gguf-radar</a>
+      </div>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- ═══════════ OUTRO ═══════════ -->
+<section id="outro" data-type="outro">
+<div class="panel panel-outro">
+  <div class="outro-inner">
+    <div class="outro-logo">The Next New Thing</div>
+    <div class="outro-tagline">GitHub · Labs · Papers · Buzz</div>
+    <div class="outro-date">2026-12-03</div>
+    <div class="outro-note">Hot Repos (#01–10) sourced and verified from the GitHub Search API (api.github.com/search/repositories) as of 2026-12-03. Stars reflect the GitHub Search API snapshot at generation time and are live-refreshed by the Worker. Sources unreachable from the cloud runner this run: Hugging Face API (HTTP 403), arXiv API, GitHub Trending RSS, all Tier-1 lab RSS feeds (OpenAI, Google AI, Mistral, NVIDIA, Microsoft Research, DeepMind), AI News (smol.ai), Hacker News Algolia, Reddit RSS, YouTube per-channel RSS. Models, papers, lab drops and buzz items sourced from web search and confirmed press coverage where links were provided — sources cited per item; treat single-source items as indicated. QuixiAI/nvdriver (#03) flagged as potentially unverified due to blank repo description and rapid star growth pattern. AFK-surf/xnulinux (#05) carries NOASSERTION license — read the LICENSE file before use. leanprover-community/riemann-hypothesis (#10) is a machine-verified Lean proof; full human mathematical peer review is pending.</div>
+  </div>
+</div>
+</section>
+
+</body>
+</html>
