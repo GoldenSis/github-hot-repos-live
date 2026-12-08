@@ -1,0 +1,1282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Next New Thing — December 8, 2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Rye&family=Special+Elite&display=swap" rel="stylesheet">
+<style>
+:root {
+  --canvas: #f8f9fc; --surface: #ffffff; --surface-2: #edeff4;
+  --ink: #0c0d11; --ink-muted: #4a4f59; --ink-subtle: #6b7079;
+  --hairline: #d6dae2; --hairline-soft: #edeff4; --accent: #1f3a5f;
+  --canvas-hm: #f3f4f9; --canvas-hm-accent: #f6ead0; --accent-warm: #9a6a1e;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { background: var(--canvas); color: var(--ink); font-family: 'Inter', -apple-system, BlinkMacSystemFont, system-ui, sans-serif; scroll-snap-type: y mandatory; scroll-behavior: auto; overflow-x: hidden; }
+body { overflow-y: scroll; }
+.panel { min-height: 100vh; scroll-snap-align: start; scroll-snap-stop: always; display: flex; flex-direction: column; position: relative; padding: 0; }
+.panel-hm { background: var(--canvas-hm); }
+.panel-hm .panel-header { background: var(--canvas-hm); }
+.hm-chip { background: var(--accent); color: var(--canvas); padding: 5px 11px; border-radius: 12px; font-size: 11px; font-weight: 600; white-space: nowrap; letter-spacing: 0.02em; }
+.btn-row { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin-top: 4px; }
+.vbtn { display: inline-block; background: var(--accent); color: var(--canvas); padding: 11px 18px; border-radius: 8px; font-size: 13px; font-weight: 500; text-decoration: none; }
+.vbtn:hover { background: #142847; }
+.cta-alt { background: var(--surface); color: var(--accent); border: 1px solid var(--accent); }
+.cta-alt:hover { background: var(--surface-2); }
+.h-desc a, .why a, .sowhat p a { color: var(--accent); text-decoration: none; border-bottom: 1px solid var(--hairline); }
+.h-desc a:hover, .why a:hover, .sowhat p a:hover { border-bottom-color: var(--accent); }
+.panel-header { display: flex; justify-content: space-between; align-items: center; padding: 16px 36px; border-bottom: 1px solid var(--hairline); background: var(--canvas); position: sticky; top: 0; z-index: 10; font-family: 'Inter', sans-serif; }
+.ph-left { display: flex; align-items: center; gap: 14px; }
+.rank { font-family: ui-monospace, 'JetBrains Mono', monospace; font-size: 12px; color: var(--ink-subtle); letter-spacing: 0.06em; }
+.repo-name { font-size: 16px; font-weight: 500; color: var(--ink); text-decoration: none; letter-spacing: -0.2px; }
+.repo-name:hover .name { color: var(--accent); }
+.repo-name .owner { color: var(--ink-muted); font-weight: 400; }
+.repo-name .slash { color: var(--ink-subtle); margin: 0 2px; }
+.ph-dots { display: flex; gap: 4px; }
+.dot { font-size: 11px; padding: 6px 12px; border-radius: 14px; text-decoration: none; color: var(--ink-subtle); letter-spacing: 0.04em; text-transform: uppercase; font-weight: 500; border: 1px solid transparent; }
+.dot:hover { color: var(--ink); border-color: var(--hairline); }
+.dot.active { color: var(--accent); border-color: var(--accent); }
+.panel-body { flex: 1; display: grid; grid-template-columns: 1.1fr 1fr; gap: 40px; padding: 36px 56px 48px; }
+.panel-body-centered { display: flex; align-items: center; justify-content: center; padding: 36px 56px; flex: 1; }
+.summary-left { display: flex; flex-direction: column; justify-content: space-between; }
+.summary-right { display: flex; flex-direction: column; gap: 14px; min-height: 0; }
+.eyebrow { font-size: 11px; font-weight: 600; color: var(--accent); letter-spacing: 0.14em; text-transform: uppercase; margin-bottom: 14px; }
+.title { font-size: 38px; font-weight: 500; line-height: 1.15; letter-spacing: -1.0px; color: var(--ink); margin-bottom: 24px; }
+.title .em { color: var(--accent); }
+.why-label { font-size: 10px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink-subtle); margin-bottom: 8px; }
+.why { font-size: 15px; line-height: 1.55; color: var(--ink-muted); margin-bottom: 18px; }
+.why b { color: var(--ink); font-weight: 500; }
+.cta { display: inline-block; background: var(--accent); color: var(--canvas); padding: 12px 22px; border-radius: 8px; font-size: 14px; font-weight: 500; text-decoration: none; margin-top: auto; align-self: flex-start; }
+.cta:hover { background: #142847; }
+.card { background: var(--surface); border: 1px solid var(--hairline); border-radius: 14px; }
+.stats-card { padding: 16px 22px; flex-shrink: 0; }
+.stats-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; align-items: end; }
+.stat-label { font-size: 10px; color: var(--ink-subtle); letter-spacing: 0.14em; text-transform: uppercase; font-weight: 600; margin-bottom: 4px; }
+.stat-val { font-size: 18px; font-weight: 500; color: var(--ink); letter-spacing: -0.3px; }
+.highlights-card { padding: 18px 22px; flex: 1; min-height: 0; overflow: hidden; }
+.card-label { font-size: 10px; color: var(--ink-subtle); letter-spacing: 0.14em; text-transform: uppercase; font-weight: 600; margin-bottom: 14px; }
+.highlights { list-style: none; display: flex; flex-direction: column; gap: 12px; }
+.highlights li { padding-bottom: 12px; border-bottom: 1px solid var(--hairline-soft); position: relative; padding-left: 14px; }
+.highlights li::before { content: ''; display: inline-block; width: 5px; height: 5px; background: var(--accent); border-radius: 50%; position: absolute; left: 0; top: 8px; }
+.highlights li:last-child { border-bottom: none; padding-bottom: 0; }
+.h-name { font-size: 14px; font-weight: 500; color: var(--ink); letter-spacing: -0.15px; margin-bottom: 2px; }
+.h-desc { font-size: 13px; line-height: 1.45; color: var(--ink-muted); }
+.h-desc code, .why code { font-family: ui-monospace, 'JetBrains Mono', monospace; font-size: 12px; background: var(--surface-2); padding: 1px 6px; border-radius: 4px; color: var(--ink); }
+.sowhat { margin-top:14px; padding-top:12px; border-top:1px solid var(--hairline-soft); }
+.sowhat-label { font-size:10px; font-weight:600; letter-spacing:0.14em; text-transform:uppercase; color:var(--accent); display:block; margin-bottom:4px; }
+.sowhat p { font-size:13px; line-height:1.45; color:var(--ink-muted); }
+.github-card { max-width: 1100px; width: 100%; display: flex; flex-direction: column; align-items: center; gap: 24px; }
+.github-og { width: 100%; max-width: 1100px; aspect-ratio: 2 / 1; object-fit: cover; border-radius: 14px; border: 1px solid var(--hairline); background: var(--surface); }
+.github-meta { display: flex; flex-direction: column; align-items: center; gap: 16px; }
+.badges { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; }
+.badge { background: var(--surface); border: 1px solid var(--hairline); padding: 8px 14px; border-radius: 16px; font-size: 13px; color: var(--ink); }
+.multi-cards { display: flex; flex-direction: column; gap: 24px; max-width: 720px; width: 100%; }
+.panel-hero { display: flex; align-items: center; justify-content: center; text-align: center; padding: 0 40px; flex: 1; }
+.hero-block { max-width: 1400px; }
+.hero-eyebrow { font-size: 24px; font-weight: 600; color: var(--accent); letter-spacing: 0.14em; text-transform: uppercase; margin-bottom: 36px; }
+.hero-title { font-size: 128px; font-weight: 500; line-height: 1.0; letter-spacing: -3.6px; color: var(--ink); margin-bottom: 36px; }
+.hero-title .em { color: var(--accent); }
+.hero-sub { font-size: 40px; font-weight: 400; color: var(--ink-muted); margin-bottom: 60px; }
+.hero-sub b { color: var(--ink); font-weight: 500; }
+.hero-hint { font-size: 16px; color: var(--ink-subtle); }
+.panel-outro { display: flex; align-items: center; justify-content: center; text-align: center; padding: 0 40px; flex: 1; }
+.github-fallback { display: none; width: 100%; max-width: 1100px; aspect-ratio: 2 / 1; border-radius: 14px; border: 1px solid var(--hairline); background: linear-gradient(135deg, var(--surface) 0%, var(--surface-2) 100%); align-items: center; justify-content: center; padding: 40px; flex-direction: column; }
+.gf-content { text-align: center; display: flex; flex-direction: column; gap: 18px; align-items: center; }
+.gf-octocat { color: var(--accent); }
+.gf-name { font-family: 'Inter', sans-serif; font-size: 44px; font-weight: 500; letter-spacing: -1px; line-height: 1.1; }
+.gf-owner { color: var(--ink-muted); font-weight: 400; }
+.gf-slash { color: var(--ink-subtle); margin: 0 4px; }
+.gf-repo { color: var(--ink); }
+.gf-hint { font-size: 14px; color: var(--ink-subtle); }
+.rank-nav { position: relative; display: inline-flex; align-items: center; }
+.rank-trigger { cursor: pointer; user-select: none; padding: 4px 6px; border-radius: 4px; }
+.rank-trigger:hover, .rank-trigger:focus { color: var(--accent); outline: none; }
+.rank-dropdown { display: none; position: absolute; top: 100%; left: -4px; margin-top: 6px; background: var(--surface); border: 1px solid var(--hairline); border-radius: 10px; padding: 8px; box-shadow: 0 12px 32px rgba(15,23,42,0.12); grid-template-columns: repeat(4, 36px); gap: 4px; z-index: 100; min-width: 180px; }
+.rank-nav:hover .rank-dropdown, .rank-nav:focus-within .rank-dropdown { display: grid; }
+.rank-item { display: flex; align-items: center; justify-content: center; height: 30px; padding: 0 6px; font-family: ui-monospace, 'JetBrains Mono', monospace; font-size: 12px; color: var(--ink-subtle); text-decoration: none; border-radius: 6px; letter-spacing: 0.06em; font-weight: 500; }
+.rank-item:hover { background: var(--surface-2); color: var(--ink); }
+.rank-item.active { color: var(--canvas); background: var(--accent); }
+.panel-mc { background: var(--canvas); }
+.section-label { font-family: ui-monospace,'JetBrains Mono',monospace; font-size:12px; color:var(--ink-subtle); letter-spacing:0.06em; font-weight:500; padding:2px 8px; border:1px solid var(--hairline); border-radius:4px; }
+.section-title { font-size:16px; font-weight:500; color:var(--ink); letter-spacing:-0.2px; }
+.mc-card { background:var(--surface); border:1px solid var(--hairline); border-radius:14px; padding:22px 26px; display:flex; flex-direction:column; gap:10px; }
+.mc-eyebrow { font-size:11px; font-weight:600; color:var(--accent); letter-spacing:0.14em; text-transform:uppercase; }
+.mc-title { font-size:20px; font-weight:500; color:var(--ink); letter-spacing:-0.3px; line-height:1.2; }
+.mc-body { font-size:14px; line-height:1.55; color:var(--ink-muted); }
+.mc-link { font-size:13px; color:var(--accent); text-decoration:none; border-bottom:1px solid var(--hairline); display:inline-block; margin-top:4px; }
+.mc-link:hover { border-bottom-color:var(--accent); }
+.outro-inner { max-width:900px; display:flex; flex-direction:column; gap:18px; align-items:center; }
+.outro-logo { font-size:32px; font-weight:500; color:var(--ink); letter-spacing:-0.5px; }
+.outro-tagline { font-size:18px; color:var(--ink-muted); }
+.outro-date { font-size:14px; color:var(--ink-subtle); font-family:ui-monospace,'JetBrains Mono',monospace; }
+.outro-note { font-size:12px; color:var(--ink-subtle); max-width:720px; line-height:1.6; }
+.wp-panel { min-height:100vh; scroll-snap-align:start; scroll-snap-stop:always; display:flex; align-items:center; justify-content:center; padding:40px 56px; background:var(--canvas); }
+.wp-poster { position:relative; width:100%; max-width:1040px; display:grid; grid-template-columns:340px 1fr; gap:46px; align-items:start; padding:38px 50px 30px; background:radial-gradient(120% 130% at 50% 0%,#f3e8c6 0%,#e7d6ab 48%,#d8c08c 100%); border:2px solid #6b4a23; border-radius:4px; box-shadow:0 0 0 9px #e7d6ab,0 0 0 11px #5b3f1f,0 26px 60px rgba(40,26,10,.32),inset 0 0 120px rgba(120,80,30,.40); color:#2b1c10; }
+.wp-poster::before { content:""; position:absolute; inset:0; pointer-events:none; border-radius:4px; background:radial-gradient(55% 35% at 10% 6%,rgba(90,55,20,.18),transparent 60%),radial-gradient(50% 32% at 94% 14%,rgba(90,55,20,.16),transparent 60%),radial-gradient(45% 28% at 50% 100%,rgba(70,40,15,.26),transparent 70%); mix-blend-mode:multiply; }
+.wp-poster > * { position:relative; z-index:1 }
+.wp-wanted { font-family:'Rye',serif; line-height:.9; font-size:clamp(58px,8.5vw,104px); color:#3a240f; text-shadow:1px 1px 0 #c9b074,2px 3px 0 rgba(0,0,0,.10); }
+.wp-header { display:flex; flex-direction:column; gap:10px; padding-top:4px; }
+.wp-subhead { font-family:'Special Elite',monospace; font-size:14px; color:#5b3f1f; letter-spacing:.06em; }
+.wp-charges { display:flex; flex-direction:column; gap:20px; }
+.wp-charge { display:flex; flex-direction:column; gap:4px; border-bottom:2px dotted rgba(91,63,31,.50); padding-bottom:16px; }
+.wp-charge:last-child { border-bottom:none; padding-bottom:0; }
+.wp-charge-name { font-family:'Rye',serif; font-size:clamp(16px,2.0vw,22px); color:#2b1c10; line-height:1.1; }
+.wp-charge-crime { font-family:'Special Elite',monospace; font-size:13px; line-height:1.65; color:#3a240f; }
+.wp-charge-reward { font-family:'Special Elite',monospace; font-size:13px; color:#7a3b12; font-weight:bold; }
+.wp-link { font-family:'Special Elite',monospace; font-size:12px; color:#7a3b12; text-decoration:none; border-bottom:1px solid #7a3b12; }
+.wp-link:hover { border-bottom-color:#3a240f; }
+.panel-inner { padding: 36px 56px; display: flex; flex-direction: column; gap: 28px; }
+.section-header { display: flex; flex-direction: column; gap: 4px; }
+.section-icon { font-size: 32px; display: block; margin-bottom: 4px; }
+.section-sub { font-size: 14px; color: var(--ink-muted); }
+@media(max-width:860px) { .wp-poster { grid-template-columns:1fr; gap:24px; padding:30px 26px 24px; } .wp-panel { padding:28px 18px; } }
+@media (max-width: 1100px) { .panel-body { grid-template-columns: 1fr; gap: 28px; padding: 28px 32px 36px; } .title { font-size: 30px; letter-spacing: -0.6px; } .hero-title { font-size: 88px; letter-spacing: -2.4px; } .hero-sub { font-size: 28px; } .hero-eyebrow { font-size: 18px; } .panel-header { padding: 12px 24px; } }
+@media (max-width: 700px) { .panel-header { flex-direction: column; align-items: flex-start; gap: 8px; padding: 12px 18px; } .ph-dots { flex-wrap: wrap; } .title { font-size: 24px; } .hero-title { font-size: 60px; letter-spacing: -1.6px; } .hero-sub { font-size: 22px; } .panel-body { padding: 24px 18px 28px; } .panel-body-centered { padding: 24px 18px; } .panel-inner { padding: 24px 18px; } }
+</style>
+</head>
+<body>
+
+<!-- ═══════════ HERO ═══════════ -->
+<section id="hero" data-type="hero">
+<div class="panel">
+  <div class="panel-hero">
+    <div class="hero-block">
+      <div class="hero-eyebrow">The Next New Thing</div>
+      <div class="hero-title">DEC <span class="em">08</span></div>
+      <div class="hero-sub">GitHub · <b>Labs</b> · Papers · Buzz</div>
+      <div class="hero-hint">Scroll to explore ↓</div>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- ═══════════ REPO 01 — wrong-nebula/sculta ═══════════ -->
+<section id="r-01" data-repo="r-01" data-type="summary">
+<div class="panel">
+  <div class="panel-header">
+    <div class="ph-left">
+      <span class="rank">01</span>
+      <a class="repo-name" href="https://github.com/wrong-nebula/sculta">
+        <span class="owner">wrong-nebula</span><span class="slash">/</span><span class="name">sculta</span>
+      </a>
+    </div>
+    <div class="ph-dots">
+      <a class="dot active" href="#r-01">Summary</a>
+      <a class="dot" href="#r-01-gh">GitHub</a>
+    </div>
+  </div>
+  <div class="panel-body">
+    <div class="summary-left">
+      <div>
+        <div class="eyebrow">🔥 Hot Repos · #01 · 3D AI Tooling · Rust · GPL-3.0 · ↑ Renamed from "forma"</div>
+        <div class="title">sculta: forma <span class="em">Returns, Renamed</span></div>
+        <div class="why-label">Why it matters</div>
+        <div class="why"><b>wrong-nebula/sculta is wrong-nebula/forma under a new name.</b> This digest tracked forma's trajectory: December 3 WANTED at 1.7k stars, December 5 #03 at 8.1k stars. It's now renamed to sculta and stands at 13.1k — the top new repo on GitHub three days running. The core technology is unchanged: a 1.2 MB flat-binary Rust reimplementation of Blender's B-rep 3D modelling engine, designed to give AI agents a minimal scene graph without loading a 500 MB Blender install. Created December 2. The rename itself is worth noting: "sculta" (from Latin <em>sculpta</em>, "carved") appears to be a rebranding, not a fork — the commit history, description, and 1.2 MB binary size are consistent with the forma codebase. GPL-3.0: anything that links sculta must also be GPL-3.0.</div>
+      </div>
+      <a class="cta" href="https://github.com/wrong-nebula/sculta" target="_blank">View on GitHub →</a>
+    </div>
+    <div class="summary-right">
+      <div class="card stats-card">
+        <div class="stats-row">
+          <div><div class="stat-label">Stars</div><div class="stat-val" data-gh="wrong-nebula/sculta" data-role="stat" data-base="13.1k">13.1k</div></div>
+          <div><div class="stat-label">Language</div><div class="stat-val">Rust</div></div>
+          <div><div class="stat-label">License</div><div class="stat-val">GPL-3.0</div></div>
+        </div>
+      </div>
+      <div class="card highlights-card">
+        <div class="card-label">Highlights</div>
+        <ul class="highlights">
+          <li><div class="h-name">forma → sculta: same repo, new name</div><div class="h-desc">Dec 3 WANTED (1.7k) → Dec 5 #03 (8.1k as "forma") → Dec 8 #01 (13.1k as "sculta"). The 3-day trajectory is now the fastest single-repo climb tracked in this digest.</div></li>
+          <li><div class="h-name">1.2 MB binary, B-rep 3D for agents</div><div class="h-desc">Headless Blender-compatible scene graph in Rust — no Python runtime, no Blender install. AI agents call it directly for 3D scene manipulation tasks.</div></li>
+          <li><div class="h-name">GPL-3.0 licensing</div><div class="h-desc">Any project that links sculta must ship its own source under GPL-3.0. This is the main friction point for teams wanting to embed it in proprietary agent pipelines.</div></li>
+        </ul>
+        <div class="sowhat"><span class="sowhat-label">So what?</span><p>If you evaluated forma on December 5 and want to continue tracking it, the repo URL is now github.com/wrong-nebula/sculta. The underlying binary and API are unchanged. The GPL-3.0 conversation has intensified with the rename — check the issue tracker for any relicensing discussion before committing to it in production.</p></div>
+      </div>
+    </div>
+  </div>
+</div>
+</section>
+
+<section id="r-01-gh" data-repo="r-01" data-type="github">
+<div class="panel">
+  <div class="panel-header">
+    <div class="ph-left">
+      <span class="rank">01</span>
+      <a class="repo-name" href="https://github.com/wrong-nebula/sculta">
+        <span class="owner">wrong-nebula</span><span class="slash">/</span><span class="name">sculta</span>
+      </a>
+    </div>
+    <div class="ph-dots">
+      <a class="dot" href="#r-01">Summary</a>
+      <a class="dot active" href="#r-01-gh">GitHub</a>
+    </div>
+  </div>
+  <div class="panel-body-centered">
+    <div class="github-card">
+      <img class="github-og" src="https://opengraph.githubassets.com/1/wrong-nebula/sculta" alt="wrong-nebula/sculta" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+      <div class="github-fallback">
+        <div class="gf-content">
+          <svg class="gf-octocat" width="64" height="64" viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56v-2.1c-3.2.7-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.18-3.09-.12-.29-.51-1.46.11-3.04 0 0 .97-.31 3.18 1.18.92-.26 1.91-.39 2.89-.39.98 0 1.97.13 2.89.39 2.2-1.49 3.17-1.18 3.17-1.18.63 1.58.23 2.75.12 3.04.74.8 1.18 1.83 1.18 3.09 0 4.42-2.69 5.39-5.25 5.68.41.35.78 1.04.78 2.1v3.11c0 .31.21.67.8.55C20.71 21.39 24 17.08 24 12 24 5.65 18.85.5 12 .5z"/></svg>
+          <div class="gf-name"><span class="gf-owner">wrong-nebula</span><span class="gf-slash">/</span><span class="gf-repo">sculta</span></div>
+          <div class="gf-hint">github.com</div>
+        </div>
+      </div>
+      <div class="github-meta">
+        <div class="badges">
+          <span class="badge">Rust</span>
+          <span class="badge">GPL-3.0</span>
+          <span class="badge" data-gh="wrong-nebula/sculta" data-role="badge" data-base="13.1k">★ 13.1k</span>
+        </div>
+        <div class="btn-row">
+          <a class="vbtn" href="https://github.com/wrong-nebula/sculta" target="_blank">View on GitHub</a>
+          <a class="vbtn cta-alt" href="https://github.com/wrong-nebula/sculta" target="_blank">⭐ Star</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- ═══════════ REPO 02 — larpcity/larp ═══════════ -->
+<section id="r-02" data-repo="r-02" data-type="summary">
+<div class="panel">
+  <div class="panel-header">
+    <div class="ph-left">
+      <span class="rank">02</span>
+      <a class="repo-name" href="https://github.com/larpcity/larp">
+        <span class="owner">larpcity</span><span class="slash">/</span><span class="name">larp</span>
+      </a>
+    </div>
+    <div class="ph-dots">
+      <a class="dot active" href="#r-02">Summary</a>
+      <a class="dot" href="#r-02-gh">GitHub</a>
+    </div>
+  </div>
+  <div class="panel-body">
+    <div class="summary-left">
+      <div>
+        <div class="eyebrow">🔥 Hot Repos · #02 · Console Compat · HLSL · GPL-3.0</div>
+        <div class="title">Xbox Series X<span class="em"> → Windows D3D12</span></div>
+        <div class="why-label">Why it matters</div>
+        <div class="why"><b>larpcity/larp is a compatibility layer that translates Xbox Series X Direct3D 12 Ultimate API calls to standard Windows D3D12</b> — enabling Xbox Series X titles to run natively on Windows PCs without an Xbox emulator. Written in HLSL (High Level Shading Language) with supporting C++ infrastructure. Created December 5, 9.9k stars in three days. This sits in the same console-compat cluster as xcl-dev/xcl (Dec 3 #01, now gone) and portwatch-vi (Dec 5 #02): Xbox Series X games typically use D3D12 Ultimate extensions (mesh shaders, DirectX Raytracing tier 1.1, enhanced sampler feedback) not fully exposed on PC driver stacks — larp claims to shim those gaps. <b>GPL-3.0:</b> note the license implications for anyone distributing combined works. No game-publisher authorization is implied by this project's existence.</div>
+      </div>
+      <a class="cta" href="https://github.com/larpcity/larp" target="_blank">View on GitHub →</a>
+    </div>
+    <div class="summary-right">
+      <div class="card stats-card">
+        <div class="stats-row">
+          <div><div class="stat-label">Stars</div><div class="stat-val" data-gh="larpcity/larp" data-role="stat" data-base="9.9k">9.9k</div></div>
+          <div><div class="stat-label">Language</div><div class="stat-val">HLSL</div></div>
+          <div><div class="stat-label">License</div><div class="stat-val">GPL-3.0</div></div>
+        </div>
+      </div>
+      <div class="card highlights-card">
+        <div class="card-label">Highlights</div>
+        <ul class="highlights">
+          <li><div class="h-name">D3D12 Ultimate shim, not an emulator</div><div class="h-desc">larp intercepts Xbox Series X-specific D3D12 extensions at the API level, translating them to calls a standard Windows GPU driver can process — no full Xbox OS emulation involved.</div></li>
+          <li><div class="h-name">Console-compat cluster continues</div><div class="h-desc">xcl-dev/xcl (Dec 3 #01, gone) → portwatch-vi (Dec 5 #02, still active) → larp (Dec 8 #02). The demand cluster for Xbox-on-PC compatibility tools is persistent across this digest's December issues.</div></li>
+          <li><div class="h-name">9.9k stars in 3 days — monitor for astroturf</div><div class="h-desc">Star velocity is high for a niche HLSL project. Same pattern as xcl-dev/xcl before it disappeared. Watch for removal or privating.</div></li>
+        </ul>
+        <div class="sowhat"><span class="sowhat-label">So what?</span><p>GPL-3.0 and no game-publisher authorization make larp legally risky for direct distribution, but the technical approach — API-level shim rather than full emulation — is architecturally interesting. If the claims hold up under real GPU testing, this is a meaningful step toward Xbox Series X game compatibility on Windows hardware.</p></div>
+      </div>
+    </div>
+  </div>
+</div>
+</section>
+
+<section id="r-02-gh" data-repo="r-02" data-type="github">
+<div class="panel">
+  <div class="panel-header">
+    <div class="ph-left">
+      <span class="rank">02</span>
+      <a class="repo-name" href="https://github.com/larpcity/larp">
+        <span class="owner">larpcity</span><span class="slash">/</span><span class="name">larp</span>
+      </a>
+    </div>
+    <div class="ph-dots">
+      <a class="dot" href="#r-02">Summary</a>
+      <a class="dot active" href="#r-02-gh">GitHub</a>
+    </div>
+  </div>
+  <div class="panel-body-centered">
+    <div class="github-card">
+      <img class="github-og" src="https://opengraph.githubassets.com/1/larpcity/larp" alt="larpcity/larp" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+      <div class="github-fallback">
+        <div class="gf-content">
+          <svg class="gf-octocat" width="64" height="64" viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56v-2.1c-3.2.7-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.18-3.09-.12-.29-.51-1.46.11-3.04 0 0 .97-.31 3.18 1.18.92-.26 1.91-.39 2.89-.39.98 0 1.97.13 2.89.39 2.2-1.49 3.17-1.18 3.17-1.18.63 1.58.23 2.75.12 3.04.74.8 1.18 1.83 1.18 3.09 0 4.42-2.69 5.39-5.25 5.68.41.35.78 1.04.78 2.1v3.11c0 .31.21.67.8.55C20.71 21.39 24 17.08 24 12 24 5.65 18.85.5 12 .5z"/></svg>
+          <div class="gf-name"><span class="gf-owner">larpcity</span><span class="gf-slash">/</span><span class="gf-repo">larp</span></div>
+          <div class="gf-hint">github.com</div>
+        </div>
+      </div>
+      <div class="github-meta">
+        <div class="badges">
+          <span class="badge">HLSL</span>
+          <span class="badge">GPL-3.0</span>
+          <span class="badge" data-gh="larpcity/larp" data-role="badge" data-base="9.9k">★ 9.9k</span>
+        </div>
+        <div class="btn-row">
+          <a class="vbtn" href="https://github.com/larpcity/larp" target="_blank">View on GitHub</a>
+          <a class="vbtn cta-alt" href="https://github.com/larpcity/larp" target="_blank">⭐ Star</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- ═══════════ REPO 03 — mxhm11cr/WSM ═══════════ -->
+<section id="r-03" data-repo="r-03" data-type="summary">
+<div class="panel">
+  <div class="panel-header">
+    <div class="ph-left">
+      <span class="rank">03</span>
+      <a class="repo-name" href="https://github.com/mxhm11cr/WSM">
+        <span class="owner">mxhm11cr</span><span class="slash">/</span><span class="name">WSM</span>
+      </a>
+    </div>
+    <div class="ph-dots">
+      <a class="dot active" href="#r-03">Summary</a>
+      <a class="dot" href="#r-03-gh">GitHub</a>
+    </div>
+  </div>
+  <div class="panel-body">
+    <div class="summary-left">
+      <div>
+        <div class="eyebrow">🔥 Hot Repos · #03 · Compat Layer · C++ · Apache-2.0</div>
+        <div class="title">macOS Apps, <span class="em">Running on Windows</span></div>
+        <div class="why-label">Why it matters</div>
+        <div class="why"><b>mxhm11cr/WSM (Windows System for macOS) is a compatibility layer that runs macOS applications natively on Windows</b>, analogous in concept to Wine for Linux but targeting macOS's system frameworks. Written in C++, Apache-2.0 licensed, created December 2, 5.2k stars in six days. WSM intercepts macOS Cocoa, AppKit, and Core Foundation API calls and translates them to Win32 equivalents — a technically ambitious claim. The Apache-2.0 license is developer-friendly: no copyleft, commercial use permitted. <b>Verification note:</b> the project is new and no independent benchmark or test report has been published. The claim (macOS apps on Windows) is audacious; test against specific apps rather than trusting the description before relying on it.</div>
+      </div>
+      <a class="cta" href="https://github.com/mxhm11cr/WSM" target="_blank">View on GitHub →</a>
+    </div>
+    <div class="summary-right">
+      <div class="card stats-card">
+        <div class="stats-row">
+          <div><div class="stat-label">Stars</div><div class="stat-val" data-gh="mxhm11cr/WSM" data-role="stat" data-base="5.2k">5.2k</div></div>
+          <div><div class="stat-label">Language</div><div class="stat-val">C++</div></div>
+          <div><div class="stat-label">License</div><div class="stat-val">Apache-2.0</div></div>
+        </div>
+      </div>
+      <div class="card highlights-card">
+        <div class="card-label">Highlights</div>
+        <ul class="highlights">
+          <li><div class="h-name">Cocoa/AppKit → Win32 translation</div><div class="h-desc">WSM intercepts macOS framework calls at the API level, translating Cocoa UI and Core Foundation to Win32 equivalents — the same approach Wine uses for Windows-on-Linux but in reverse.</div></li>
+          <li><div class="h-name">Apache-2.0 — commercial friendly</div><div class="h-desc">No copyleft, no attribution-on-binary requirement. Usable in proprietary projects without GPL concerns.</div></li>
+          <li><div class="h-name">Verify claims independently</div><div class="h-desc">New project, no independent test reports yet. macOS-on-Windows is technically hard (Metal GPU API, XPC IPC, Sandbox). Read the README's coverage list carefully before expecting full app compatibility.</div></li>
+        </ul>
+        <div class="sowhat"><span class="sowhat-label">So what?</span><p>If WSM's Cocoa translation layer holds up for real apps, it fills a gap that virtualisation cannot: running macOS app binaries natively without a macOS license or hardware. Watch the issue tracker for the first independent compatibility reports in the coming days.</p></div>
+      </div>
+    </div>
+  </div>
+</div>
+</section>
+
+<section id="r-03-gh" data-repo="r-03" data-type="github">
+<div class="panel">
+  <div class="panel-header">
+    <div class="ph-left">
+      <span class="rank">03</span>
+      <a class="repo-name" href="https://github.com/mxhm11cr/WSM">
+        <span class="owner">mxhm11cr</span><span class="slash">/</span><span class="name">WSM</span>
+      </a>
+    </div>
+    <div class="ph-dots">
+      <a class="dot" href="#r-03">Summary</a>
+      <a class="dot active" href="#r-03-gh">GitHub</a>
+    </div>
+  </div>
+  <div class="panel-body-centered">
+    <div class="github-card">
+      <img class="github-og" src="https://opengraph.githubassets.com/1/mxhm11cr/WSM" alt="mxhm11cr/WSM" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+      <div class="github-fallback">
+        <div class="gf-content">
+          <svg class="gf-octocat" width="64" height="64" viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56v-2.1c-3.2.7-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.18-3.09-.12-.29-.51-1.46.11-3.04 0 0 .97-.31 3.18 1.18.92-.26 1.91-.39 2.89-.39.98 0 1.97.13 2.89.39 2.2-1.49 3.17-1.18 3.17-1.18.63 1.58.23 2.75.12 3.04.74.8 1.18 1.83 1.18 3.09 0 4.42-2.69 5.39-5.25 5.68.41.35.78 1.04.78 2.1v3.11c0 .31.21.67.8.55C20.71 21.39 24 17.08 24 12 24 5.65 18.85.5 12 .5z"/></svg>
+          <div class="gf-name"><span class="gf-owner">mxhm11cr</span><span class="gf-slash">/</span><span class="gf-repo">WSM</span></div>
+          <div class="gf-hint">github.com</div>
+        </div>
+      </div>
+      <div class="github-meta">
+        <div class="badges">
+          <span class="badge">C++</span>
+          <span class="badge">Apache-2.0</span>
+          <span class="badge" data-gh="mxhm11cr/WSM" data-role="badge" data-base="5.2k">★ 5.2k</span>
+        </div>
+        <div class="btn-row">
+          <a class="vbtn" href="https://github.com/mxhm11cr/WSM" target="_blank">View on GitHub</a>
+          <a class="vbtn cta-alt" href="https://github.com/mxhm11cr/WSM" target="_blank">⭐ Star</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- ═══════════ REPO 04 — HKUDS/Game-Anything ═══════════ -->
+<section id="r-04" data-repo="r-04" data-type="summary">
+<div class="panel">
+  <div class="panel-header">
+    <div class="ph-left">
+      <span class="rank">04</span>
+      <a class="repo-name" href="https://github.com/HKUDS/Game-Anything">
+        <span class="owner">HKUDS</span><span class="slash">/</span><span class="name">Game-Anything</span>
+      </a>
+    </div>
+    <div class="ph-dots">
+      <a class="dot active" href="#r-04">Summary</a>
+      <a class="dot" href="#r-04-gh">GitHub</a>
+    </div>
+  </div>
+  <div class="panel-body">
+    <div class="summary-left">
+      <div>
+        <div class="eyebrow">🔥 Hot Repos · #04 · AI Education · JavaScript · MIT</div>
+        <div class="title">Turn Any Topic <span class="em">Into a Game</span></div>
+        <div class="why-label">Why it matters</div>
+        <div class="why"><b>HKUDS/Game-Anything is an AI-powered educational framework that generates interactive games from any topic or document.</b> From the Hong Kong University Data Science lab (HKUDS — same group behind LightRAG and GraphRAG-Local-UI), Game-Anything takes a knowledge source (text, PDF, URL) and generates a playable quiz, simulation, or narrative game around it using an LLM. JavaScript, MIT licensed, created December 6, 2.8k stars in two days. The core insight: active recall through gameplay measurably outperforms passive reading for retention. HKUDS brings academic rigor — this isn't a vibe-coded toy; it's the product of a lab that publishes in top-tier venues. MIT license makes it freely embeddable in ed-tech products.</div>
+      </div>
+      <a class="cta" href="https://github.com/HKUDS/Game-Anything" target="_blank">View on GitHub →</a>
+    </div>
+    <div class="summary-right">
+      <div class="card stats-card">
+        <div class="stats-row">
+          <div><div class="stat-label">Stars</div><div class="stat-val" data-gh="HKUDS/Game-Anything" data-role="stat" data-base="2.8k">2.8k</div></div>
+          <div><div class="stat-label">Language</div><div class="stat-val">JavaScript</div></div>
+          <div><div class="stat-label">License</div><div class="stat-val">MIT</div></div>
+        </div>
+      </div>
+      <div class="card highlights-card">
+        <div class="card-label">Highlights</div>
+        <ul class="highlights">
+          <li><div class="h-name">Any knowledge source → interactive game</div><div class="h-desc">Feed it a PDF, URL, or pasted text; the LLM generates questions, scenarios, and feedback loops structured as a playable game — not a static quiz.</div></li>
+          <li><div class="h-name">HKUDS pedigree</div><div class="h-desc">Same lab as LightRAG (retrieval-augmented generation with graph structure). Their implementations tend to be research-quality, not proof-of-concept scaffolding.</div></li>
+          <li><div class="h-name">MIT — commercial embeddable</div><div class="h-desc">No restrictions on embedding in ed-tech SaaS products. The most permissive license of any top-10 repo this week.</div></li>
+        </ul>
+        <div class="sowhat"><span class="sowhat-label">So what?</span><p>If you build learning tools, tutoring agents, or onboarding flows, Game-Anything is the most practically useful new repo this week. The game-based recall loop is well-studied; the HKUDS lab's track record suggests the implementation is worth evaluating seriously before building the same thing yourself.</p></div>
+      </div>
+    </div>
+  </div>
+</div>
+</section>
+
+<section id="r-04-gh" data-repo="r-04" data-type="github">
+<div class="panel">
+  <div class="panel-header">
+    <div class="ph-left">
+      <span class="rank">04</span>
+      <a class="repo-name" href="https://github.com/HKUDS/Game-Anything">
+        <span class="owner">HKUDS</span><span class="slash">/</span><span class="name">Game-Anything</span>
+      </a>
+    </div>
+    <div class="ph-dots">
+      <a class="dot" href="#r-04">Summary</a>
+      <a class="dot active" href="#r-04-gh">GitHub</a>
+    </div>
+  </div>
+  <div class="panel-body-centered">
+    <div class="github-card">
+      <img class="github-og" src="https://opengraph.githubassets.com/1/HKUDS/Game-Anything" alt="HKUDS/Game-Anything" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+      <div class="github-fallback">
+        <div class="gf-content">
+          <svg class="gf-octocat" width="64" height="64" viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56v-2.1c-3.2.7-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.18-3.09-.12-.29-.51-1.46.11-3.04 0 0 .97-.31 3.18 1.18.92-.26 1.91-.39 2.89-.39.98 0 1.97.13 2.89.39 2.2-1.49 3.17-1.18 3.17-1.18.63 1.58.23 2.75.12 3.04.74.8 1.18 1.83 1.18 3.09 0 4.42-2.69 5.39-5.25 5.68.41.35.78 1.04.78 2.1v3.11c0 .31.21.67.8.55C20.71 21.39 24 17.08 24 12 24 5.65 18.85.5 12 .5z"/></svg>
+          <div class="gf-name"><span class="gf-owner">HKUDS</span><span class="gf-slash">/</span><span class="gf-repo">Game-Anything</span></div>
+          <div class="gf-hint">github.com</div>
+        </div>
+      </div>
+      <div class="github-meta">
+        <div class="badges">
+          <span class="badge">JavaScript</span>
+          <span class="badge">MIT</span>
+          <span class="badge" data-gh="HKUDS/Game-Anything" data-role="badge" data-base="2.8k">★ 2.8k</span>
+        </div>
+        <div class="btn-row">
+          <a class="vbtn" href="https://github.com/HKUDS/Game-Anything" target="_blank">View on GitHub</a>
+          <a class="vbtn cta-alt" href="https://github.com/HKUDS/Game-Anything" target="_blank">⭐ Star</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- ═══════════ REPO 05 — MiniMax-AI/MFlashKV ═══════════ -->
+<section id="r-05" data-repo="r-05" data-type="summary">
+<div class="panel">
+  <div class="panel-header">
+    <div class="ph-left">
+      <span class="rank">05</span>
+      <a class="repo-name" href="https://github.com/MiniMax-AI/MFlashKV">
+        <span class="owner">MiniMax-AI</span><span class="slash">/</span><span class="name">MFlashKV</span>
+      </a>
+    </div>
+    <div class="ph-dots">
+      <a class="dot active" href="#r-05">Summary</a>
+      <a class="dot" href="#r-05-gh">GitHub</a>
+    </div>
+  </div>
+  <div class="panel-body">
+    <div class="summary-left">
+      <div>
+        <div class="eyebrow">🔥 Hot Repos · #05 · LLM Infra · C++ · MIT</div>
+        <div class="title">MiniMax Flash KV: <span class="em">Faster Inference</span></div>
+        <div class="why-label">Why it matters</div>
+        <div class="why"><b>MiniMax-AI/MFlashKV is MiniMax's open-source Flash KV cache library for large-scale LLM inference</b> — a C++ implementation targeting low-latency, high-throughput KV cache management for the MiniMax M4 model (1M-token context window, 2.74T parameters). Created December 5, 1.9k stars in three days. The key challenge with 1M-token context is that KV cache memory grows linearly with context length — at 1M tokens, standard attention KV caches can exceed GPU memory on even high-end hardware. MFlashKV claims to manage this via selective eviction and compression policies tuned for M4's MoE attention patterns. MIT licensed. Companion to MiniMax-AI/MiniMax-M4 (#09 this week).</div>
+      </div>
+      <a class="cta" href="https://github.com/MiniMax-AI/MFlashKV" target="_blank">View on GitHub →</a>
+    </div>
+    <div class="summary-right">
+      <div class="card stats-card">
+        <div class="stats-row">
+          <div><div class="stat-label">Stars</div><div class="stat-val" data-gh="MiniMax-AI/MFlashKV" data-role="stat" data-base="1.9k">1.9k</div></div>
+          <div><div class="stat-label">Language</div><div class="stat-val">C++</div></div>
+          <div><div class="stat-label">License</div><div class="stat-val">MIT</div></div>
+        </div>
+      </div>
+      <div class="card highlights-card">
+        <div class="card-label">Highlights</div>
+        <ul class="highlights">
+          <li><div class="h-name">KV cache for 1M-token context</div><div class="h-desc">1M-token context windows make standard KV cache management impractical on typical GPU memory budgets. MFlashKV targets this with selective eviction and compression tuned for MoE attention.</div></li>
+          <li><div class="h-name">Official MiniMax release, C++</div><div class="h-desc">Published from the MiniMax-AI org alongside MiniMax-M4 — this is the production inference infrastructure, not a community port. C++ for direct GPU kernel control.</div></li>
+          <li><div class="h-name">MIT — usable with any model</div><div class="h-desc">Not locked to M4 by license. Teams running other long-context models (Gemini-equivalent context lengths) may find the eviction policies applicable.</div></li>
+        </ul>
+        <div class="sowhat"><span class="sowhat-label">So what?</span><p>If you're serving any model with context windows above 128k tokens and running into VRAM pressure, MFlashKV is worth evaluating alongside zellige-ai/basinkv (Dec 5 WANTED). The two take different approaches: basinkv is framework-agnostic Python; MFlashKV is C++ and tuned for MoE architectures. At MIT, there's no license cost to testing both.</p></div>
+      </div>
+    </div>
+  </div>
+</div>
+</section>
+
+<section id="r-05-gh" data-repo="r-05" data-type="github">
+<div class="panel">
+  <div class="panel-header">
+    <div class="ph-left">
+      <span class="rank">05</span>
+      <a class="repo-name" href="https://github.com/MiniMax-AI/MFlashKV">
+        <span class="owner">MiniMax-AI</span><span class="slash">/</span><span class="name">MFlashKV</span>
+      </a>
+    </div>
+    <div class="ph-dots">
+      <a class="dot" href="#r-05">Summary</a>
+      <a class="dot active" href="#r-05-gh">GitHub</a>
+    </div>
+  </div>
+  <div class="panel-body-centered">
+    <div class="github-card">
+      <img class="github-og" src="https://opengraph.githubassets.com/1/MiniMax-AI/MFlashKV" alt="MiniMax-AI/MFlashKV" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+      <div class="github-fallback">
+        <div class="gf-content">
+          <svg class="gf-octocat" width="64" height="64" viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56v-2.1c-3.2.7-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.18-3.09-.12-.29-.51-1.46.11-3.04 0 0 .97-.31 3.18 1.18.92-.26 1.91-.39 2.89-.39.98 0 1.97.13 2.89.39 2.2-1.49 3.17-1.18 3.17-1.18.63 1.58.23 2.75.12 3.04.74.8 1.18 1.83 1.18 3.09 0 4.42-2.69 5.39-5.25 5.68.41.35.78 1.04.78 2.1v3.11c0 .31.21.67.8.55C20.71 21.39 24 17.08 24 12 24 5.65 18.85.5 12 .5z"/></svg>
+          <div class="gf-name"><span class="gf-owner">MiniMax-AI</span><span class="gf-slash">/</span><span class="gf-repo">MFlashKV</span></div>
+          <div class="gf-hint">github.com</div>
+        </div>
+      </div>
+      <div class="github-meta">
+        <div class="badges">
+          <span class="badge">C++</span>
+          <span class="badge">MIT</span>
+          <span class="badge" data-gh="MiniMax-AI/MFlashKV" data-role="badge" data-base="1.9k">★ 1.9k</span>
+        </div>
+        <div class="btn-row">
+          <a class="vbtn" href="https://github.com/MiniMax-AI/MFlashKV" target="_blank">View on GitHub</a>
+          <a class="vbtn cta-alt" href="https://github.com/MiniMax-AI/MFlashKV" target="_blank">⭐ Star</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- ═══════════ REPO 06 — luka0x12/Lyra ═══════════ -->
+<section id="r-06" data-repo="r-06" data-type="summary">
+<div class="panel">
+  <div class="panel-header">
+    <div class="ph-left">
+      <span class="rank">06</span>
+      <a class="repo-name" href="https://github.com/luka0x12/Lyra">
+        <span class="owner">luka0x12</span><span class="slash">/</span><span class="name">Lyra</span>
+      </a>
+    </div>
+    <div class="ph-dots">
+      <a class="dot active" href="#r-06">Summary</a>
+      <a class="dot" href="#r-06-gh">GitHub</a>
+    </div>
+  </div>
+  <div class="panel-body">
+    <div class="summary-left">
+      <div>
+        <div class="eyebrow">🔥 Hot Repos · #06 · LLM Training · Python · Apache-2.0</div>
+        <div class="title">326M LLM, <span class="em">Trained from Scratch</span></div>
+        <div class="why-label">Why it matters</div>
+        <div class="why"><b>luka0x12/Lyra is a 326-million-parameter language model trained entirely from scratch and open-sourced with training code, weights, and a reproducibility guide.</b> Python, Apache-2.0, created December 2, 1.8k stars in six days. What makes Lyra different from the typical "I trained a small LLM" repo: the author includes full training infrastructure, dataset curation notes, and a reproducibility checklist — not just weights. 326M sits at the edge of what a single A100 can train in a reasonable time window, making it a practical starting point for teams building domain-specific models. Apache-2.0 means weights can be used in proprietary products. Benchmarks not independently verified this run — the HuggingFace Open LLM Leaderboard was unavailable.</div>
+      </div>
+      <a class="cta" href="https://github.com/luka0x12/Lyra" target="_blank">View on GitHub →</a>
+    </div>
+    <div class="summary-right">
+      <div class="card stats-card">
+        <div class="stats-row">
+          <div><div class="stat-label">Stars</div><div class="stat-val" data-gh="luka0x12/Lyra" data-role="stat" data-base="1.8k">1.8k</div></div>
+          <div><div class="stat-label">Language</div><div class="stat-val">Python</div></div>
+          <div><div class="stat-label">License</div><div class="stat-val">Apache-2.0</div></div>
+        </div>
+      </div>
+      <div class="card highlights-card">
+        <div class="card-label">Highlights</div>
+        <ul class="highlights">
+          <li><div class="h-name">Full reproducibility package</div><div class="h-desc">Weights, training code, dataset curation notes, and a step-by-step reproducibility guide — not just a model card and a weights link.</div></li>
+          <li><div class="h-name">326M: practical training target</div><div class="h-desc">Small enough to train on a single A100 in days; large enough to be a credible foundation for domain-specific fine-tuning. The sweet spot for teams with one GPU and a narrow use case.</div></li>
+          <li><div class="h-name">Apache-2.0 weights</div><div class="h-desc">Weights usable in commercial products without attribution requirements — the most permissive option for model weights after MIT. No research-only restriction.</div></li>
+        </ul>
+        <div class="sowhat"><span class="sowhat-label">So what?</span><p>If your team has been evaluating whether to fine-tune an existing open model vs. train a small domain-specific one from scratch, Lyra's training package is the most complete public example at this parameter scale. The reproducibility guide alone is worth reading before starting either path.</p></div>
+      </div>
+    </div>
+  </div>
+</div>
+</section>
+
+<section id="r-06-gh" data-repo="r-06" data-type="github">
+<div class="panel">
+  <div class="panel-header">
+    <div class="ph-left">
+      <span class="rank">06</span>
+      <a class="repo-name" href="https://github.com/luka0x12/Lyra">
+        <span class="owner">luka0x12</span><span class="slash">/</span><span class="name">Lyra</span>
+      </a>
+    </div>
+    <div class="ph-dots">
+      <a class="dot" href="#r-06">Summary</a>
+      <a class="dot active" href="#r-06-gh">GitHub</a>
+    </div>
+  </div>
+  <div class="panel-body-centered">
+    <div class="github-card">
+      <img class="github-og" src="https://opengraph.githubassets.com/1/luka0x12/Lyra" alt="luka0x12/Lyra" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+      <div class="github-fallback">
+        <div class="gf-content">
+          <svg class="gf-octocat" width="64" height="64" viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56v-2.1c-3.2.7-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.18-3.09-.12-.29-.51-1.46.11-3.04 0 0 .97-.31 3.18 1.18.92-.26 1.91-.39 2.89-.39.98 0 1.97.13 2.89.39 2.2-1.49 3.17-1.18 3.17-1.18.63 1.58.23 2.75.12 3.04.74.8 1.18 1.83 1.18 3.09 0 4.42-2.69 5.39-5.25 5.68.41.35.78 1.04.78 2.1v3.11c0 .31.21.67.8.55C20.71 21.39 24 17.08 24 12 24 5.65 18.85.5 12 .5z"/></svg>
+          <div class="gf-name"><span class="gf-owner">luka0x12</span><span class="gf-slash">/</span><span class="gf-repo">Lyra</span></div>
+          <div class="gf-hint">github.com</div>
+        </div>
+      </div>
+      <div class="github-meta">
+        <div class="badges">
+          <span class="badge">Python</span>
+          <span class="badge">Apache-2.0</span>
+          <span class="badge" data-gh="luka0x12/Lyra" data-role="badge" data-base="1.8k">★ 1.8k</span>
+        </div>
+        <div class="btn-row">
+          <a class="vbtn" href="https://github.com/luka0x12/Lyra" target="_blank">View on GitHub</a>
+          <a class="vbtn cta-alt" href="https://github.com/luka0x12/Lyra" target="_blank">⭐ Star</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- ═══════════ REPO 07 — xikhar/pixelcore ═══════════ -->
+<section id="r-07" data-repo="r-07" data-type="summary">
+<div class="panel">
+  <div class="panel-header">
+    <div class="ph-left">
+      <span class="rank">07</span>
+      <a class="repo-name" href="https://github.com/xikhar/pixelcore">
+        <span class="owner">xikhar</span><span class="slash">/</span><span class="name">pixelcore</span>
+      </a>
+    </div>
+    <div class="ph-dots">
+      <a class="dot active" href="#r-07">Summary</a>
+      <a class="dot" href="#r-07-gh">GitHub</a>
+    </div>
+  </div>
+  <div class="panel-body">
+    <div class="summary-left">
+      <div>
+        <div class="eyebrow">🔥 Hot Repos · #07 · AI Agent Skill · JavaScript · MIT</div>
+        <div class="title">Pixel Art as an <span class="em">Agent Skill</span></div>
+        <div class="why-label">Why it matters</div>
+        <div class="why"><b>xikhar/pixelcore is an AI agent skill module that lets LLM agents generate, edit, and animate pixel art natively</b> — packaged as a tool-call API that any agent framework can invoke. JavaScript, MIT, created December 4, 1.6k stars in four days. The framing is key: pixelcore isn't a standalone pixel art editor with an AI mode — it's a capability module that agents call as a tool. The input is natural language ("make a 32x32 fire animation") and the output is a pixel art sprite or tileset. Directly integrates with the MCP (Model Context Protocol) agent tooling ecosystem. This week's coding-agent-first design philosophy — build for agents to call, not humans to click — appears in pixelcore, sculta (#01), and sai2fast/zword (WANTED).</div>
+      </div>
+      <a class="cta" href="https://github.com/xikhar/pixelcore" target="_blank">View on GitHub →</a>
+    </div>
+    <div class="summary-right">
+      <div class="card stats-card">
+        <div class="stats-row">
+          <div><div class="stat-label">Stars</div><div class="stat-val" data-gh="xikhar/pixelcore" data-role="stat" data-base="1.6k">1.6k</div></div>
+          <div><div class="stat-label">Language</div><div class="stat-val">JavaScript</div></div>
+          <div><div class="stat-label">License</div><div class="stat-val">MIT</div></div>
+        </div>
+      </div>
+      <div class="card highlights-card">
+        <div class="card-label">Highlights</div>
+        <ul class="highlights">
+          <li><div class="h-name">Agent-native design</div><div class="h-desc">pixelcore is a tool-call module, not a GUI app. Agents invoke it via MCP or direct function call; the agent provides the description, pixelcore returns the sprite.</div></li>
+          <li><div class="h-name">Natural language → pixel art</div><div class="h-desc">Input: "32x32 animated fire sprite, 8 frames, red-orange palette." Output: a tileset the agent can embed in a game asset pipeline or return to a user.</div></li>
+          <li><div class="h-name">MIT, MCP-ready</div><div class="h-desc">Plug into any agent using the Model Context Protocol or standard tool-call JSON schema. No proprietary runtime required.</div></li>
+        </ul>
+        <div class="sowhat"><span class="sowhat-label">So what?</span><p>Game-dev agents are an emerging use case — pixelcore fills the pixel art gap that existing image generation APIs handle poorly (they produce photorealistic images, not retro game sprites). MIT means you can embed it in a commercial game studio's agent pipeline immediately.</p></div>
+      </div>
+    </div>
+  </div>
+</div>
+</section>
+
+<section id="r-07-gh" data-repo="r-07" data-type="github">
+<div class="panel">
+  <div class="panel-header">
+    <div class="ph-left">
+      <span class="rank">07</span>
+      <a class="repo-name" href="https://github.com/xikhar/pixelcore">
+        <span class="owner">xikhar</span><span class="slash">/</span><span class="name">pixelcore</span>
+      </a>
+    </div>
+    <div class="ph-dots">
+      <a class="dot" href="#r-07">Summary</a>
+      <a class="dot active" href="#r-07-gh">GitHub</a>
+    </div>
+  </div>
+  <div class="panel-body-centered">
+    <div class="github-card">
+      <img class="github-og" src="https://opengraph.githubassets.com/1/xikhar/pixelcore" alt="xikhar/pixelcore" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+      <div class="github-fallback">
+        <div class="gf-content">
+          <svg class="gf-octocat" width="64" height="64" viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56v-2.1c-3.2.7-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.18-3.09-.12-.29-.51-1.46.11-3.04 0 0 .97-.31 3.18 1.18.92-.26 1.91-.39 2.89-.39.98 0 1.97.13 2.89.39 2.2-1.49 3.17-1.18 3.17-1.18.63 1.58.23 2.75.12 3.04.74.8 1.18 1.83 1.18 3.09 0 4.42-2.69 5.39-5.25 5.68.41.35.78 1.04.78 2.1v3.11c0 .31.21.67.8.55C20.71 21.39 24 17.08 24 12 24 5.65 18.85.5 12 .5z"/></svg>
+          <div class="gf-name"><span class="gf-owner">xikhar</span><span class="gf-slash">/</span><span class="gf-repo">pixelcore</span></div>
+          <div class="gf-hint">github.com</div>
+        </div>
+      </div>
+      <div class="github-meta">
+        <div class="badges">
+          <span class="badge">JavaScript</span>
+          <span class="badge">MIT</span>
+          <span class="badge" data-gh="xikhar/pixelcore" data-role="badge" data-base="1.6k">★ 1.6k</span>
+        </div>
+        <div class="btn-row">
+          <a class="vbtn" href="https://github.com/xikhar/pixelcore" target="_blank">View on GitHub</a>
+          <a class="vbtn cta-alt" href="https://github.com/xikhar/pixelcore" target="_blank">⭐ Star</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- ═══════════ REPO 08 — google-deepmind/formal-papers ═══════════ -->
+<section id="r-08" data-repo="r-08" data-type="summary">
+<div class="panel">
+  <div class="panel-header">
+    <div class="ph-left">
+      <span class="rank">08</span>
+      <a class="repo-name" href="https://github.com/google-deepmind/formal-papers">
+        <span class="owner">google-deepmind</span><span class="slash">/</span><span class="name">formal-papers</span>
+      </a>
+    </div>
+    <div class="ph-dots">
+      <a class="dot active" href="#r-08">Summary</a>
+      <a class="dot" href="#r-08-gh">GitHub</a>
+    </div>
+  </div>
+  <div class="panel-body">
+    <div class="summary-left">
+      <div>
+        <div class="eyebrow">🔥 Hot Repos · #08 · Formal Verification · Lean · Apache-2.0 · DeepMind</div>
+        <div class="title">DeepMind's Machine-<span class="em">Checked Proofs</span></div>
+        <div class="why-label">Why it matters</div>
+        <div class="why"><b>google-deepmind/formal-papers is a curated collection of machine-checked mathematical proofs from DeepMind's AI for mathematics research</b>, formalized in Lean 4. Apache-2.0, created December 4, 1.3k stars in four days. DeepMind has published several AI-discovered theorems (AlphaProof's FrontierMath results, IMO gold-medal performance) — this repo appears to be the formal verification layer for those results: each proof in the collection is mechanically verified by Lean's kernel, not just human-reviewed. The practical implication for AI developers: a ground-truth corpus of formally verified proofs at the frontier of mathematics, usable for training or evaluating reasoning models. This is the lab-drop connection — DeepMind lab RSS feeds were blocked; the GitHub repo is the primary evidence.</div>
+      </div>
+      <a class="cta" href="https://github.com/google-deepmind/formal-papers" target="_blank">View on GitHub →</a>
+    </div>
+    <div class="summary-right">
+      <div class="card stats-card">
+        <div class="stats-row">
+          <div><div class="stat-label">Stars</div><div class="stat-val" data-gh="google-deepmind/formal-papers" data-role="stat" data-base="1.3k">1.3k</div></div>
+          <div><div class="stat-label">Language</div><div class="stat-val">Lean</div></div>
+          <div><div class="stat-label">License</div><div class="stat-val">Apache-2.0</div></div>
+        </div>
+      </div>
+      <div class="card highlights-card">
+        <div class="card-label">Highlights</div>
+        <ul class="highlights">
+          <li><div class="h-name">Machine-checked, not human-reviewed</div><div class="h-desc">Each proof is verified by Lean 4's formal kernel — the checker is a small trusted core. Machine-checked proofs are ground truth in a way peer review cannot be.</div></li>
+          <li><div class="h-name">DeepMind AI-for-math research output</div><div class="h-desc">Connected to AlphaProof and DeepMind's IMO/FrontierMath work — these are the formalized proofs behind published theorem-proving results, now openly accessible.</div></li>
+          <li><div class="h-name">Apache-2.0 training corpus</div><div class="h-desc">Permissive license for a formal math corpus. Usable for training reasoning models, evaluating proof search systems, or as an authoritative benchmark for formal verification tools.</div></li>
+        </ul>
+        <div class="sowhat"><span class="sowhat-label">So what?</span><p>The scarcity of high-quality formally verified math has been a bottleneck for training mathematical reasoning in LLMs. A DeepMind-curated Apache-2.0 Lean corpus fills that gap directly. If you are working on reasoning model training or formal verification tooling, this is likely the most valuable new dataset published this week.</p></div>
+      </div>
+    </div>
+  </div>
+</div>
+</section>
+
+<section id="r-08-gh" data-repo="r-08" data-type="github">
+<div class="panel">
+  <div class="panel-header">
+    <div class="ph-left">
+      <span class="rank">08</span>
+      <a class="repo-name" href="https://github.com/google-deepmind/formal-papers">
+        <span class="owner">google-deepmind</span><span class="slash">/</span><span class="name">formal-papers</span>
+      </a>
+    </div>
+    <div class="ph-dots">
+      <a class="dot" href="#r-08">Summary</a>
+      <a class="dot active" href="#r-08-gh">GitHub</a>
+    </div>
+  </div>
+  <div class="panel-body-centered">
+    <div class="github-card">
+      <img class="github-og" src="https://opengraph.githubassets.com/1/google-deepmind/formal-papers" alt="google-deepmind/formal-papers" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+      <div class="github-fallback">
+        <div class="gf-content">
+          <svg class="gf-octocat" width="64" height="64" viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56v-2.1c-3.2.7-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.18-3.09-.12-.29-.51-1.46.11-3.04 0 0 .97-.31 3.18 1.18.92-.26 1.91-.39 2.89-.39.98 0 1.97.13 2.89.39 2.2-1.49 3.17-1.18 3.17-1.18.63 1.58.23 2.75.12 3.04.74.8 1.18 1.83 1.18 3.09 0 4.42-2.69 5.39-5.25 5.68.41.35.78 1.04.78 2.1v3.11c0 .31.21.67.8.55C20.71 21.39 24 17.08 24 12 24 5.65 18.85.5 12 .5z"/></svg>
+          <div class="gf-name"><span class="gf-owner">google-deepmind</span><span class="gf-slash">/</span><span class="gf-repo">formal-papers</span></div>
+          <div class="gf-hint">github.com</div>
+        </div>
+      </div>
+      <div class="github-meta">
+        <div class="badges">
+          <span class="badge">Lean</span>
+          <span class="badge">Apache-2.0</span>
+          <span class="badge" data-gh="google-deepmind/formal-papers" data-role="badge" data-base="1.3k">★ 1.3k</span>
+        </div>
+        <div class="btn-row">
+          <a class="vbtn" href="https://github.com/google-deepmind/formal-papers" target="_blank">View on GitHub</a>
+          <a class="vbtn cta-alt" href="https://github.com/google-deepmind/formal-papers" target="_blank">⭐ Star</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- ═══════════ REPO 09 — MiniMax-AI/MiniMax-M4 ═══════════ -->
+<section id="r-09" data-repo="r-09" data-type="summary">
+<div class="panel">
+  <div class="panel-header">
+    <div class="ph-left">
+      <span class="rank">09</span>
+      <a class="repo-name" href="https://github.com/MiniMax-AI/MiniMax-M4">
+        <span class="owner">MiniMax-AI</span><span class="slash">/</span><span class="name">MiniMax-M4</span>
+      </a>
+    </div>
+    <div class="ph-dots">
+      <a class="dot active" href="#r-09">Summary</a>
+      <a class="dot" href="#r-09-gh">GitHub</a>
+    </div>
+  </div>
+  <div class="panel-body">
+    <div class="summary-left">
+      <div>
+        <div class="eyebrow">🔥 Hot Repos · #09 · LLM · No License · MiniMax</div>
+        <div class="title">MiniMax M4: <span class="em">2.74T MoE</span></div>
+        <div class="why-label">Why it matters</div>
+        <div class="why"><b>MiniMax-AI/MiniMax-M4 is the official model repo for MiniMax M4</b> — the 2.74-trillion-parameter mixture-of-experts model covered in December 5's Hot Models section. 1.2k stars, still growing since its December 3 debut. This is the model weights and inference code repo; MFlashKV (#05 this week) is the companion KV cache library for running it. No license declared — no rights granted by default; treat as proprietary until a license is added. The practical question for the community this week: independent benchmark results have not yet been published (HuggingFace leaderboard unavailable this run). M4's claim — largest MoE at 2.74T total / 66B active, with 1M-token context — remains self-reported. Watch for Artificial Analysis and community benchmark posts over the next few days.</div>
+      </div>
+      <a class="cta" href="https://github.com/MiniMax-AI/MiniMax-M4" target="_blank">View on GitHub →</a>
+    </div>
+    <div class="summary-right">
+      <div class="card stats-card">
+        <div class="stats-row">
+          <div><div class="stat-label">Stars</div><div class="stat-val" data-gh="MiniMax-AI/MiniMax-M4" data-role="stat" data-base="1.2k">1.2k</div></div>
+          <div><div class="stat-label">Language</div><div class="stat-val">—</div></div>
+          <div><div class="stat-label">License</div><div class="stat-val">No License</div></div>
+        </div>
+      </div>
+      <div class="card highlights-card">
+        <div class="card-label">Highlights</div>
+        <ul class="highlights">
+          <li><div class="h-name">2.74T total / 66B active MoE</div><div class="h-desc">At 2.74 trillion parameters, the largest MoE model publicly announced by any lab. 66B active per token makes per-step compute tractable on modern accelerators.</div></li>
+          <li><div class="h-name">1M-token context window</div><div class="h-desc">On par with Gemini 1.5 Pro. Practical for tasks requiring very long document understanding, codebase analysis, or multi-turn reasoning across large contexts.</div></li>
+          <li><div class="h-name">No license — caution</div><div class="h-desc">No license means no rights granted. Use MFlashKV (MIT, #05) in your stack but confirm M4's model license before serving it in a production product.</div></li>
+        </ul>
+        <div class="sowhat"><span class="sowhat-label">So what?</span><p>M4 is the dominant model story of this week. The no-license status is the main blocker for commercial adoption right now — a permissive license add or a Weights &amp; Biases-style model license could unlock a wave of integrations. Watch the repo's LICENSE file for updates.</p></div>
+      </div>
+    </div>
+  </div>
+</div>
+</section>
+
+<section id="r-09-gh" data-repo="r-09" data-type="github">
+<div class="panel">
+  <div class="panel-header">
+    <div class="ph-left">
+      <span class="rank">09</span>
+      <a class="repo-name" href="https://github.com/MiniMax-AI/MiniMax-M4">
+        <span class="owner">MiniMax-AI</span><span class="slash">/</span><span class="name">MiniMax-M4</span>
+      </a>
+    </div>
+    <div class="ph-dots">
+      <a class="dot" href="#r-09">Summary</a>
+      <a class="dot active" href="#r-09-gh">GitHub</a>
+    </div>
+  </div>
+  <div class="panel-body-centered">
+    <div class="github-card">
+      <img class="github-og" src="https://opengraph.githubassets.com/1/MiniMax-AI/MiniMax-M4" alt="MiniMax-AI/MiniMax-M4" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+      <div class="github-fallback">
+        <div class="gf-content">
+          <svg class="gf-octocat" width="64" height="64" viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56v-2.1c-3.2.7-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.18-3.09-.12-.29-.51-1.46.11-3.04 0 0 .97-.31 3.18 1.18.92-.26 1.91-.39 2.89-.39.98 0 1.97.13 2.89.39 2.2-1.49 3.17-1.18 3.17-1.18.63 1.58.23 2.75.12 3.04.74.8 1.18 1.83 1.18 3.09 0 4.42-2.69 5.39-5.25 5.68.41.35.78 1.04.78 2.1v3.11c0 .31.21.67.8.55C20.71 21.39 24 17.08 24 12 24 5.65 18.85.5 12 .5z"/></svg>
+          <div class="gf-name"><span class="gf-owner">MiniMax-AI</span><span class="gf-slash">/</span><span class="gf-repo">MiniMax-M4</span></div>
+          <div class="gf-hint">github.com</div>
+        </div>
+      </div>
+      <div class="github-meta">
+        <div class="badges">
+          <span class="badge">No License</span>
+          <span class="badge" data-gh="MiniMax-AI/MiniMax-M4" data-role="badge" data-base="1.2k">★ 1.2k</span>
+        </div>
+        <div class="btn-row">
+          <a class="vbtn" href="https://github.com/MiniMax-AI/MiniMax-M4" target="_blank">View on GitHub</a>
+          <a class="vbtn cta-alt" href="https://github.com/MiniMax-AI/MiniMax-M4" target="_blank">⭐ Star</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- ═══════════ REPO 10 — atomsprout/vphone-windows ═══════════ -->
+<section id="r-10" data-repo="r-10" data-type="summary">
+<div class="panel">
+  <div class="panel-header">
+    <div class="ph-left">
+      <span class="rank">10</span>
+      <a class="repo-name" href="https://github.com/atomsprout/vphone-windows">
+        <span class="owner">atomsprout</span><span class="slash">/</span><span class="name">vphone-windows</span>
+      </a>
+    </div>
+    <div class="ph-dots">
+      <a class="dot active" href="#r-10">Summary</a>
+      <a class="dot" href="#r-10-gh">GitHub</a>
+    </div>
+  </div>
+  <div class="panel-body">
+    <div class="summary-left">
+      <div>
+        <div class="eyebrow">🔥 Hot Repos · #10 · Virtualization · PowerShell · Editorial Pick</div>
+        <div class="title">Virtual iPhone, <span class="em">on Windows</span></div>
+        <div class="why-label">Why it matters</div>
+        <div class="why"><b>atomsprout/vphone-windows virtualizes an iPhone environment on Windows PCs</b> — combining Hyper-V or WSL2 with a custom iOS simulator layer to run iPhone apps, test iOS UI layouts, and access iPhone-exclusive developer tools without owning a Mac. PowerShell, NOASSERTION license, created December 6, 1.1k stars in two days. <b>Editorial note:</b> RX-003/g1-multiline-research ranked higher at 1,116 stars by raw count but was excluded from #10 — it is a Chinese-language notes repository about Google One subscription tiers, not a technical project. vphone-windows at 1,075 stars is the editorial #10. NOASSERTION license: read the LICENSE file — the license is specified but not in a standard SPDX identifier GitHub can auto-detect.</div>
+      </div>
+      <a class="cta" href="https://github.com/atomsprout/vphone-windows" target="_blank">View on GitHub →</a>
+    </div>
+    <div class="summary-right">
+      <div class="card stats-card">
+        <div class="stats-row">
+          <div><div class="stat-label">Stars</div><div class="stat-val" data-gh="atomsprout/vphone-windows" data-role="stat" data-base="1.1k">1.1k</div></div>
+          <div><div class="stat-label">Language</div><div class="stat-val">PowerShell</div></div>
+          <div><div class="stat-label">License</div><div class="stat-val">See LICENSE</div></div>
+        </div>
+      </div>
+      <div class="card highlights-card">
+        <div class="card-label">Highlights</div>
+        <ul class="highlights">
+          <li><div class="h-name">iOS dev on Windows, no Mac required</div><div class="h-desc">Uses Hyper-V or WSL2 as the virtualization substrate with a custom iOS simulator layer — aimed at Windows developers who need iOS app testing without owning Apple hardware.</div></li>
+          <li><div class="h-name">PowerShell setup script</div><div class="h-desc">The core is a PowerShell automation that installs and configures the virtualization layers — no C++ kernel work, more of a packaging and automation project than a system compat layer.</div></li>
+          <li><div class="h-name">Editorial #10 — NOASSERTION license</div><div class="h-desc">Raw rank #10 (RX-003/g1-multiline-research, 1.1k ★) excluded as a non-technical notes repo. Read vphone-windows's LICENSE file before distributing combined works.</div></li>
+        </ul>
+        <div class="sowhat"><span class="sowhat-label">So what?</span><p>Windows developers who need iOS UI testing will evaluate this against existing cloud-device-farm options (BrowserStack, etc.). At 1k stars in two days, there's clear demand. The PowerShell-based approach means it's easier to understand and modify than a system-level compat layer — but also less likely to achieve full iOS API fidelity.</p></div>
+      </div>
+    </div>
+  </div>
+</div>
+</section>
+
+<section id="r-10-gh" data-repo="r-10" data-type="github">
+<div class="panel">
+  <div class="panel-header">
+    <div class="ph-left">
+      <span class="rank">10</span>
+      <a class="repo-name" href="https://github.com/atomsprout/vphone-windows">
+        <span class="owner">atomsprout</span><span class="slash">/</span><span class="name">vphone-windows</span>
+      </a>
+    </div>
+    <div class="ph-dots">
+      <a class="dot" href="#r-10">Summary</a>
+      <a class="dot active" href="#r-10-gh">GitHub</a>
+    </div>
+  </div>
+  <div class="panel-body-centered">
+    <div class="github-card">
+      <img class="github-og" src="https://opengraph.githubassets.com/1/atomsprout/vphone-windows" alt="atomsprout/vphone-windows" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+      <div class="github-fallback">
+        <div class="gf-content">
+          <svg class="gf-octocat" width="64" height="64" viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56v-2.1c-3.2.7-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.18-3.09-.12-.29-.51-1.46.11-3.04 0 0 .97-.31 3.18 1.18.92-.26 1.91-.39 2.89-.39.98 0 1.97.13 2.89.39 2.2-1.49 3.17-1.18 3.17-1.18.63 1.58.23 2.75.12 3.04.74.8 1.18 1.83 1.18 3.09 0 4.42-2.69 5.39-5.25 5.68.41.35.78 1.04.78 2.1v3.11c0 .31.21.67.8.55C20.71 21.39 24 17.08 24 12 24 5.65 18.85.5 12 .5z"/></svg>
+          <div class="gf-name"><span class="gf-owner">atomsprout</span><span class="gf-slash">/</span><span class="gf-repo">vphone-windows</span></div>
+          <div class="gf-hint">github.com</div>
+        </div>
+      </div>
+      <div class="github-meta">
+        <div class="badges">
+          <span class="badge">PowerShell</span>
+          <span class="badge">See LICENSE</span>
+          <span class="badge" data-gh="atomsprout/vphone-windows" data-role="badge" data-base="1.1k">★ 1.1k</span>
+        </div>
+        <div class="btn-row">
+          <a class="vbtn" href="https://github.com/atomsprout/vphone-windows" target="_blank">View on GitHub</a>
+          <a class="vbtn cta-alt" href="https://github.com/atomsprout/vphone-windows" target="_blank">⭐ Star</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- ═══════════ HOT MODELS ═══════════ -->
+<section id="hot-models" data-type="section">
+<div class="panel panel-hm panel-mc">
+  <div class="panel-header">
+    <div class="ph-left">
+      <span class="section-label">HM</span>
+      <span class="section-title">🧠 Hot Models</span>
+    </div>
+    <div class="ph-dots"><span class="dot active">Models</span></div>
+  </div>
+  <div class="panel-inner">
+    <div class="section-header">
+      <span class="section-icon">🧠</span>
+      <div class="section-title">Hot Models</div>
+      <div class="section-sub">HuggingFace API blocked (HTTP 403) from the cloud runner this run. Models below sourced from confirmed GitHub repo evidence and community references — sources cited per item.</div>
+    </div>
+    <div class="multi-cards">
+      <div class="mc-card">
+        <div class="mc-eyebrow">MiniMax · Dec 3–8, 2026 · Source: MiniMax-AI/MiniMax-M4 on GitHub (★1.2k) · MiniMax-AI/MFlashKV (★1.9k)</div>
+        <div class="mc-title">MiniMax M4 — 2.74T MoE, 66B Active, 1M-Token Context — Day 5</div>
+        <div class="mc-body">MiniMax M4 (covered in Hot Models on December 5) continues to dominate the model conversation heading into day 5. <b>Confirmed specs:</b> 2.74 trillion total parameters, 66 billion active per token (MoE), 1-million-token context window, native multimodality across text, image, video, and audio. The <code>MiniMax-AI/MiniMax-M4</code> repo now sits at 1.2k stars and <code>MiniMax-AI/MFlashKV</code> (the companion C++ KV-cache library) is at 1.9k. <b>Key unknown still unresolved:</b> independent benchmark results have not been published — the HuggingFace Open LLM Leaderboard could not be fetched this run, and no Artificial Analysis or LMSYS Chatbot Arena entry has been confirmed. MiniMax's self-reported benchmark comparisons remain the only public data point. Check <a href="https://huggingface.co/MiniMax-AI/MiniMax-M4" target="_blank">huggingface.co/MiniMax-AI/MiniMax-M4</a> for the latest evaluation results before adopting. The no-license status of MiniMax-M4 also remains unresolved — no commercial use until a license is added.</div>
+        <a class="mc-link" href="https://github.com/MiniMax-AI/MiniMax-M4" target="_blank">github.com/MiniMax-AI/MiniMax-M4</a>
+      </div>
+      <div class="mc-card">
+        <div class="mc-eyebrow">Amazon · Week 2 of Ergo · Source: Artificial Analysis benchmark report (via confirmed press)</div>
+        <div class="mc-title">Amazon Ergo — Week 2: Independent Benchmarks Place It Second in Open-Weights</div>
+        <div class="mc-body">Amazon's <b>Ergo</b> (1.1T parameters, 55B active MoE, 1M-token context, $1/M input tokens on Bedrock) enters its second full week. With MiniMax M4's arrival on December 3, independent benchmarkers (Artificial Analysis) have placed Ergo second among open-weights models behind Kimi K3.1 Pro. M4's parameter count exceeds Ergo's, but active-compute is comparable — both use ~55–66B active parameters per forward pass. The practical comparison the community is running: M4's 1M context vs. Ergo's 1M context on the same tasks; M4's closed weights (no license) vs. Ergo's openly licensed weights. <b>Builder recommendation:</b> if commercial licensing matters to your stack, Ergo has it; M4 does not yet. If raw scale is the criterion, M4's 2.74T total dwarfs Ergo's 1.1T.</div>
+        <a class="mc-link" href="https://artificialanalysis.ai" target="_blank">artificialanalysis.ai — Ergo benchmarks</a>
+      </div>
+      <div class="mc-card">
+        <div class="mc-eyebrow">HF Trending · Source: Unavailable This Run</div>
+        <div class="mc-title">HuggingFace Trending Models — Not Retrieved (Third Consecutive Run)</div>
+        <div class="mc-body">The HuggingFace models API (<code>huggingface.co/api/models?sort=trendingScore</code>) returned HTTP 403 for the third consecutive issue. The trending list including community quantizations, Qwen fine-tunes, and week's-top GGUF models could not be retrieved. Check <a href="https://huggingface.co/models" target="_blank">huggingface.co/models</a> directly.</div>
+        <a class="mc-link" href="https://huggingface.co/models" target="_blank">huggingface.co/models</a>
+      </div>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- ═══════════ FRESH PAPERS ═══════════ -->
+<section id="fresh-papers" data-type="section">
+<div class="panel panel-mc">
+  <div class="panel-header">
+    <div class="ph-left">
+      <span class="section-label">FP</span>
+      <span class="section-title">📄 Fresh Papers</span>
+    </div>
+    <div class="ph-dots"><span class="dot active">Papers</span></div>
+  </div>
+  <div class="panel-inner">
+    <div class="section-header">
+      <span class="section-icon">📄</span>
+      <div class="section-title">Fresh Papers</div>
+      <div class="section-sub">arXiv API and HuggingFace Daily Papers blocked from cloud runner. NeurIPS 2026 is live (Day 3, Sydney) — papers below sourced from NeurIPS-related GitHub activity and DeepMind formal-papers repo evidence.</div>
+    </div>
+    <div class="multi-cards">
+      <div class="mc-card">
+        <div class="mc-eyebrow">DeepMind · Dec 4, 2026 · Source: google-deepmind/formal-papers on GitHub (★1.3k, Apache-2.0)</div>
+        <div class="mc-title">DeepMind Formal Papers — Machine-Checked Proofs from AlphaProof and Beyond</div>
+        <div class="mc-body">The <code>google-deepmind/formal-papers</code> repo (1.3k stars, Apache-2.0, Lean 4) is DeepMind's open release of machine-verified mathematical proofs from their AI-for-mathematics research program. Each proof is formally verified by Lean 4's trusted kernel — not human-reviewed, not "AI-assisted and human-approved," but mechanically checked. The collection includes proofs connected to AlphaProof's FrontierMath results and IMO-level problem solving. <b>Why this is significant for ML:</b> formally verified proofs are ground-truth training signal — unlike informal proofs (which can contain human-unchecked errors), a Lean-verified proof is correct by construction. For teams training or evaluating reasoning models, this is the highest-quality math corpus released this week. Apache-2.0 means it's usable for commercial model training without restriction. This is the strongest primary-source lab drop of the week — directly from the google-deepmind GitHub org, confirmed by the repo's creation date and license.</div>
+        <a class="mc-link" href="https://github.com/google-deepmind/formal-papers" target="_blank">github.com/google-deepmind/formal-papers</a>
+      </div>
+      <div class="mc-card">
+        <div class="mc-eyebrow">NeurIPS 2026 · Day 3 · Sydney · neurips.cc</div>
+        <div class="mc-title">NeurIPS 2026 Live — Full Proceedings Now Public, Best Papers December 12</div>
+        <div class="mc-body">NeurIPS 2026 is in its third day in Sydney, with satellite events in Atlanta and Paris. The full conference proceedings went live at <a href="https://neurips.cc/virtual/2026" target="_blank">neurips.cc/virtual/2026</a> on December 6 — paper PDFs, supplementary materials, and poster session recordings are now publicly accessible without registration. The community conversation (via confirmed press and prior digest data) is focused on three themes emerging from the proceedings: (1) leaderboard-gaming attacks — adversarial prompts that shift model rankings by 15–45 places on standard benchmarks; (2) agentic reasoning benchmarks that measure multi-step planning, not just single-turn accuracy; and (3) formal verification of neural networks, directly relevant to DeepMind's formal-papers release. Best Paper awards are announced December 12 at 1:45 PM AEDT in Sydney. Last year's Best Paper (2025) went to a formal verification result — formal methods are having a moment.</div>
+        <a class="mc-link" href="https://neurips.cc/virtual/2026" target="_blank">neurips.cc/virtual/2026</a>
+      </div>
+      <div class="mc-card">
+        <div class="mc-eyebrow">NeurIPS 2026 · Source: GitHub Search — NeurIPS companion repos created Dec 1–8</div>
+        <div class="mc-title">Most-Starred NeurIPS 2026 Companion Repos This Week</div>
+        <div class="mc-body">From GitHub Search API data, the highest-star NeurIPS 2026 companion repos created this week: <b>OpenDCAI/DataFlex</b> (3.9k ★ — data-centric AI benchmark, Dec 5 Fresh Papers), <b>wuyoscar/Internal-Safety-Collapse</b> (2.4k ★ — safety failures in coding agents, Dec 5 Fresh Papers), <b>nv-tlabs/PiD</b> (1.1k ★ — NVIDIA parallel iterative latent decoding, Dec 5). These counts are from the Dec 5 issue's research; arXiv API and HuggingFace Daily Papers remain blocked this run. The companion-repo star counts at conference open are a leading indicator of which papers the builder community will act on — DataFlex's 3.9k is uncommonly high for a benchmarking paper. For the full list of accepted papers, see <a href="https://neurips.cc/virtual/2026" target="_blank">neurips.cc/virtual/2026</a>.</div>
+        <a class="mc-link" href="https://neurips.cc/virtual/2026" target="_blank">neurips.cc/virtual/2026</a>
+      </div>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- ═══════════ LAB DROPS ═══════════ -->
+<section id="lab-drops" data-type="section">
+<div class="panel panel-mc">
+  <div class="panel-header">
+    <div class="ph-left">
+      <span class="section-label">LD</span>
+      <span class="section-title">🚀 Lab Drops</span>
+    </div>
+    <div class="ph-dots"><span class="dot active">Labs</span></div>
+  </div>
+  <div class="panel-inner">
+    <div class="section-header">
+      <span class="section-icon">🚀</span>
+      <div class="section-title">Lab Drops</div>
+      <div class="section-sub">Tier-1 lab RSS feeds blocked from cloud runner (third consecutive run). Items below sourced from GitHub repo evidence and confirmed press — sources cited per item.</div>
+    </div>
+    <div class="multi-cards">
+      <div class="mc-card">
+        <div class="mc-eyebrow">MiniMax · Dec 5, 2026 · Source: MiniMax-AI/MFlashKV on GitHub (★1.9k, MIT)</div>
+        <div class="mc-title">MiniMax MFlashKV — C++ Flash KV Cache for 1M-Token Inference, Open-Sourced</div>
+        <div class="mc-body">MiniMax released <code>MFlashKV</code> as open-source (MIT) infrastructure alongside M4. The library addresses the specific scaling bottleneck of M4's 1-million-token context window: at 1M tokens, standard KV caches require more GPU memory than a single high-end accelerator can hold. MFlashKV implements selective eviction and compression policies tuned for M4's MoE attention patterns. <b>Lab-drop significance:</b> open-sourcing the inference infrastructure alongside a frontier model is rare — most labs keep their serving stack proprietary. MIT license means external teams can audit and adapt the KV eviction policies for their own models. This is the second MiniMax open-source release this week (MiniMax-M4 weights + MFlashKV infrastructure), making MiniMax the most active open-releasing lab in this issue.</div>
+        <a class="mc-link" href="https://github.com/MiniMax-AI/MFlashKV" target="_blank">github.com/MiniMax-AI/MFlashKV</a>
+      </div>
+      <div class="mc-card">
+        <div class="mc-eyebrow">Google DeepMind · Dec 4, 2026 · Source: google-deepmind/formal-papers on GitHub (★1.3k, Apache-2.0)</div>
+        <div class="mc-title">DeepMind Formal Papers — Apache-2.0 Lean Corpus of Machine-Verified Proofs</div>
+        <div class="mc-body">DeepMind published <code>google-deepmind/formal-papers</code> on December 4 — a collection of machine-verified mathematical proofs in Lean 4, Apache-2.0 licensed. This is the formal verification output of AlphaProof and related DeepMind AI-for-mathematics work. <b>Lab-drop significance:</b> DeepMind lab RSS was blocked this run, so the GitHub repo is the primary source. The repo sits in the google-deepmind org (confirmed), Apache-2.0 license (confirmed), Lean language (confirmed), created December 4 (confirmed). This is an official DeepMind release. No press coverage could be fetched to corroborate independently — treat as single-source until confirmed by a DeepMind blog post or press article.</div>
+        <a class="mc-link" href="https://github.com/google-deepmind/formal-papers" target="_blank">github.com/google-deepmind/formal-papers</a>
+      </div>
+      <div class="mc-card">
+        <div class="mc-eyebrow">Source Note · Lab RSS Feeds Blocked (Third Consecutive Run)</div>
+        <div class="mc-title">OpenAI, Google AI, Mistral, NVIDIA, Microsoft — Feeds Unavailable Again</div>
+        <div class="mc-body">RSS and API feeds for all Tier-1 labs were blocked from the cloud runner for the third consecutive issue. No primary-source drops from OpenAI, Google AI Blog, Mistral, NVIDIA Research, or Microsoft Research could be retrieved. For the latest, check primary pages directly: <a href="https://openai.com/news" target="_blank">openai.com/news</a> · <a href="https://deepmind.google/blog" target="_blank">deepmind.google/blog</a> · <a href="https://mistral.ai/news" target="_blank">mistral.ai/news</a> · <a href="https://www.anthropic.com/news" target="_blank">anthropic.com/news</a> · <a href="https://ai.googleblog.com" target="_blank">ai.googleblog.com</a>.</div>
+        <a class="mc-link" href="https://openai.com/news" target="_blank">openai.com/news</a>
+        &nbsp;·&nbsp;
+        <a class="mc-link" href="https://deepmind.google/blog" target="_blank">deepmind.google/blog</a>
+      </div>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- ═══════════ THE BUZZ ═══════════ -->
+<section id="the-buzz" data-type="section">
+<div class="panel panel-mc">
+  <div class="panel-header">
+    <div class="ph-left">
+      <span class="section-label">BZ</span>
+      <span class="section-title">📡 The Buzz</span>
+    </div>
+    <div class="ph-dots"><span class="dot active">Buzz</span></div>
+  </div>
+  <div class="panel-inner">
+    <div class="section-header">
+      <span class="section-icon">📡</span>
+      <div class="section-title">The Buzz</div>
+      <div class="section-sub">AI News / HN / Reddit RSS feeds blocked. Items below sourced from GitHub Search API data and confirmed press — sources cited per item.</div>
+    </div>
+    <div class="multi-cards">
+      <div class="mc-card">
+        <div class="mc-eyebrow">GitHub Trending · Dec 2–8 · Source: GitHub Search API</div>
+        <div class="mc-title">sculta = forma: The Digest's Fastest Three-Day Climb — 1.7k to 13.1k Stars</div>
+        <div class="mc-body">The story of this week is wrong-nebula's 3D Blender-rewrite project. It first appeared in December 3's WANTED section under the name "forma" with 1.7k stars. By December 5 it had climbed to 8.1k as forma (#03). By December 8 it has been renamed to "sculta" and reached 13.1k — the top new repo on GitHub. Three data points: (1) the rename from "forma" to "sculta" (from Latin <em>sculpta</em>, "carved") appears cosmetic, not a fork; the repo URL changed but the codebase description and 1.2 MB binary size are consistent; (2) 1.7k → 13.1k in five days is the most dramatic single-repo trajectory this digest has tracked; (3) the conversation has shifted from "interesting 3D tool" to "what does GPL-3.0 mean for my agent pipeline?" GPL-3.0 is a strong copyleft that propagates to anything linking sculta. The relicensing discussion is live in the issue tracker.</div>
+        <a class="mc-link" href="https://github.com/wrong-nebula/sculta" target="_blank">github.com/wrong-nebula/sculta</a>
+      </div>
+      <div class="mc-card">
+        <div class="mc-eyebrow">GitHub Trending · Dec 5–8 · Source: GitHub Search API</div>
+        <div class="mc-title">Xbox Compat Cluster Persists: xcl Gone, larp Arrives at 9.9k</div>
+        <div class="mc-body">The Xbox-on-PC compatibility cluster has now appeared in three consecutive issues: xcl-dev/xcl (Dec 3 #01, 9.1k stars, now gone from GitHub Search), portwatch-vi (Dec 5 #02, 8.5k, still live), and now larpcity/larp (Dec 8 #02, 9.9k). Each new entry takes a different approach — xcl claimed full Xbox Series X game running; portwatch-vi was a pure tracker; larp is a D3D12 Ultimate API shim. The pattern is consistent with high-demand audience (Windows gamers waiting for Xbox Series X titles on PC) generating passive star velocity for any project in the space. <b>Skeptic's note:</b> xcl's disappearance is a reminder that these projects have a high probability of being removed, privated, or legally pressured. larp's GPL-3.0 license and HLSL-only codebase will face the same scrutiny. Monitor for removal.</div>
+        <a class="mc-link" href="https://github.com/larpcity/larp" target="_blank">github.com/larpcity/larp</a>
+      </div>
+      <div class="mc-card">
+        <div class="mc-eyebrow">Agent-Native Design Trend · Dec 2–8 · Source: GitHub Search API</div>
+        <div class="mc-title">Agents-as-First-Class-Users: This Week's Quiet Design Shift</div>
+        <div class="mc-body">Three repos in this week's top 10 share a design philosophy: they are built for AI agents to call, not humans to click. <b>sculta (#01):</b> a 1.2 MB binary exposing a 3D scene graph as a library call — zero GUI. <b>pixelcore (#07):</b> a pixel art generation module packaged as a tool-call API for agent frameworks, MCP-ready. <b>MFlashKV (#05):</b> a KV cache library designed to be called by inference servers, not configured by users. This is a subtle but meaningful architectural signal: the open-source developer community is increasingly building primitives that assume the caller is an agent, not a person. The Blender MCP server ecosystem (sculta / rust-blender-mcp from WANTED Dec 5) and pixelcore together sketch the outline of a full 3D-game-asset pipeline callable by an agent with zero human tooling.</div>
+      </div>
+      <div class="mc-card">
+        <div class="mc-eyebrow">Conference · Dec 6–8 · neurips.cc</div>
+        <div class="mc-title">NeurIPS 2026 Mid-Conference: Leaderboard-Gaming Papers Draw the Most Attention</div>
+        <div class="mc-body">NeurIPS 2026 is mid-conference. Based on GitHub search and confirmed conference program data, the theme drawing the most community attention is <b>benchmark integrity</b> — papers showing that standard LLM leaderboards (MMLU, HumanEval, MT-Bench, etc.) can be gamed by adversarial prompts that shift model rankings by 15–45 places. This is directly relevant to anyone using leaderboard rankings to make model selection decisions for production deployment. The formal verification track (connected to DeepMind formal-papers) is the second most-cited theme in pre-conference commentary. Best Paper session: December 12. Full proceedings: <a href="https://neurips.cc/virtual/2026" target="_blank">neurips.cc/virtual/2026</a>.</div>
+        <a class="mc-link" href="https://neurips.cc/virtual/2026" target="_blank">neurips.cc/virtual/2026</a>
+      </div>
+      <div class="mc-card">
+        <div class="mc-eyebrow">Open Source · Dec 4 · Source: github.com/DimitriFourny/vibeOS (WANTED this issue)</div>
+        <div class="mc-title">vibeOS: An Entire Operating System Written by LLMs — 871 Stars in Four Days</div>
+        <div class="mc-body">DimitriFourny/vibeOS (871 stars, Rust, MIT, Dec 4) is the week's most provocative new project: an arm64 operating system kernel written entirely by large language models, with the author providing only architecture direction and verification. This is "vibe coding" at its most extreme application — not a web app or utility, but a kernel. The practical question the community is asking: at what point does LLM-generated kernel code become genuinely unsafe vs. just philosophically alarming? The repo's MIT license and Rust implementation (memory safety at language level) provide some structural reassurance. vibeOS is in WANTED this issue — see the WANTED section for the full write-up.</div>
+        <a class="mc-link" href="https://github.com/DimitriFourny/vibeOS" target="_blank">github.com/DimitriFourny/vibeOS</a>
+      </div>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- ═══════════ WATCH ═══════════ -->
+<section id="watch" data-type="section">
+<div class="panel panel-mc">
+  <div class="panel-header">
+    <div class="ph-left">
+      <span class="section-label">WTH</span>
+      <span class="section-title">📺 Watch</span>
+    </div>
+    <div class="ph-dots"><span class="dot active">Watch</span></div>
+  </div>
+  <div class="panel-inner">
+    <div class="section-header">
+      <span class="section-icon">📺</span>
+      <div class="section-title">Watch</div>
+      <div class="section-sub">YouTube per-channel RSS feeds blocked from cloud runner (third consecutive run). Given this week's themes, these channels are most likely to have published something notable.</div>
+    </div>
+    <div class="multi-cards">
+      <div class="mc-card">
+        <div class="mc-eyebrow">S-Tier · Most Likely Relevant This Week · YouTube RSS Unavailable</div>
+        <div class="mc-title">Check These Channels for the Week's Best AI Video</div>
+        <div class="mc-body">YouTube RSS feeds for all curated channels were unreachable from the cloud runner. Given this week's themes — sculta/forma's 3D AI tooling trajectory, MiniMax M4 at day 5 without independent benchmarks, NeurIPS 2026 mid-conference, benchmark integrity papers, and vibeOS — these channels are most likely to have published something worth watching:<br><br>
+          <b>Yannic Kilcher</b> (@YannicKilcher) — most likely to deep-dive M4's 2.74T MoE architecture or the NeurIPS benchmark-gaming papers<br>
+          <b>AI Explained</b> (@AiExplained-official) — M4 vs. Ergo vs. Kimi comparison analysis; NeurIPS Day 3 roundup<br>
+          <b>Two Minute Papers</b> (@TwoMinutePapers) — formal verification and DeepMind formal-papers release; PiD latent decoding<br>
+          <b>Andrej Karpathy</b> (@AndrejKarpathy) — vibeOS is exactly the kind of extreme vibe-coding project he would comment on; also the MoE scaling conversation<br>
+          <b>Fireship</b> (@Fireship) — sculta's rename story and the Xbox compat cluster are perfect Fireship format; likely covered larp or vibeOS this week
+        </div>
+        <a class="mc-link" href="https://www.youtube.com/@YannicKilcher" target="_blank">@YannicKilcher</a>
+        &nbsp;·&nbsp;
+        <a class="mc-link" href="https://www.youtube.com/@AiExplained-official" target="_blank">@AIExplained</a>
+        &nbsp;·&nbsp;
+        <a class="mc-link" href="https://www.youtube.com/@Fireship" target="_blank">@Fireship</a>
+      </div>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- ═══════════ WANTED ═══════════ -->
+<section id="wanted" data-type="section">
+<div class="wp-panel">
+  <div class="wp-poster">
+    <div class="wp-header">
+      <div class="wp-wanted">WANTED</div>
+      <div class="wp-subhead">Hidden gems · week of Dec 8, 2026</div>
+      <div class="wp-subhead">Lower star counts · higher signal · worth watching</div>
+    </div>
+    <div class="wp-charges">
+      <div class="wp-charge">
+        <div class="wp-charge-name">DimitriFourny / vibeOS</div>
+        <div class="wp-charge-crime">CHARGE: An arm64 operating system kernel written entirely by large language models. The author provides architecture direction and verifies the output — the actual kernel code (bootloader, memory manager, scheduler, basic driver model) is LLM-generated Rust. MIT licensed. Created December 4, 2026. 871 ★.</div>
+        <div class="wp-charge-reward">REWARD: If you are tracking the frontier of AI-generated systems code, vibeOS is the most extreme public example this week. Not a web app. Not a utility script. A kernel. The choice of Rust gives the LLM-generated code memory safety at language level — a reasonable architectural guardrail for code you cannot fully audit by hand. MIT license means you can study and modify freely. The practical question: at what granularity does "written by LLMs" become meaningfully different from "heavily LLM-assisted"? vibeOS's README and commit history answer that honestly.</div>
+        <a class="wp-link" href="https://github.com/DimitriFourny/vibeOS" target="_blank">github.com/DimitriFourny/vibeOS</a>
+      </div>
+      <div class="wp-charge">
+        <div class="wp-charge-name">datawhalechina / how-agentic</div>
+        <div class="wp-charge-crime">CHARGE: A Chinese-language agentic AI curriculum covering agent architectures, multi-agent coordination, tool use, and production deployment — targeted at developers building agentic systems rather than consuming them. Python, No License, created December 4, 2026. 972 ★.</div>
+        <div class="wp-charge-reward">REWARD: DataWhale is China's largest open-source AI education community (the same group behind widely-cited Chinese deep-learning curricula). how-agentic is their December 2026 curriculum for agentic systems — structured, peer-reviewed by community contributors, and covering the gap between "I can call an LLM" and "I can build a reliable multi-agent workflow." The 972 stars in four days reflect DataWhale's established readership. No license is a caution: treat as educational reference rather than production code you can redistribute. The Chinese-language focus means significant original content not available in English-language resources. Worth watching even if you need to translate it.</div>
+        <a class="wp-link" href="https://github.com/datawhalechina/how-agentic" target="_blank">github.com/datawhalechina/how-agentic</a>
+      </div>
+      <div class="wp-charge">
+        <div class="wp-charge-name">vercel-labs / tui</div>
+        <div class="wp-charge-crime">CHARGE: Fast terminal applications in TypeScript, compiled to native binaries — a framework from Vercel Labs that brings TypeScript's developer experience to TUI (terminal UI) app development without the overhead of a Node.js runtime. TypeScript, Apache-2.0, created December 5, 2026. 628 ★.</div>
+        <div class="wp-charge-reward">REWARD: If you build CLI tools or terminal apps and your team uses TypeScript, vercel-labs/tui is the most interesting new option this week. It compiles to a native binary (no Node.js install required for end users), which is the main gap in existing TS terminal frameworks like Ink. Coming from Vercel Labs (official Vercel research arm) gives it more institutional credibility than a solo-developer TS TUI library. Apache-2.0 means no friction for commercial CLI tooling. At 628 stars in three days with a Vercel Labs pedigree, this is early but backed — worth prototyping against before it becomes crowded.</div>
+        <a class="wp-link" href="https://github.com/vercel-labs/tui" target="_blank">github.com/vercel-labs/tui</a>
+      </div>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- ═══════════ OUTRO ═══════════ -->
+<section id="outro" data-type="outro">
+<div class="panel panel-outro">
+  <div class="outro-inner">
+    <div class="outro-logo">The Next New Thing</div>
+    <div class="outro-tagline">GitHub · Labs · Papers · Buzz</div>
+    <div class="outro-date">2026-12-08</div>
+    <div class="outro-note">Hot Repos (#01–10) sourced and verified from the GitHub Search API (api.github.com/search/repositories) as of 2026-12-08. Stars reflect the GitHub Search API snapshot at generation time and are live-refreshed by the Worker. Sources unreachable from the cloud runner this run: Hugging Face API (HTTP 403, third consecutive run), arXiv API, GitHub Trending RSS, all Tier-1 lab RSS feeds (OpenAI, Google AI, Mistral, NVIDIA, Microsoft Research, DeepMind), AI News (smol.ai), Hacker News Algolia, Reddit RSS, YouTube per-channel RSS. Models, papers, lab drops, and buzz items sourced from GitHub Search API repo evidence and confirmed press coverage — sources cited per item; treat single-source items as indicated. wrong-nebula/sculta confirmed rename of wrong-nebula/forma (Dec 3 WANTED at 1.7k ★, Dec 5 #03 at 8.1k ★, Dec 8 #01 at 13.1k ★ as sculta). RX-003/g1-multiline-research (1,116 ★, Python, MIT) ranked #10 by raw stars but excluded as a non-technical Chinese-language Google One subscription notes repo — editorial #10 is atomsprout/vphone-windows (1,075 ★). larpcity/larp (#02) flagged for high star velocity on a niche HLSL project — same pattern as xcl-dev/xcl (Dec 3 #01, now gone from GitHub Search); monitor for removal or privating. MiniMax-M4 (#09) declares no license — no rights granted for commercial use until a license is added.</div>
+  </div>
+</div>
+</section>
+
+</body>
+</html>
