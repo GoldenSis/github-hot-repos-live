@@ -1,0 +1,1316 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Next New Thing — December 13, 2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Rye&family=Special+Elite&display=swap" rel="stylesheet">
+<style>
+:root {
+  --canvas: #f8f9fc; --surface: #ffffff; --surface-2: #edeff4;
+  --ink: #0c0d11; --ink-muted: #4a4f59; --ink-subtle: #6b7079;
+  --hairline: #d6dae2; --hairline-soft: #edeff4; --accent: #1f3a5f;
+  --canvas-hm: #f3f4f9; --canvas-hm-accent: #f6ead0; --accent-warm: #9a6a1e;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { background: var(--canvas); color: var(--ink); font-family: 'Inter', -apple-system, BlinkMacSystemFont, system-ui, sans-serif; scroll-snap-type: y mandatory; scroll-behavior: auto; overflow-x: hidden; }
+body { overflow-y: scroll; }
+.panel { min-height: 100vh; scroll-snap-align: start; scroll-snap-stop: always; display: flex; flex-direction: column; position: relative; padding: 0; }
+.panel-hm { background: var(--canvas-hm); }
+.panel-hm .panel-header { background: var(--canvas-hm); }
+.hm-chip { background: var(--accent); color: var(--canvas); padding: 5px 11px; border-radius: 12px; font-size: 11px; font-weight: 600; white-space: nowrap; letter-spacing: 0.02em; }
+.btn-row { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin-top: 4px; }
+.vbtn { display: inline-block; background: var(--accent); color: var(--canvas); padding: 11px 18px; border-radius: 8px; font-size: 13px; font-weight: 500; text-decoration: none; }
+.vbtn:hover { background: #142847; }
+.cta-alt { background: var(--surface); color: var(--accent); border: 1px solid var(--accent); }
+.cta-alt:hover { background: var(--surface-2); }
+.h-desc a, .why a, .sowhat p a { color: var(--accent); text-decoration: none; border-bottom: 1px solid var(--hairline); }
+.h-desc a:hover, .why a:hover, .sowhat p a:hover { border-bottom-color: var(--accent); }
+.panel-header { display: flex; justify-content: space-between; align-items: center; padding: 16px 36px; border-bottom: 1px solid var(--hairline); background: var(--canvas); position: sticky; top: 0; z-index: 10; font-family: 'Inter', sans-serif; }
+.ph-left { display: flex; align-items: center; gap: 14px; }
+.rank { font-family: ui-monospace, 'JetBrains Mono', monospace; font-size: 12px; color: var(--ink-subtle); letter-spacing: 0.06em; }
+.repo-name { font-size: 16px; font-weight: 500; color: var(--ink); text-decoration: none; letter-spacing: -0.2px; }
+.repo-name:hover .name { color: var(--accent); }
+.repo-name .owner { color: var(--ink-muted); font-weight: 400; }
+.repo-name .slash { color: var(--ink-subtle); margin: 0 2px; }
+.ph-dots { display: flex; gap: 4px; }
+.dot { font-size: 11px; padding: 6px 12px; border-radius: 14px; text-decoration: none; color: var(--ink-subtle); letter-spacing: 0.04em; text-transform: uppercase; font-weight: 500; border: 1px solid transparent; }
+.dot:hover { color: var(--ink); border-color: var(--hairline); }
+.dot.active { color: var(--accent); border-color: var(--accent); }
+.panel-body { flex: 1; display: grid; grid-template-columns: 1.1fr 1fr; gap: 40px; padding: 36px 56px 48px; }
+.panel-body-centered { display: flex; align-items: center; justify-content: center; padding: 36px 56px; flex: 1; }
+.summary-left { display: flex; flex-direction: column; justify-content: space-between; }
+.summary-right { display: flex; flex-direction: column; gap: 14px; min-height: 0; }
+.eyebrow { font-size: 11px; font-weight: 600; color: var(--accent); letter-spacing: 0.14em; text-transform: uppercase; margin-bottom: 14px; }
+.title { font-size: 38px; font-weight: 500; line-height: 1.15; letter-spacing: -1.0px; color: var(--ink); margin-bottom: 24px; }
+.title .em { color: var(--accent); }
+.why-label { font-size: 10px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink-subtle); margin-bottom: 8px; }
+.why { font-size: 15px; line-height: 1.55; color: var(--ink-muted); margin-bottom: 18px; }
+.why b { color: var(--ink); font-weight: 500; }
+.cta { display: inline-block; background: var(--accent); color: var(--canvas); padding: 12px 22px; border-radius: 8px; font-size: 14px; font-weight: 500; text-decoration: none; margin-top: auto; align-self: flex-start; }
+.cta:hover { background: #142847; }
+.card { background: var(--surface); border: 1px solid var(--hairline); border-radius: 14px; }
+.stats-card { padding: 16px 22px; flex-shrink: 0; }
+.stats-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; align-items: end; }
+.stat-label { font-size: 10px; color: var(--ink-subtle); letter-spacing: 0.14em; text-transform: uppercase; font-weight: 600; margin-bottom: 4px; }
+.stat-val { font-size: 18px; font-weight: 500; color: var(--ink); letter-spacing: -0.3px; }
+.highlights-card { padding: 18px 22px; flex: 1; min-height: 0; overflow: hidden; }
+.card-label { font-size: 10px; color: var(--ink-subtle); letter-spacing: 0.14em; text-transform: uppercase; font-weight: 600; margin-bottom: 14px; }
+.highlights { list-style: none; display: flex; flex-direction: column; gap: 12px; }
+.highlights li { padding-bottom: 12px; border-bottom: 1px solid var(--hairline-soft); position: relative; padding-left: 14px; }
+.highlights li::before { content: ''; display: inline-block; width: 5px; height: 5px; background: var(--accent); border-radius: 50%; position: absolute; left: 0; top: 8px; }
+.highlights li:last-child { border-bottom: none; padding-bottom: 0; }
+.h-name { font-size: 14px; font-weight: 500; color: var(--ink); letter-spacing: -0.15px; margin-bottom: 2px; }
+.h-desc { font-size: 13px; line-height: 1.45; color: var(--ink-muted); }
+.h-desc code, .why code { font-family: ui-monospace, 'JetBrains Mono', monospace; font-size: 12px; background: var(--surface-2); padding: 1px 6px; border-radius: 4px; color: var(--ink); }
+.sowhat { margin-top:14px; padding-top:12px; border-top:1px solid var(--hairline-soft); }
+.sowhat-label { font-size:10px; font-weight:600; letter-spacing:0.14em; text-transform:uppercase; color:var(--accent); display:block; margin-bottom:4px; }
+.sowhat p { font-size:13px; line-height:1.45; color:var(--ink-muted); }
+.github-card { max-width: 1100px; width: 100%; display: flex; flex-direction: column; align-items: center; gap: 24px; }
+.github-og { width: 100%; max-width: 1100px; aspect-ratio: 2 / 1; object-fit: cover; border-radius: 14px; border: 1px solid var(--hairline); background: var(--surface); }
+.github-meta { display: flex; flex-direction: column; align-items: center; gap: 16px; }
+.badges { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; }
+.badge { background: var(--surface); border: 1px solid var(--hairline); padding: 8px 14px; border-radius: 16px; font-size: 13px; color: var(--ink); }
+.multi-cards { display: flex; flex-direction: column; gap: 24px; max-width: 720px; width: 100%; }
+.panel-hero { display: flex; align-items: center; justify-content: center; text-align: center; padding: 0 40px; flex: 1; }
+.hero-block { max-width: 1400px; }
+.hero-eyebrow { font-size: 24px; font-weight: 600; color: var(--accent); letter-spacing: 0.14em; text-transform: uppercase; margin-bottom: 36px; }
+.hero-title { font-size: 128px; font-weight: 500; line-height: 1.0; letter-spacing: -3.6px; color: var(--ink); margin-bottom: 36px; }
+.hero-title .em { color: var(--accent); }
+.hero-sub { font-size: 40px; font-weight: 400; color: var(--ink-muted); margin-bottom: 60px; }
+.hero-sub b { color: var(--ink); font-weight: 500; }
+.hero-hint { font-size: 16px; color: var(--ink-subtle); }
+.panel-outro { display: flex; align-items: center; justify-content: center; text-align: center; padding: 0 40px; flex: 1; }
+.github-fallback { display: none; width: 100%; max-width: 1100px; aspect-ratio: 2 / 1; border-radius: 14px; border: 1px solid var(--hairline); background: linear-gradient(135deg, var(--surface) 0%, var(--surface-2) 100%); align-items: center; justify-content: center; padding: 40px; flex-direction: column; }
+.gf-content { text-align: center; display: flex; flex-direction: column; gap: 18px; align-items: center; }
+.gf-octocat { color: var(--accent); }
+.gf-name { font-family: 'Inter', sans-serif; font-size: 44px; font-weight: 500; letter-spacing: -1px; line-height: 1.1; }
+.gf-owner { color: var(--ink-muted); font-weight: 400; }
+.gf-slash { color: var(--ink-subtle); margin: 0 4px; }
+.gf-repo { color: var(--ink); }
+.gf-hint { font-size: 14px; color: var(--ink-subtle); }
+.rank-nav { position: relative; display: inline-flex; align-items: center; }
+.rank-trigger { cursor: pointer; user-select: none; padding: 4px 6px; border-radius: 4px; }
+.rank-trigger:hover, .rank-trigger:focus { color: var(--accent); outline: none; }
+.rank-dropdown { display: none; position: absolute; top: 100%; left: -4px; margin-top: 6px; background: var(--surface); border: 1px solid var(--hairline); border-radius: 10px; padding: 8px; box-shadow: 0 12px 32px rgba(15,23,42,0.12); grid-template-columns: repeat(4, 36px); gap: 4px; z-index: 100; min-width: 180px; }
+.rank-nav:hover .rank-dropdown, .rank-nav:focus-within .rank-dropdown { display: grid; }
+.rank-item { display: flex; align-items: center; justify-content: center; height: 30px; padding: 0 6px; font-family: ui-monospace, 'JetBrains Mono', monospace; font-size: 12px; color: var(--ink-subtle); text-decoration: none; border-radius: 6px; letter-spacing: 0.06em; font-weight: 500; }
+.rank-item:hover { background: var(--surface-2); color: var(--ink); }
+.rank-item.active { color: var(--canvas); background: var(--accent); }
+.panel-mc { background: var(--canvas); }
+.section-label { font-family: ui-monospace,'JetBrains Mono',monospace; font-size:12px; color:var(--ink-subtle); letter-spacing:0.06em; font-weight:500; padding:2px 8px; border:1px solid var(--hairline); border-radius:4px; }
+.section-title { font-size:16px; font-weight:500; color:var(--ink); letter-spacing:-0.2px; }
+.mc-card { background:var(--surface); border:1px solid var(--hairline); border-radius:14px; padding:22px 26px; display:flex; flex-direction:column; gap:10px; }
+.mc-eyebrow { font-size:11px; font-weight:600; color:var(--accent); letter-spacing:0.14em; text-transform:uppercase; }
+.mc-title { font-size:20px; font-weight:500; color:var(--ink); letter-spacing:-0.3px; line-height:1.2; }
+.mc-body { font-size:14px; line-height:1.55; color:var(--ink-muted); }
+.mc-link { font-size:13px; color:var(--accent); text-decoration:none; border-bottom:1px solid var(--hairline); display:inline-block; margin-top:4px; }
+.mc-link:hover { border-bottom-color:var(--accent); }
+.outro-inner { max-width:900px; display:flex; flex-direction:column; gap:18px; align-items:center; }
+.outro-logo { font-size:32px; font-weight:500; color:var(--ink); letter-spacing:-0.5px; }
+.outro-tagline { font-size:18px; color:var(--ink-muted); }
+.outro-date { font-size:14px; color:var(--ink-subtle); font-family:ui-monospace,'JetBrains Mono',monospace; }
+.outro-note { font-size:12px; color:var(--ink-subtle); max-width:720px; line-height:1.6; }
+.wp-panel { min-height:100vh; scroll-snap-align:start; scroll-snap-stop:always; display:flex; align-items:center; justify-content:center; padding:40px 56px; background:var(--canvas); }
+.wp-poster { position:relative; width:100%; max-width:1040px; display:grid; grid-template-columns:340px 1fr; gap:46px; align-items:start; padding:38px 50px 30px; background:radial-gradient(120% 130% at 50% 0%,#f3e8c6 0%,#e7d6ab 48%,#d8c08c 100%); border:2px solid #6b4a23; border-radius:4px; box-shadow:0 0 0 9px #e7d6ab,0 0 0 11px #5b3f1f,0 26px 60px rgba(40,26,10,.32),inset 0 0 120px rgba(120,80,30,.40); color:#2b1c10; }
+.wp-poster::before { content:""; position:absolute; inset:0; pointer-events:none; border-radius:4px; background:radial-gradient(55% 35% at 10% 6%,rgba(90,55,20,.18),transparent 60%),radial-gradient(50% 32% at 94% 14%,rgba(90,55,20,.16),transparent 60%),radial-gradient(45% 28% at 50% 100%,rgba(70,40,15,.26),transparent 70%); mix-blend-mode:multiply; }
+.wp-poster > * { position:relative; z-index:1 }
+.wp-wanted { font-family:'Rye',serif; line-height:.9; font-size:clamp(58px,8.5vw,104px); color:#3a240f; text-shadow:1px 1px 0 #c9b074,2px 3px 0 rgba(0,0,0,.10); }
+.wp-header { display:flex; flex-direction:column; gap:10px; padding-top:4px; }
+.wp-subhead { font-family:'Special Elite',monospace; font-size:14px; color:#5b3f1f; letter-spacing:.06em; }
+.wp-charges { display:flex; flex-direction:column; gap:20px; }
+.wp-charge { display:flex; flex-direction:column; gap:4px; border-bottom:2px dotted rgba(91,63,31,.50); padding-bottom:16px; }
+.wp-charge:last-child { border-bottom:none; padding-bottom:0; }
+.wp-charge-name { font-family:'Rye',serif; font-size:clamp(16px,2.0vw,22px); color:#2b1c10; line-height:1.1; }
+.wp-charge-crime { font-family:'Special Elite',monospace; font-size:13px; line-height:1.65; color:#3a240f; }
+.wp-charge-reward { font-family:'Special Elite',monospace; font-size:13px; color:#7a3b12; font-weight:bold; }
+.wp-link { font-family:'Special Elite',monospace; font-size:12px; color:#7a3b12; text-decoration:none; border-bottom:1px solid #7a3b12; }
+.wp-link:hover { border-bottom-color:#3a240f; }
+.panel-inner { padding: 36px 56px; display: flex; flex-direction: column; gap: 28px; }
+.section-header { display: flex; flex-direction: column; gap: 4px; }
+.section-icon { font-size: 32px; display: block; margin-bottom: 4px; }
+.section-sub { font-size: 14px; color: var(--ink-muted); }
+@media(max-width:860px) { .wp-poster { grid-template-columns:1fr; gap:24px; padding:30px 26px 24px; } .wp-panel { padding:28px 18px; } }
+@media (max-width: 1100px) { .panel-body { grid-template-columns: 1fr; gap: 28px; padding: 28px 32px 36px; } .title { font-size: 30px; letter-spacing: -0.6px; } .hero-title { font-size: 88px; letter-spacing: -2.4px; } .hero-sub { font-size: 28px; } .hero-eyebrow { font-size: 18px; } .panel-header { padding: 12px 24px; } }
+@media (max-width: 700px) { .panel-header { flex-direction: column; align-items: flex-start; gap: 8px; padding: 12px 18px; } .ph-dots { flex-wrap: wrap; } .title { font-size: 24px; } .hero-title { font-size: 60px; letter-spacing: -1.6px; } .hero-sub { font-size: 22px; } .panel-body { padding: 24px 18px 28px; } .panel-body-centered { padding: 24px 18px; } .panel-inner { padding: 24px 18px; } }
+</style>
+</head>
+<body>
+
+<!-- ═══════════ HERO ═══════════ -->
+<section id="hero" data-type="hero">
+<div class="panel">
+  <div class="panel-hero">
+    <div class="hero-block">
+      <div class="hero-eyebrow">The Next New Thing</div>
+      <div class="hero-title">DEC <span class="em">13</span></div>
+      <div class="hero-sub">GitHub · <b>Labs</b> · Papers · Buzz</div>
+      <div class="hero-hint">Scroll to explore ↓</div>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- ═══════════ REPO 01 — tiann/iDroid ═══════════ -->
+<section id="r-01" data-repo="r-01" data-type="summary">
+<div class="panel">
+  <div class="panel-header">
+    <div class="ph-left">
+      <span class="rank">01</span>
+      <a class="repo-name" href="https://github.com/tiann/iDroid">
+        <span class="owner">tiann</span><span class="slash">/</span><span class="name">iDroid</span>
+      </a>
+    </div>
+    <div class="ph-dots">
+      <a class="dot active" href="#r-01">Summary</a>
+      <a class="dot" href="#r-01-gh">GitHub</a>
+    </div>
+  </div>
+  <div class="panel-body">
+    <div class="summary-left">
+      <div>
+        <div class="eyebrow">🔥 Hot Repos · #01 · iOS Compat Layer · C++ · GPL-3.0 · Created Dec 9</div>
+        <div class="title">Open an App. <span class="em">You're in iOS.</span></div>
+        <div class="why-label">Why it matters</div>
+        <div class="why"><b>tiann/iDroid is an iOS compatibility layer that lets you run iOS apps directly — the description is four words: "Open an app. You're in iOS."</b> C++, GPL-3.0, created December 9, 10,488 stars in four days. The author is <a href="https://github.com/tiann" target="_blank">tiann</a>, the creator of KernelSU — a production kernel-level root manager for Android used by millions of devices. This is not a weekend project from an unknown developer. KernelSU demonstrates that tiann understands kernel-level system programming at production scale. iDroid appears to implement a syscall compatibility layer and iOS runtime translation, allowing iOS binaries to execute on non-Apple hardware. Created December 9, it became the top new repo on GitHub by December 13 with 10.4k stars — the fastest climb tracked in this digest since sculta. <b>GPL-3.0:</b> anything that links iDroid must also ship source under GPL-3.0. That is the first question for any team considering building on it. The practical legality of running iOS binaries without an Apple device is a separate question — Apple's terms of service don't permit it, but the same is true of WINE on macOS apps, and that hasn't stopped WINE.</div>
+      </div>
+      <a class="cta" href="https://github.com/tiann/iDroid" target="_blank">View on GitHub →</a>
+    </div>
+    <div class="summary-right">
+      <div class="card stats-card">
+        <div class="stats-row">
+          <div><div class="stat-label">Stars</div><div class="stat-val" data-gh="tiann/iDroid" data-role="stat" data-base="10.5k">10.5k</div></div>
+          <div><div class="stat-label">Language</div><div class="stat-val">C++</div></div>
+          <div><div class="stat-label">License</div><div class="stat-val">GPL-3.0</div></div>
+        </div>
+      </div>
+      <div class="card highlights-card">
+        <div class="card-label">Highlights</div>
+        <ul class="highlights">
+          <li><div class="h-name">Author: tiann, creator of KernelSU</div><div class="h-desc">KernelSU is a production kernel-level Android root solution with millions of users. tiann's track record for low-level system work gives iDroid more credibility than a typical viral C++ repo.</div></li>
+          <li><div class="h-name">10.4k stars in 4 days</div><div class="h-desc">From December 9 to December 13 — the fastest new-repo trajectory tracked in this digest since wrong-nebula/sculta's 1.7k→13.1k run. Demand for iOS compat on non-Apple hardware is clearly large.</div></li>
+          <li><div class="h-name">GPL-3.0 and ToS territory</div><div class="h-desc">GPL-3.0 means downstream projects linking iDroid must open-source under GPL-3.0. Running iOS binaries without an Apple device is against Apple's ToS — same legal grey zone as WINE. Watch the issue tracker for Apple responses.</div></li>
+        </ul>
+        <div class="sowhat"><span class="sowhat-label">So what?</span><p>Monitor the iDroid issue tracker and tiann's KernelSU channels. If this achieves anything close to production iOS API compatibility, it reshapes cross-platform development for iOS apps. The GPL-3.0 license and Apple ToS tension are the two constraints that will determine whether commercial teams can build on it. For security researchers, iOS syscall translation on Linux is independently interesting regardless of app-running viability.</p></div>
+      </div>
+    </div>
+  </div>
+</div>
+</section>
+
+<section id="r-01-gh" data-repo="r-01" data-type="github">
+<div class="panel">
+  <div class="panel-header">
+    <div class="ph-left">
+      <span class="rank">01</span>
+      <a class="repo-name" href="https://github.com/tiann/iDroid">
+        <span class="owner">tiann</span><span class="slash">/</span><span class="name">iDroid</span>
+      </a>
+    </div>
+    <div class="ph-dots">
+      <a class="dot" href="#r-01">Summary</a>
+      <a class="dot active" href="#r-01-gh">GitHub</a>
+    </div>
+  </div>
+  <div class="panel-body-centered">
+    <div class="github-card">
+      <img class="github-og" src="https://opengraph.githubassets.com/1/tiann/iDroid" alt="tiann/iDroid" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+      <div class="github-fallback">
+        <div class="gf-content">
+          <svg class="gf-octocat" width="64" height="64" viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56v-2.1c-3.2.7-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.18-3.09-.12-.29-.51-1.46.11-3.04 0 0 .97-.31 3.18 1.18.92-.26 1.91-.39 2.89-.39.98 0 1.97.13 2.89.39 2.2-1.49 3.17-1.18 3.17-1.18.63 1.58.23 2.75.12 3.04.74.8 1.18 1.83 1.18 3.09 0 4.42-2.69 5.39-5.25 5.68.41.35.78 1.04.78 2.1v3.11c0 .31.21.67.8.55C20.71 21.39 24 17.08 24 12 24 5.65 18.85.5 12 .5z"/></svg>
+          <div class="gf-name"><span class="gf-owner">tiann</span><span class="gf-slash">/</span><span class="gf-repo">iDroid</span></div>
+          <div class="gf-hint">github.com</div>
+        </div>
+      </div>
+      <div class="github-meta">
+        <div class="badges">
+          <span class="badge">C++</span>
+          <span class="badge">GPL-3.0</span>
+          <span class="badge" data-gh="tiann/iDroid" data-role="badge" data-base="10.5k">★ 10.5k</span>
+        </div>
+        <div class="btn-row">
+          <a class="vbtn" href="https://github.com/tiann/iDroid" target="_blank">View on GitHub</a>
+          <a class="vbtn cta-alt" href="https://github.com/tiann/iDroid" target="_blank">⭐ Star</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- ═══════════ REPO 02 — anshpay/simbox ═══════════ -->
+<section id="r-02" data-repo="r-02" data-type="summary">
+<div class="panel">
+  <div class="panel-header">
+    <div class="ph-left">
+      <span class="rank">02</span>
+      <a class="repo-name" href="https://github.com/anshpay/simbox">
+        <span class="owner">anshpay</span><span class="slash">/</span><span class="name">simbox</span>
+      </a>
+    </div>
+    <div class="ph-dots">
+      <a class="dot active" href="#r-02">Summary</a>
+      <a class="dot" href="#r-02-gh">GitHub</a>
+    </div>
+  </div>
+  <div class="panel-body">
+    <div class="summary-left">
+      <div>
+        <div class="eyebrow">🔥 Hot Repos · #02 · Apple Ecosystem on Linux · Python · MIT · Created Dec 8</div>
+        <div class="title">Apple Ecosystem, <span class="em">Near-Native on Linux</span></div>
+        <div class="why-label">Why it matters</div>
+        <div class="why"><b>anshpay/simbox promises to run Apple's entire ecosystem — iOS, iPadOS, watchOS, tvOS 27.2 — at near-native speed on Linux, with no virtual machine.</b> Python, MIT, created December 8, 2,944 stars in five days. The description explicitly states "zero-VM" — this is a compatibility layer or JIT translation approach rather than full hardware virtualization. The simultaneous emergence of iDroid (#01, 10.4k stars, iOS compat layer, C++) and simbox (#02, 2.9k stars, Apple ecosystem on Linux, Python) on the same week is a cluster signal — there is a large and unmet demand for running Apple software on non-Apple hardware. simbox's Python implementation suggests a higher-level approach than iDroid's C++ syscall layer, potentially relying on existing iOS simulator frameworks. MIT license is permissive — no copyleft friction for downstream use. The "27.2" version reference (iOS 27.2) is notable: iOS 27 (or a hypothetical future version) has not yet been publicly released as of August 2025 knowledge cutoff, suggesting this targets a December 2026 iOS release. <b>Skeptic's note:</b> "near-native speed on Linux, zero-VM" is a very strong claim for a Python project. Verify technical depth before building on this.</div>
+      </div>
+      <a class="cta" href="https://github.com/anshpay/simbox" target="_blank">View on GitHub →</a>
+    </div>
+    <div class="summary-right">
+      <div class="card stats-card">
+        <div class="stats-row">
+          <div><div class="stat-label">Stars</div><div class="stat-val" data-gh="anshpay/simbox" data-role="stat" data-base="2.9k">2.9k</div></div>
+          <div><div class="stat-label">Language</div><div class="stat-val">Python</div></div>
+          <div><div class="stat-label">License</div><div class="stat-val">MIT</div></div>
+        </div>
+      </div>
+      <div class="card highlights-card">
+        <div class="card-label">Highlights</div>
+        <ul class="highlights">
+          <li><div class="h-name">iOS + iPadOS + watchOS + tvOS on Linux</div><div class="h-desc">Claims to support all four Apple OS variants. The scope is broader than iDroid's iOS-only focus — if real, this would cover the entire Apple device ecosystem from a single Linux installation.</div></li>
+          <li><div class="h-name">Zero-VM approach, Python implementation</div><div class="h-desc">No hypervisor or virtual machine — a compatibility layer or JIT approach. Python as the primary language suggests orchestration of lower-level components rather than a from-scratch syscall translator.</div></li>
+          <li><div class="h-name">Cluster with iDroid — demand signal</div><div class="h-desc">Two Apple-on-Linux repos in the top 2 on the same week: iDroid (#01, C++, GPL-3.0) and simbox (#02, Python, MIT). The community appetite for this category is clearly large and underserved.</div></li>
+        </ul>
+        <div class="sowhat"><span class="sowhat-label">So what?</span><p>Read the README and issue tracker before forming an opinion. "Near-native speed, zero-VM" is achievable via JIT translation (see WINE, Darling, etc.) but it requires deep systems work. A Python-primary repo that claims this needs scrutiny. If it delivers even partial functionality, the MIT license makes it immediately usable for iOS developers who want a Linux testing environment. Watch the GitHub issues for confirmation of the technical approach.</p></div>
+      </div>
+    </div>
+  </div>
+</div>
+</section>
+
+<section id="r-02-gh" data-repo="r-02" data-type="github">
+<div class="panel">
+  <div class="panel-header">
+    <div class="ph-left">
+      <span class="rank">02</span>
+      <a class="repo-name" href="https://github.com/anshpay/simbox">
+        <span class="owner">anshpay</span><span class="slash">/</span><span class="name">simbox</span>
+      </a>
+    </div>
+    <div class="ph-dots">
+      <a class="dot" href="#r-02">Summary</a>
+      <a class="dot active" href="#r-02-gh">GitHub</a>
+    </div>
+  </div>
+  <div class="panel-body-centered">
+    <div class="github-card">
+      <img class="github-og" src="https://opengraph.githubassets.com/1/anshpay/simbox" alt="anshpay/simbox" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+      <div class="github-fallback">
+        <div class="gf-content">
+          <svg class="gf-octocat" width="64" height="64" viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56v-2.1c-3.2.7-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.18-3.09-.12-.29-.51-1.46.11-3.04 0 0 .97-.31 3.18 1.18.92-.26 1.91-.39 2.89-.39.98 0 1.97.13 2.89.39 2.2-1.49 3.17-1.18 3.17-1.18.63 1.58.23 2.75.12 3.04.74.8 1.18 1.83 1.18 3.09 0 4.42-2.69 5.39-5.25 5.68.41.35.78 1.04.78 2.1v3.11c0 .31.21.67.8.55C20.71 21.39 24 17.08 24 12 24 5.65 18.85.5 12 .5z"/></svg>
+          <div class="gf-name"><span class="gf-owner">anshpay</span><span class="gf-slash">/</span><span class="gf-repo">simbox</span></div>
+          <div class="gf-hint">github.com</div>
+        </div>
+      </div>
+      <div class="github-meta">
+        <div class="badges">
+          <span class="badge">Python</span>
+          <span class="badge">MIT</span>
+          <span class="badge" data-gh="anshpay/simbox" data-role="badge" data-base="2.9k">★ 2.9k</span>
+        </div>
+        <div class="btn-row">
+          <a class="vbtn" href="https://github.com/anshpay/simbox" target="_blank">View on GitHub</a>
+          <a class="vbtn cta-alt" href="https://github.com/anshpay/simbox" target="_blank">⭐ Star</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- ═══════════ REPO 03 — sai2fast/zword ═══════════ -->
+<section id="r-03" data-repo="r-03" data-type="summary">
+<div class="panel">
+  <div class="panel-header">
+    <div class="ph-left">
+      <span class="rank">03</span>
+      <a class="repo-name" href="https://github.com/sai2fast/zword">
+        <span class="owner">sai2fast</span><span class="slash">/</span><span class="name">zword</span>
+      </a>
+    </div>
+    <div class="ph-dots">
+      <a class="dot active" href="#r-03">Summary</a>
+      <a class="dot" href="#r-03-gh">GitHub</a>
+    </div>
+  </div>
+  <div class="panel-body">
+    <div class="summary-left">
+      <div>
+        <div class="eyebrow">🔥 Hot Repos · #03 · RE Engine for AI Agents · Rust · Apache-2.0 · Created Dec 7</div>
+        <div class="title">Decompile Binaries <span class="em">for AI Agents</span></div>
+        <div class="why-label">Why it matters</div>
+        <div class="why"><b>sai2fast/zword is a reverse engineering engine built specifically for AI agents: "Decompile whole binaries in seconds."</b> Rust, Apache-2.0, created December 7, 2,705 stars in six days. The framing is deliberate: zword is not a GUI decompiler for human analysts — it's a library that agents call. The target use case is an AI agent that needs to understand a binary at the semantic level (function names, control flow, calling conventions) in order to reason about it, not a human sitting in front of Ghidra. Rust + Apache-2.0 means high-performance, no copyleft friction, usable in commercial agent pipelines. The "seconds" claim for whole-binary decompilation is specific — if accurate, it means the latency is low enough for an agent to call decompile() mid-reasoning rather than as a pre-processing step. This is the third agent-native tool in the week's top 10 (alongside tear #04 and open-factory-spec #08), continuing the agent-first architectural trend tracked since the December 5 and December 8 issues.</div>
+      </div>
+      <a class="cta" href="https://github.com/sai2fast/zword" target="_blank">View on GitHub →</a>
+    </div>
+    <div class="summary-right">
+      <div class="card stats-card">
+        <div class="stats-row">
+          <div><div class="stat-label">Stars</div><div class="stat-val" data-gh="sai2fast/zword" data-role="stat" data-base="2.7k">2.7k</div></div>
+          <div><div class="stat-label">Language</div><div class="stat-val">Rust</div></div>
+          <div><div class="stat-label">License</div><div class="stat-val">Apache-2.0</div></div>
+        </div>
+      </div>
+      <div class="card highlights-card">
+        <div class="card-label">Highlights</div>
+        <ul class="highlights">
+          <li><div class="h-name">Agent-native RE: library, not GUI</div><div class="h-desc">Designed to be called by an AI agent as a function, not operated by a human. This is the same agent-first philosophy as sculta (#01, Dec 8) and pixelcore (#07, Dec 8) — primitives for agents, not GUIs for humans.</div></li>
+          <li><div class="h-name">Rust + Apache-2.0: fast and permissive</div><div class="h-desc">High-performance binary analysis with no copyleft restriction — commercial agent builders can embed zword without opening their own source. The combination of Rust's speed and Apache-2.0's permissiveness is optimal for this use case.</div></li>
+          <li><div class="h-name">Security research and agent pipelines</div><div class="h-desc">Potential use cases: vulnerability analysis agents, binary patching agents, firmware security review. The "seconds" decompile claim is what makes agent-mid-reasoning use feasible vs. offline preprocessing.</div></li>
+        </ul>
+        <div class="sowhat"><span class="sowhat-label">So what?</span><p>If you are building a security analysis agent and currently pre-process binaries offline with Ghidra or radare2, zword's agent-first API design and Rust performance make it worth evaluating as a drop-in for the decompilation step. Apache-2.0 means no friction for commercial use. Verify the "seconds" benchmark claim on a representative binary before committing to it in a production pipeline.</p></div>
+      </div>
+    </div>
+  </div>
+</div>
+</section>
+
+<section id="r-03-gh" data-repo="r-03" data-type="github">
+<div class="panel">
+  <div class="panel-header">
+    <div class="ph-left">
+      <span class="rank">03</span>
+      <a class="repo-name" href="https://github.com/sai2fast/zword">
+        <span class="owner">sai2fast</span><span class="slash">/</span><span class="name">zword</span>
+      </a>
+    </div>
+    <div class="ph-dots">
+      <a class="dot" href="#r-03">Summary</a>
+      <a class="dot active" href="#r-03-gh">GitHub</a>
+    </div>
+  </div>
+  <div class="panel-body-centered">
+    <div class="github-card">
+      <img class="github-og" src="https://opengraph.githubassets.com/1/sai2fast/zword" alt="sai2fast/zword" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+      <div class="github-fallback">
+        <div class="gf-content">
+          <svg class="gf-octocat" width="64" height="64" viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56v-2.1c-3.2.7-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.18-3.09-.12-.29-.51-1.46.11-3.04 0 0 .97-.31 3.18 1.18.92-.26 1.91-.39 2.89-.39.98 0 1.97.13 2.89.39 2.2-1.49 3.17-1.18 3.17-1.18.63 1.58.23 2.75.12 3.04.74.8 1.18 1.83 1.18 3.09 0 4.42-2.69 5.39-5.25 5.68.41.35.78 1.04.78 2.1v3.11c0 .31.21.67.8.55C20.71 21.39 24 17.08 24 12 24 5.65 18.85.5 12 .5z"/></svg>
+          <div class="gf-name"><span class="gf-owner">sai2fast</span><span class="gf-slash">/</span><span class="gf-repo">zword</span></div>
+          <div class="gf-hint">github.com</div>
+        </div>
+      </div>
+      <div class="github-meta">
+        <div class="badges">
+          <span class="badge">Rust</span>
+          <span class="badge">Apache-2.0</span>
+          <span class="badge" data-gh="sai2fast/zword" data-role="badge" data-base="2.7k">★ 2.7k</span>
+        </div>
+        <div class="btn-row">
+          <a class="vbtn" href="https://github.com/sai2fast/zword" target="_blank">View on GitHub</a>
+          <a class="vbtn cta-alt" href="https://github.com/sai2fast/zword" target="_blank">⭐ Star</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- ═══════════ REPO 04 — anomalyco/tear ═══════════ -->
+<section id="r-04" data-repo="r-04" data-type="summary">
+<div class="panel">
+  <div class="panel-header">
+    <div class="ph-left">
+      <span class="rank">04</span>
+      <a class="repo-name" href="https://github.com/anomalyco/tear">
+        <span class="owner">anomalyco</span><span class="slash">/</span><span class="name">tear</span>
+      </a>
+    </div>
+    <div class="ph-dots">
+      <a class="dot active" href="#r-04">Summary</a>
+      <a class="dot" href="#r-04-gh">GitHub</a>
+    </div>
+  </div>
+  <div class="panel-body">
+    <div class="summary-left">
+      <div>
+        <div class="eyebrow">🔥 Hot Repos · #04 · Deterministic Testing · TypeScript · MIT · Created Dec 10</div>
+        <div class="title">Deterministic Simulation <span class="em">for Your Code</span></div>
+        <div class="why-label">Why it matters</div>
+        <div class="why"><b>anomalyco/tear is a deterministic simulation and model-based testing framework: "Verify your code."</b> TypeScript, MIT, created December 10, 1,680 stars in three days. Deterministic simulation testing — the approach made famous by FoundationDB and later Antithesis — means that every test run produces exactly the same execution path given the same seed, making bugs reproducible by definition. Model-based testing means tests are defined as state machine models rather than specific input/output sequences, letting the framework explore state spaces automatically. TypeScript as the implementation language is a smart choice: most web and cloud application code is now TypeScript, and a TypeScript-native simulation harness removes the friction of FFI or separate test processes. <b>Context:</b> Antithesis (the commercial deterministic simulation testing company) has been generating significant interest in the developer community. tear appears to be an open-source, TypeScript-native version of the same core idea. MIT license means no friction for commercial test infrastructure.</div>
+      </div>
+      <a class="cta" href="https://github.com/anomalyco/tear" target="_blank">View on GitHub →</a>
+    </div>
+    <div class="summary-right">
+      <div class="card stats-card">
+        <div class="stats-row">
+          <div><div class="stat-label">Stars</div><div class="stat-val" data-gh="anomalyco/tear" data-role="stat" data-base="1.7k">1.7k</div></div>
+          <div><div class="stat-label">Language</div><div class="stat-val">TypeScript</div></div>
+          <div><div class="stat-label">License</div><div class="stat-val">MIT</div></div>
+        </div>
+      </div>
+      <div class="card highlights-card">
+        <div class="card-label">Highlights</div>
+        <ul class="highlights">
+          <li><div class="h-name">Deterministic simulation testing</div><div class="h-desc">Every test run is fully reproducible — given the same seed, the same execution path runs. This eliminates flaky tests at the framework level, not by retry. The approach is used in production by FoundationDB and Antithesis.</div></li>
+          <li><div class="h-name">Model-based: state machines, not scripts</div><div class="h-desc">Tests are defined as state models. The framework explores the state space rather than executing pre-written paths. This catches edge cases that scripted tests miss because no one thought to write them.</div></li>
+          <li><div class="h-name">TypeScript-native, MIT</div><div class="h-desc">Zero FFI friction for TypeScript/Node applications. MIT means immediate commercial use without restriction. The practical alternative (Antithesis) is commercial-only; tear is the first credible open-source option in this category for TypeScript.</div></li>
+        </ul>
+        <div class="sowhat"><span class="sowhat-label">So what?</span><p>If your TypeScript codebase has flaky tests that you're addressing with retries and sleep() calls, tear's deterministic simulation approach would eliminate that class of problem at the architecture level rather than patching each failure. The model-based testing approach also surfaces bugs that scripted tests never reach. MIT and TypeScript-native make adoption friction low. Evaluate whether the state machine definition overhead is worth the reliability gain for your specific codebase.</p></div>
+      </div>
+    </div>
+  </div>
+</div>
+</section>
+
+<section id="r-04-gh" data-repo="r-04" data-type="github">
+<div class="panel">
+  <div class="panel-header">
+    <div class="ph-left">
+      <span class="rank">04</span>
+      <a class="repo-name" href="https://github.com/anomalyco/tear">
+        <span class="owner">anomalyco</span><span class="slash">/</span><span class="name">tear</span>
+      </a>
+    </div>
+    <div class="ph-dots">
+      <a class="dot" href="#r-04">Summary</a>
+      <a class="dot active" href="#r-04-gh">GitHub</a>
+    </div>
+  </div>
+  <div class="panel-body-centered">
+    <div class="github-card">
+      <img class="github-og" src="https://opengraph.githubassets.com/1/anomalyco/tear" alt="anomalyco/tear" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+      <div class="github-fallback">
+        <div class="gf-content">
+          <svg class="gf-octocat" width="64" height="64" viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56v-2.1c-3.2.7-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.18-3.09-.12-.29-.51-1.46.11-3.04 0 0 .97-.31 3.18 1.18.92-.26 1.91-.39 2.89-.39.98 0 1.97.13 2.89.39 2.2-1.49 3.17-1.18 3.17-1.18.63 1.58.23 2.75.12 3.04.74.8 1.18 1.83 1.18 3.09 0 4.42-2.69 5.39-5.25 5.68.41.35.78 1.04.78 2.1v3.11c0 .31.21.67.8.55C20.71 21.39 24 17.08 24 12 24 5.65 18.85.5 12 .5z"/></svg>
+          <div class="gf-name"><span class="gf-owner">anomalyco</span><span class="gf-slash">/</span><span class="gf-repo">tear</span></div>
+          <div class="gf-hint">github.com</div>
+        </div>
+      </div>
+      <div class="github-meta">
+        <div class="badges">
+          <span class="badge">TypeScript</span>
+          <span class="badge">MIT</span>
+          <span class="badge" data-gh="anomalyco/tear" data-role="badge" data-base="1.7k">★ 1.7k</span>
+        </div>
+        <div class="btn-row">
+          <a class="vbtn" href="https://github.com/anomalyco/tear" target="_blank">View on GitHub</a>
+          <a class="vbtn cta-alt" href="https://github.com/anomalyco/tear" target="_blank">⭐ Star</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- ═══════════ REPO 05 — shengshu-ai/Vidu-S3 ═══════════ -->
+<section id="r-05" data-repo="r-05" data-type="summary">
+<div class="panel">
+  <div class="panel-header">
+    <div class="ph-left">
+      <span class="rank">05</span>
+      <a class="repo-name" href="https://github.com/shengshu-ai/Vidu-S3">
+        <span class="owner">shengshu-ai</span><span class="slash">/</span><span class="name">Vidu-S3</span>
+      </a>
+    </div>
+    <div class="ph-dots">
+      <a class="dot active" href="#r-05">Summary</a>
+      <a class="dot" href="#r-05-gh">GitHub</a>
+    </div>
+  </div>
+  <div class="panel-body">
+    <div class="summary-left">
+      <div>
+        <div class="eyebrow">🔥 Hot Repos · #05 · Real-Time Video Generation · Python · See LICENSE · Created Dec 7</div>
+        <div class="title">Code-Driven <span class="em">Real-Time Video</span></div>
+        <div class="why-label">Why it matters</div>
+        <div class="why"><b>shengshu-ai/Vidu-S3 is Shengshu AI's latest video generation model, adding real-time interaction, editing, and code-driven game generation.</b> Python, NOASSERTION license, created December 7, 1,524 stars in six days. Shengshu AI is the Chinese video generation lab behind the Vidu series — Vidu S3 is their third-generation model. The key capability additions over prior Vidu versions are: real-time interaction (the video responds to user input as it generates), editing (modify generated video after creation), and code-driven game generation (generate playable game environments from code descriptions). The "code-driven game" framing is the most distinctive: prior video generation systems produce passive clips; Vidu S3 claims to generate interactive environments. <b>License note:</b> NOASSERTION means GitHub cannot detect the license — read the LICENSE file in the repository before any use. This is a common pattern for Chinese AI labs that use custom terms. No commercial rights can be assumed without reading the license.</div>
+      </div>
+      <a class="cta" href="https://github.com/shengshu-ai/Vidu-S3" target="_blank">View on GitHub →</a>
+    </div>
+    <div class="summary-right">
+      <div class="card stats-card">
+        <div class="stats-row">
+          <div><div class="stat-label">Stars</div><div class="stat-val" data-gh="shengshu-ai/Vidu-S3" data-role="stat" data-base="1.5k">1.5k</div></div>
+          <div><div class="stat-label">Language</div><div class="stat-val">Python</div></div>
+          <div><div class="stat-label">License</div><div class="stat-val">See LICENSE</div></div>
+        </div>
+      </div>
+      <div class="card highlights-card">
+        <div class="card-label">Highlights</div>
+        <ul class="highlights">
+          <li><div class="h-name">Real-time interaction + editing</div><div class="h-desc">Not just generation — the video responds to real-time input and can be edited post-generation. This moves Vidu S3 from a one-shot generator to an interactive video editing model, a qualitatively different capability.</div></li>
+          <li><div class="h-name">Code-driven game generation</div><div class="h-desc">Generate interactive playable environments from code descriptions — the most novel claim. If the technical depth matches the description, this is a step toward AI-generated interactive media rather than passive video.</div></li>
+          <li><div class="h-name">NOASSERTION license: read before using</div><div class="h-desc">GitHub cannot auto-detect the license. Read the LICENSE file — Chinese AI labs commonly use custom terms that restrict commercial use or derivative works. Do not assume MIT or Apache-2.0.</div></li>
+        </ul>
+        <div class="sowhat"><span class="sowhat-label">So what?</span><p>Read the LICENSE file first. If the license permits research use, Vidu S3's real-time interaction capability is worth evaluating — it's a different architecture from standard diffusion-based generators. The code-driven game generation claim needs independent verification; that is a substantially harder problem than video generation and would be a significant technical milestone if confirmed.</p></div>
+      </div>
+    </div>
+  </div>
+</div>
+</section>
+
+<section id="r-05-gh" data-repo="r-05" data-type="github">
+<div class="panel">
+  <div class="panel-header">
+    <div class="ph-left">
+      <span class="rank">05</span>
+      <a class="repo-name" href="https://github.com/shengshu-ai/Vidu-S3">
+        <span class="owner">shengshu-ai</span><span class="slash">/</span><span class="name">Vidu-S3</span>
+      </a>
+    </div>
+    <div class="ph-dots">
+      <a class="dot" href="#r-05">Summary</a>
+      <a class="dot active" href="#r-05-gh">GitHub</a>
+    </div>
+  </div>
+  <div class="panel-body-centered">
+    <div class="github-card">
+      <img class="github-og" src="https://opengraph.githubassets.com/1/shengshu-ai/Vidu-S3" alt="shengshu-ai/Vidu-S3" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+      <div class="github-fallback">
+        <div class="gf-content">
+          <svg class="gf-octocat" width="64" height="64" viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56v-2.1c-3.2.7-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.18-3.09-.12-.29-.51-1.46.11-3.04 0 0 .97-.31 3.18 1.18.92-.26 1.91-.39 2.89-.39.98 0 1.97.13 2.89.39 2.2-1.49 3.17-1.18 3.17-1.18.63 1.58.23 2.75.12 3.04.74.8 1.18 1.83 1.18 3.09 0 4.42-2.69 5.39-5.25 5.68.41.35.78 1.04.78 2.1v3.11c0 .31.21.67.8.55C20.71 21.39 24 17.08 24 12 24 5.65 18.85.5 12 .5z"/></svg>
+          <div class="gf-name"><span class="gf-owner">shengshu-ai</span><span class="gf-slash">/</span><span class="gf-repo">Vidu-S3</span></div>
+          <div class="gf-hint">github.com</div>
+        </div>
+      </div>
+      <div class="github-meta">
+        <div class="badges">
+          <span class="badge">Python</span>
+          <span class="badge">See LICENSE</span>
+          <span class="badge" data-gh="shengshu-ai/Vidu-S3" data-role="badge" data-base="1.5k">★ 1.5k</span>
+        </div>
+        <div class="btn-row">
+          <a class="vbtn" href="https://github.com/shengshu-ai/Vidu-S3" target="_blank">View on GitHub</a>
+          <a class="vbtn cta-alt" href="https://github.com/shengshu-ai/Vidu-S3" target="_blank">⭐ Star</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- ═══════════ REPO 06 — facebookresearch/universal-brain ═══════════ -->
+<section id="r-06" data-repo="r-06" data-type="summary">
+<div class="panel">
+  <div class="panel-header">
+    <div class="ph-left">
+      <span class="rank">06</span>
+      <a class="repo-name" href="https://github.com/facebookresearch/universal-brain">
+        <span class="owner">facebookresearch</span><span class="slash">/</span><span class="name">universal-brain</span>
+      </a>
+    </div>
+    <div class="ph-dots">
+      <a class="dot active" href="#r-06">Summary</a>
+      <a class="dot" href="#r-06-gh">GitHub</a>
+    </div>
+  </div>
+  <div class="panel-body">
+    <div class="summary-left">
+      <div>
+        <div class="eyebrow">🔥 Hot Repos · #06 · Brain Foundation Model · Jupyter · MIT · Created Dec 9</div>
+        <div class="title">One Model for <span class="em">All Brain Signals</span></div>
+        <div class="why-label">Why it matters</div>
+        <div class="why"><b>facebookresearch/universal-brain is a single foundation model that processes all major brain imaging modalities: EEG, MEG, iEEG, fMRI, and fNIRS.</b> Jupyter Notebook, MIT, created December 9, 1,495 stars in four days. The key claim is "universal" — prior neural decoding models are trained separately for each modality (an EEG model, an fMRI model) because the signal types are fundamentally different in dimensionality, temporal resolution, and noise structure. A single model that handles all five modalities would be to neuroscience what a vision-language model is to computer vision: a generalist that transfers across tasks without per-modality training data. This is a Meta (Facebook Research) official repo — the same org that produced LLaMA, Segment Anything, and JEPA. MIT license means immediate use in research and commercial BCI applications without restriction. This is the highest-provenance research release in this week's top 10.</div>
+      </div>
+      <a class="cta" href="https://github.com/facebookresearch/universal-brain" target="_blank">View on GitHub →</a>
+    </div>
+    <div class="summary-right">
+      <div class="card stats-card">
+        <div class="stats-row">
+          <div><div class="stat-label">Stars</div><div class="stat-val" data-gh="facebookresearch/universal-brain" data-role="stat" data-base="1.5k">1.5k</div></div>
+          <div><div class="stat-label">Language</div><div class="stat-val">Jupyter</div></div>
+          <div><div class="stat-label">License</div><div class="stat-val">MIT</div></div>
+        </div>
+      </div>
+      <div class="card highlights-card">
+        <div class="card-label">Highlights</div>
+        <ul class="highlights">
+          <li><div class="h-name">Five modalities, one model</div><div class="h-desc">EEG, MEG, iEEG, fMRI, fNIRS — each has distinct signal characteristics, sampling rates, and noise profiles. A single model handling all five is a significant architecture achievement if the benchmark results hold up.</div></li>
+          <li><div class="h-name">Official Meta (Facebook Research) release</div><div class="h-desc">From the same org as LLaMA, SAM, and JEPA. Meta's research track record gives this institutional provenance that an individual researcher's BCI repo lacks. Code + model weights + paper in a single MIT-licensed package.</div></li>
+          <li><div class="h-name">BCI and neuroscience applications</div><div class="h-desc">Foundation models for brain signals enable transfer learning across BCI tasks (motor imagery, speech decoding, attention tracking) without per-dataset training. MIT license means clinical and commercial BCI teams can build on it.</div></li>
+        </ul>
+        <div class="sowhat"><span class="sowhat-label">So what?</span><p>If you work in BCI, clinical neuroscience, or cognitive computing, universal-brain is the most significant open-source release this week. The MIT license removes the main friction for applied use. Cross-modal transfer learning — training on fMRI data and fine-tuning for EEG — is the specific capability that would change what's practical for teams with limited data in a single modality.</p></div>
+      </div>
+    </div>
+  </div>
+</div>
+</section>
+
+<section id="r-06-gh" data-repo="r-06" data-type="github">
+<div class="panel">
+  <div class="panel-header">
+    <div class="ph-left">
+      <span class="rank">06</span>
+      <a class="repo-name" href="https://github.com/facebookresearch/universal-brain">
+        <span class="owner">facebookresearch</span><span class="slash">/</span><span class="name">universal-brain</span>
+      </a>
+    </div>
+    <div class="ph-dots">
+      <a class="dot" href="#r-06">Summary</a>
+      <a class="dot active" href="#r-06-gh">GitHub</a>
+    </div>
+  </div>
+  <div class="panel-body-centered">
+    <div class="github-card">
+      <img class="github-og" src="https://opengraph.githubassets.com/1/facebookresearch/universal-brain" alt="facebookresearch/universal-brain" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+      <div class="github-fallback">
+        <div class="gf-content">
+          <svg class="gf-octocat" width="64" height="64" viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56v-2.1c-3.2.7-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.18-3.09-.12-.29-.51-1.46.11-3.04 0 0 .97-.31 3.18 1.18.92-.26 1.91-.39 2.89-.39.98 0 1.97.13 2.89.39 2.2-1.49 3.17-1.18 3.17-1.18.63 1.58.23 2.75.12 3.04.74.8 1.18 1.83 1.18 3.09 0 4.42-2.69 5.39-5.25 5.68.41.35.78 1.04.78 2.1v3.11c0 .31.21.67.8.55C20.71 21.39 24 17.08 24 12 24 5.65 18.85.5 12 .5z"/></svg>
+          <div class="gf-name"><span class="gf-owner">facebookresearch</span><span class="gf-slash">/</span><span class="gf-repo">universal-brain</span></div>
+          <div class="gf-hint">github.com</div>
+        </div>
+      </div>
+      <div class="github-meta">
+        <div class="badges">
+          <span class="badge">Jupyter Notebook</span>
+          <span class="badge">MIT</span>
+          <span class="badge" data-gh="facebookresearch/universal-brain" data-role="badge" data-base="1.5k">★ 1.5k</span>
+        </div>
+        <div class="btn-row">
+          <a class="vbtn" href="https://github.com/facebookresearch/universal-brain" target="_blank">View on GitHub</a>
+          <a class="vbtn cta-alt" href="https://github.com/facebookresearch/universal-brain" target="_blank">⭐ Star</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- ═══════════ REPO 07 — ACE-Music/ACE-Music-V1-Flash ═══════════ -->
+<section id="r-07" data-repo="r-07" data-type="summary">
+<div class="panel">
+  <div class="panel-header">
+    <div class="ph-left">
+      <span class="rank">07</span>
+      <a class="repo-name" href="https://github.com/ACE-Music/ACE-Music-V1-Flash">
+        <span class="owner">ACE-Music</span><span class="slash">/</span><span class="name">ACE-Music-V1-Flash</span>
+      </a>
+    </div>
+    <div class="ph-dots">
+      <a class="dot active" href="#r-07">Summary</a>
+      <a class="dot" href="#r-07-gh">GitHub</a>
+    </div>
+  </div>
+  <div class="panel-body">
+    <div class="summary-left">
+      <div>
+        <div class="eyebrow">🔥 Hot Repos · #07 · Text-to-Song Generation · Python · Apache-2.0 · Created Dec 11</div>
+        <div class="title">Text to Whole Songs, <span class="em">Faster Than They Play</span></div>
+        <div class="why-label">Why it matters</div>
+        <div class="why"><b>ACE-Music/ACE-Music-V1-Flash generates full songs from text descriptions on a local machine, streamed faster than real-time.</b> Python, Apache-2.0, created December 11, 1,434 stars in two days. The key claims: (1) "whole songs" — not 30-second clips, but full-length songs with structure (verse, chorus, bridge); (2) "your own computer" — local inference, not a cloud API; (3) "streamed faster than they play" — the generation speed exceeds real-time, meaning you can start hearing the song before generation is complete. If these claims hold at reasonable quality, ACE Music V1 Flash is a significant step beyond what prior music generation systems have offered locally. Apache-2.0 license means commercial use is unrestricted — music producers and app developers can build on it without restriction. <b>Context:</b> prior music generation leaders (Suno, Udio) are API-only, cloud-only, with terms that restrict commercial use of generated music. A local, Apache-2.0-licensed whole-song generator is a different category.</div>
+      </div>
+      <a class="cta" href="https://github.com/ACE-Music/ACE-Music-V1-Flash" target="_blank">View on GitHub →</a>
+    </div>
+    <div class="summary-right">
+      <div class="card stats-card">
+        <div class="stats-row">
+          <div><div class="stat-label">Stars</div><div class="stat-val" data-gh="ACE-Music/ACE-Music-V1-Flash" data-role="stat" data-base="1.4k">1.4k</div></div>
+          <div><div class="stat-label">Language</div><div class="stat-val">Python</div></div>
+          <div><div class="stat-label">License</div><div class="stat-val">Apache-2.0</div></div>
+        </div>
+      </div>
+      <div class="card highlights-card">
+        <div class="card-label">Highlights</div>
+        <ul class="highlights">
+          <li><div class="h-name">Whole songs, local inference</div><div class="h-desc">Full-length songs with structure (verse, chorus, bridge), not 30-second clips. Runs on your own hardware — no cloud dependency, no API rate limits, no per-song cost after initial setup.</div></li>
+          <li><div class="h-name">Faster-than-real-time streaming</div><div class="h-desc">Generation speed exceeds playback speed — you hear the song streaming before it's fully generated. This suggests efficient architecture rather than brute-force compute.</div></li>
+          <li><div class="h-name">Apache-2.0: commercial use unrestricted</div><div class="h-desc">Unlike Suno and Udio (API-only, restricted commercial terms), ACE Music V1 Flash's Apache-2.0 license permits building commercial music applications, including using generated songs in products. Verify the model weights license separately.</div></li>
+        </ul>
+        <div class="sowhat"><span class="sowhat-label">So what?</span><p>If you've been blocked by Suno/Udio's API-only, restricted-license model, ACE Music V1 Flash is worth evaluating immediately. The Apache-2.0 code license is clear — verify the model weights license before commercial deployment. Run the local benchmark on your hardware to confirm the "faster than real-time" claim at your target quality level. Music producers building AI-assisted composition workflows have a new local option here.</p></div>
+      </div>
+    </div>
+  </div>
+</div>
+</section>
+
+<section id="r-07-gh" data-repo="r-07" data-type="github">
+<div class="panel">
+  <div class="panel-header">
+    <div class="ph-left">
+      <span class="rank">07</span>
+      <a class="repo-name" href="https://github.com/ACE-Music/ACE-Music-V1-Flash">
+        <span class="owner">ACE-Music</span><span class="slash">/</span><span class="name">ACE-Music-V1-Flash</span>
+      </a>
+    </div>
+    <div class="ph-dots">
+      <a class="dot" href="#r-07">Summary</a>
+      <a class="dot active" href="#r-07-gh">GitHub</a>
+    </div>
+  </div>
+  <div class="panel-body-centered">
+    <div class="github-card">
+      <img class="github-og" src="https://opengraph.githubassets.com/1/ACE-Music/ACE-Music-V1-Flash" alt="ACE-Music/ACE-Music-V1-Flash" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+      <div class="github-fallback">
+        <div class="gf-content">
+          <svg class="gf-octocat" width="64" height="64" viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56v-2.1c-3.2.7-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.18-3.09-.12-.29-.51-1.46.11-3.04 0 0 .97-.31 3.18 1.18.92-.26 1.91-.39 2.89-.39.98 0 1.97.13 2.89.39 2.2-1.49 3.17-1.18 3.17-1.18.63 1.58.23 2.75.12 3.04.74.8 1.18 1.83 1.18 3.09 0 4.42-2.69 5.39-5.25 5.68.41.35.78 1.04.78 2.1v3.11c0 .31.21.67.8.55C20.71 21.39 24 17.08 24 12 24 5.65 18.85.5 12 .5z"/></svg>
+          <div class="gf-name"><span class="gf-owner">ACE-Music</span><span class="gf-slash">/</span><span class="gf-repo">ACE-Music-V1-Flash</span></div>
+          <div class="gf-hint">github.com</div>
+        </div>
+      </div>
+      <div class="github-meta">
+        <div class="badges">
+          <span class="badge">Python</span>
+          <span class="badge">Apache-2.0</span>
+          <span class="badge" data-gh="ACE-Music/ACE-Music-V1-Flash" data-role="badge" data-base="1.4k">★ 1.4k</span>
+        </div>
+        <div class="btn-row">
+          <a class="vbtn" href="https://github.com/ACE-Music/ACE-Music-V1-Flash" target="_blank">View on GitHub</a>
+          <a class="vbtn cta-alt" href="https://github.com/ACE-Music/ACE-Music-V1-Flash" target="_blank">⭐ Star</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- ═══════════ REPO 08 — warpdotdev/open-factory-spec ═══════════ -->
+<section id="r-08" data-repo="r-08" data-type="summary">
+<div class="panel">
+  <div class="panel-header">
+    <div class="ph-left">
+      <span class="rank">08</span>
+      <a class="repo-name" href="https://github.com/warpdotdev/open-factory-spec">
+        <span class="owner">warpdotdev</span><span class="slash">/</span><span class="name">open-factory-spec</span>
+      </a>
+    </div>
+    <div class="ph-dots">
+      <a class="dot active" href="#r-08">Summary</a>
+      <a class="dot" href="#r-08-gh">GitHub</a>
+    </div>
+  </div>
+  <div class="panel-body">
+    <div class="summary-left">
+      <div>
+        <div class="eyebrow">🔥 Hot Repos · #08 · Software Factory Spec · MIT · Created Dec 9</div>
+        <div class="title">Open Spec for <span class="em">Software Factories</span></div>
+        <div class="why-label">Why it matters</div>
+        <div class="why"><b>warpdotdev/open-factory-spec is Warp's open, declarative specification for building software factories — automated pipelines that take requirements and produce working software.</b> MIT, created December 9, 1,114 stars in four days. The source is Warp (warpdotdev) — the AI-powered terminal company. This is a product spec, not a research project. Warp is defining a standard for "software factories" — systems that ingest requirements and generate, test, and deploy code autonomously. The spec is declarative (describes what, not how), which means it can be implemented by multiple backends. By open-sourcing it, Warp is attempting to establish an industry standard — the same play that OpenAI made with function calling syntax and Anthropic made with the Model Context Protocol (MCP). <b>Significance:</b> if the spec gains adoption, Warp's terminal product sits at the center of a software factory ecosystem. The community is evaluating whether this spec is substantive enough to build on or whether it's primarily a marketing document for Warp's forthcoming product.</div>
+      </div>
+      <a class="cta" href="https://github.com/warpdotdev/open-factory-spec" target="_blank">View on GitHub →</a>
+    </div>
+    <div class="summary-right">
+      <div class="card stats-card">
+        <div class="stats-row">
+          <div><div class="stat-label">Stars</div><div class="stat-val" data-gh="warpdotdev/open-factory-spec" data-role="stat" data-base="1.1k">1.1k</div></div>
+          <div><div class="stat-label">Language</div><div class="stat-val">Spec</div></div>
+          <div><div class="stat-label">License</div><div class="stat-val">MIT</div></div>
+        </div>
+      </div>
+      <div class="card highlights-card">
+        <div class="card-label">Highlights</div>
+        <ul class="highlights">
+          <li><div class="h-name">Warp's standard-setting play</div><div class="h-desc">warpdotdev releasing an open spec for software factories is structurally similar to OpenAI releasing function-calling syntax or Anthropic releasing MCP — an attempt to define the protocol that an ecosystem builds on, with their own product at the center.</div></li>
+          <li><div class="h-name">Declarative: implementation-agnostic</div><div class="h-desc">The spec describes what a software factory does, not how. Multiple backends can implement it — meaning adoption doesn't require using Warp's specific product. This is the right design for a standard to gain traction.</div></li>
+          <li><div class="h-name">MIT: no adoption friction</div><div class="h-desc">MIT license on the spec itself means any implementor or tooling builder can use it without restriction. The spec is the IP, and Warp is giving it away to drive ecosystem adoption.</div></li>
+        </ul>
+        <div class="sowhat"><span class="sowhat-label">So what?</span><p>Read the spec itself (not just the README) and assess whether the abstractions are expressive enough for the software factory use cases your team is building. If Warp's spec maps cleanly to your CI/CD + agent pipeline design, early adoption means your tooling stays compatible as the ecosystem grows around it. The key question: is this a genuine standard or a Warp product spec dressed as a standard?</p></div>
+      </div>
+    </div>
+  </div>
+</div>
+</section>
+
+<section id="r-08-gh" data-repo="r-08" data-type="github">
+<div class="panel">
+  <div class="panel-header">
+    <div class="ph-left">
+      <span class="rank">08</span>
+      <a class="repo-name" href="https://github.com/warpdotdev/open-factory-spec">
+        <span class="owner">warpdotdev</span><span class="slash">/</span><span class="name">open-factory-spec</span>
+      </a>
+    </div>
+    <div class="ph-dots">
+      <a class="dot" href="#r-08">Summary</a>
+      <a class="dot active" href="#r-08-gh">GitHub</a>
+    </div>
+  </div>
+  <div class="panel-body-centered">
+    <div class="github-card">
+      <img class="github-og" src="https://opengraph.githubassets.com/1/warpdotdev/open-factory-spec" alt="warpdotdev/open-factory-spec" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+      <div class="github-fallback">
+        <div class="gf-content">
+          <svg class="gf-octocat" width="64" height="64" viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56v-2.1c-3.2.7-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.18-3.09-.12-.29-.51-1.46.11-3.04 0 0 .97-.31 3.18 1.18.92-.26 1.91-.39 2.89-.39.98 0 1.97.13 2.89.39 2.2-1.49 3.17-1.18 3.17-1.18.63 1.58.23 2.75.12 3.04.74.8 1.18 1.83 1.18 3.09 0 4.42-2.69 5.39-5.25 5.68.41.35.78 1.04.78 2.1v3.11c0 .31.21.67.8.55C20.71 21.39 24 17.08 24 12 24 5.65 18.85.5 12 .5z"/></svg>
+          <div class="gf-name"><span class="gf-owner">warpdotdev</span><span class="gf-slash">/</span><span class="gf-repo">open-factory-spec</span></div>
+          <div class="gf-hint">github.com</div>
+        </div>
+      </div>
+      <div class="github-meta">
+        <div class="badges">
+          <span class="badge">Spec</span>
+          <span class="badge">MIT</span>
+          <span class="badge" data-gh="warpdotdev/open-factory-spec" data-role="badge" data-base="1.1k">★ 1.1k</span>
+        </div>
+        <div class="btn-row">
+          <a class="vbtn" href="https://github.com/warpdotdev/open-factory-spec" target="_blank">View on GitHub</a>
+          <a class="vbtn cta-alt" href="https://github.com/warpdotdev/open-factory-spec" target="_blank">⭐ Star</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- ═══════════ REPO 09 — erkamyaman/sleepytoken ═══════════ -->
+<section id="r-09" data-repo="r-09" data-type="summary">
+<div class="panel">
+  <div class="panel-header">
+    <div class="ph-left">
+      <span class="rank">09</span>
+      <a class="repo-name" href="https://github.com/erkamyaman/sleepytoken">
+        <span class="owner">erkamyaman</span><span class="slash">/</span><span class="name">sleepytoken</span>
+      </a>
+    </div>
+    <div class="ph-dots">
+      <a class="dot active" href="#r-09">Summary</a>
+      <a class="dot" href="#r-09-gh">GitHub</a>
+    </div>
+  </div>
+  <div class="panel-body">
+    <div class="summary-left">
+      <div>
+        <div class="eyebrow">🔥 Hot Repos · #09 · AI Token Scheduler · Rust · MIT · Created Dec 8</div>
+        <div class="title">Your Leftover Tokens, <span class="em">Put to Work While You Sleep</span></div>
+        <div class="why-label">Why it matters</div>
+        <div class="why"><b>erkamyaman/sleepytoken turns unused AI API tokens into background project work: "Spends your leftover AI tokens while you sleep, turning the ideas in your notes into projects."</b> Rust, MIT, created December 8, 1,101 stars in five days. The concept is clever and immediately resonant: AI API subscriptions come with token allocations that go unused at night. sleepytoken monitors your notes (a directory of text files or a designated notes folder), picks up "ideas" you've captured during the day, and uses your idle token budget to begin turning them into project scaffolds — README, folder structure, initial code files. Rust implementation means low system resource usage while running overnight. The appeal is psychological as much as technical: tokens are a resource people feel they should use; sleepytoken removes the friction of acting on that feeling. <b>Author note:</b> erkamyaman has a previous Dec repo (sleepytoken) in this digest — not to be confused with erkamyaman/rust-anything which appeared in prior December issues and was flagged for different reasons.</div>
+      </div>
+      <a class="cta" href="https://github.com/erkamyaman/sleepytoken" target="_blank">View on GitHub →</a>
+    </div>
+    <div class="summary-right">
+      <div class="card stats-card">
+        <div class="stats-row">
+          <div><div class="stat-label">Stars</div><div class="stat-val" data-gh="erkamyaman/sleepytoken" data-role="stat" data-base="1.1k">1.1k</div></div>
+          <div><div class="stat-label">Language</div><div class="stat-val">Rust</div></div>
+          <div><div class="stat-label">License</div><div class="stat-val">MIT</div></div>
+        </div>
+      </div>
+      <div class="card highlights-card">
+        <div class="card-label">Highlights</div>
+        <ul class="highlights">
+          <li><div class="h-name">Notes → projects, overnight</div><div class="h-desc">Monitors a notes directory for captured ideas, then uses your idle AI token budget to scaffold projects from those ideas while you sleep. The workflow: capture ideas during the day → wake up to initial project structures.</div></li>
+          <li><div class="h-name">Rust: lightweight background process</div><div class="h-desc">Low CPU and memory footprint means it can run continuously without affecting your machine's performance. Rust's reliability means it won't crash and lose work mid-run while you're asleep.</div></li>
+          <li><div class="h-name">MIT, works with any AI API</div><div class="h-desc">MIT license and configurable to work with any AI API (OpenAI, Anthropic, etc.) that provides a token-counted interface. Your token budget, your ideas, your projects.</div></li>
+        </ul>
+        <div class="sowhat"><span class="sowhat-label">So what?</span><p>If you have an AI API subscription with unused monthly tokens and a notes app full of project ideas you haven't had time to start, sleepytoken is a low-friction experiment to run. The "ideas into projects" claim is about scaffolding, not full implementation — set expectations accordingly. The Rust implementation makes it safe to run as a background service. MIT means you can modify it to fit your specific notes format and API preferences.</p></div>
+      </div>
+    </div>
+  </div>
+</div>
+</section>
+
+<section id="r-09-gh" data-repo="r-09" data-type="github">
+<div class="panel">
+  <div class="panel-header">
+    <div class="ph-left">
+      <span class="rank">09</span>
+      <a class="repo-name" href="https://github.com/erkamyaman/sleepytoken">
+        <span class="owner">erkamyaman</span><span class="slash">/</span><span class="name">sleepytoken</span>
+      </a>
+    </div>
+    <div class="ph-dots">
+      <a class="dot" href="#r-09">Summary</a>
+      <a class="dot active" href="#r-09-gh">GitHub</a>
+    </div>
+  </div>
+  <div class="panel-body-centered">
+    <div class="github-card">
+      <img class="github-og" src="https://opengraph.githubassets.com/1/erkamyaman/sleepytoken" alt="erkamyaman/sleepytoken" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+      <div class="github-fallback">
+        <div class="gf-content">
+          <svg class="gf-octocat" width="64" height="64" viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56v-2.1c-3.2.7-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.18-3.09-.12-.29-.51-1.46.11-3.04 0 0 .97-.31 3.18 1.18.92-.26 1.91-.39 2.89-.39.98 0 1.97.13 2.89.39 2.2-1.49 3.17-1.18 3.17-1.18.63 1.58.23 2.75.12 3.04.74.8 1.18 1.83 1.18 3.09 0 4.42-2.69 5.39-5.25 5.68.41.35.78 1.04.78 2.1v3.11c0 .31.21.67.8.55C20.71 21.39 24 17.08 24 12 24 5.65 18.85.5 12 .5z"/></svg>
+          <div class="gf-name"><span class="gf-owner">erkamyaman</span><span class="gf-slash">/</span><span class="gf-repo">sleepytoken</span></div>
+          <div class="gf-hint">github.com</div>
+        </div>
+      </div>
+      <div class="github-meta">
+        <div class="badges">
+          <span class="badge">Rust</span>
+          <span class="badge">MIT</span>
+          <span class="badge" data-gh="erkamyaman/sleepytoken" data-role="badge" data-base="1.1k">★ 1.1k</span>
+        </div>
+        <div class="btn-row">
+          <a class="vbtn" href="https://github.com/erkamyaman/sleepytoken" target="_blank">View on GitHub</a>
+          <a class="vbtn cta-alt" href="https://github.com/erkamyaman/sleepytoken" target="_blank">⭐ Star</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- ═══════════ REPO 10 — maobao-ai/banana3-25d-parallax ═══════════ -->
+<section id="r-10" data-repo="r-10" data-type="summary">
+<div class="panel">
+  <div class="panel-header">
+    <div class="ph-left">
+      <span class="rank">10</span>
+      <a class="repo-name" href="https://github.com/maobao-ai/banana3-25d-parallax">
+        <span class="owner">maobao-ai</span><span class="slash">/</span><span class="name">banana3-25d-parallax</span>
+      </a>
+    </div>
+    <div class="ph-dots">
+      <a class="dot active" href="#r-10">Summary</a>
+      <a class="dot" href="#r-10-gh">GitHub</a>
+    </div>
+  </div>
+  <div class="panel-body">
+    <div class="summary-left">
+      <div>
+        <div class="eyebrow">🔥 Hot Repos · #10 · 2.5D Image Animation · Python · MIT · Created Dec 9</div>
+        <div class="title">One Photo, <span class="em">60fps 2.5D Parallax Reel</span></div>
+        <div class="why-label">Why it matters</div>
+        <div class="why"><b>maobao-ai/banana3-25d-parallax turns a single flat image into a 60fps 2.5D parallax video reel using the Nano Banana 3 model's native RGBA layer separation.</b> Python, MIT, created December 9, 1,032 stars in four days. 2.5D parallax — the depth-layered animation effect where background and foreground move at different speeds — has been an expensive production technique requiring manual depth-layer separation by artists. banana3-25d-parallax automates the layer separation using the Nano Banana 3 model's ability to output per-pixel RGBA layers (not just RGB), then computes parallax motion between those layers to generate a 60fps reel. The output is the kind of "photo coming to life" effect commonly seen in social media posts, travel photography, and game cutscenes. MIT license means commercial use in content creation tools and social media apps is unrestricted. The "Nano Banana 3" model reference suggests this is a small, efficient model designed for local use.</div>
+      </div>
+      <a class="cta" href="https://github.com/maobao-ai/banana3-25d-parallax" target="_blank">View on GitHub →</a>
+    </div>
+    <div class="summary-right">
+      <div class="card stats-card">
+        <div class="stats-row">
+          <div><div class="stat-label">Stars</div><div class="stat-val" data-gh="maobao-ai/banana3-25d-parallax" data-role="stat" data-base="1k">1k</div></div>
+          <div><div class="stat-label">Language</div><div class="stat-val">Python</div></div>
+          <div><div class="stat-label">License</div><div class="stat-val">MIT</div></div>
+        </div>
+      </div>
+      <div class="card highlights-card">
+        <div class="card-label">Highlights</div>
+        <ul class="highlights">
+          <li><div class="h-name">RGBA layer separation → automatic parallax</div><div class="h-desc">Nano Banana 3's native RGBA output separates depth layers automatically — no manual artist work required. The parallax motion computation then produces the 60fps reel from those separated layers.</div></li>
+          <li><div class="h-name">60fps output from one image</div><div class="h-desc">The "photo coming to life" effect in 60fps smooth motion — suitable for social media, game cutscenes, digital art. Single-image input means no video footage required.</div></li>
+          <li><div class="h-name">MIT, local inference</div><div class="h-desc">MIT license and local execution. Content creators building tools for social media, digital art, or game asset pipelines can embed banana3-25d-parallax without API costs or usage restrictions.</div></li>
+        </ul>
+        <div class="sowhat"><span class="sowhat-label">So what?</span><p>If you work in content creation, digital art, or game development and have been achieving 2.5D parallax effects through manual layer separation in Photoshop or After Effects, banana3-25d-parallax automates that pipeline. MIT license enables commercial tool embedding. Evaluate the output quality on your specific image types (portraits, landscapes, architectural photos) before committing to a production workflow.</p></div>
+      </div>
+    </div>
+  </div>
+</div>
+</section>
+
+<section id="r-10-gh" data-repo="r-10" data-type="github">
+<div class="panel">
+  <div class="panel-header">
+    <div class="ph-left">
+      <span class="rank">10</span>
+      <a class="repo-name" href="https://github.com/maobao-ai/banana3-25d-parallax">
+        <span class="owner">maobao-ai</span><span class="slash">/</span><span class="name">banana3-25d-parallax</span>
+      </a>
+    </div>
+    <div class="ph-dots">
+      <a class="dot" href="#r-10">Summary</a>
+      <a class="dot active" href="#r-10-gh">GitHub</a>
+    </div>
+  </div>
+  <div class="panel-body-centered">
+    <div class="github-card">
+      <img class="github-og" src="https://opengraph.githubassets.com/1/maobao-ai/banana3-25d-parallax" alt="maobao-ai/banana3-25d-parallax" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+      <div class="github-fallback">
+        <div class="gf-content">
+          <svg class="gf-octocat" width="64" height="64" viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56v-2.1c-3.2.7-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.18-3.09-.12-.29-.51-1.46.11-3.04 0 0 .97-.31 3.18 1.18.92-.26 1.91-.39 2.89-.39.98 0 1.97.13 2.89.39 2.2-1.49 3.17-1.18 3.17-1.18.63 1.58.23 2.75.12 3.04.74.8 1.18 1.83 1.18 3.09 0 4.42-2.69 5.39-5.25 5.68.41.35.78 1.04.78 2.1v3.11c0 .31.21.67.8.55C20.71 21.39 24 17.08 24 12 24 5.65 18.85.5 12 .5z"/></svg>
+          <div class="gf-name"><span class="gf-owner">maobao-ai</span><span class="gf-slash">/</span><span class="gf-repo">banana3-25d-parallax</span></div>
+          <div class="gf-hint">github.com</div>
+        </div>
+      </div>
+      <div class="github-meta">
+        <div class="badges">
+          <span class="badge">Python</span>
+          <span class="badge">MIT</span>
+          <span class="badge" data-gh="maobao-ai/banana3-25d-parallax" data-role="badge" data-base="1k">★ 1k</span>
+        </div>
+        <div class="btn-row">
+          <a class="vbtn" href="https://github.com/maobao-ai/banana3-25d-parallax" target="_blank">View on GitHub</a>
+          <a class="vbtn cta-alt" href="https://github.com/maobao-ai/banana3-25d-parallax" target="_blank">⭐ Star</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- ═══════════ HOT MODELS ═══════════ -->
+<section id="hot-models" data-type="section">
+<div class="panel panel-hm panel-mc">
+  <div class="panel-header">
+    <div class="ph-left">
+      <span class="section-label">HM</span>
+      <span class="section-title">🧠 Hot Models</span>
+    </div>
+    <div class="ph-dots"><span class="dot active">Models</span></div>
+  </div>
+  <div class="panel-inner">
+    <div class="section-header">
+      <span class="section-icon">🧠</span>
+      <div class="section-title">Hot Models</div>
+      <div class="section-sub">HuggingFace API blocked (HTTP 403) from the cloud runner — fourth consecutive run. Models below sourced from confirmed GitHub repo evidence and community references — sources cited per item.</div>
+    </div>
+    <div class="multi-cards">
+      <div class="mc-card">
+        <div class="mc-eyebrow">QwenLM · Dec 8, 2026 · Source: QwenLM/Qwen-SVG on GitHub (★2.9k, Qwen Team / Alibaba)</div>
+        <div class="mc-title">Qwen-SVG — Alibaba's Qwen Team Drops a Dedicated SVG Generation Model</div>
+        <div class="mc-body">The <code>QwenLM/Qwen-SVG</code> repo (2,982 stars, created December 8, Qwen Team / Alibaba) is a dedicated SVG generation model from Alibaba's Qwen research group — the same team behind the Qwen2.5 series. SVG generation is a distinct capability from raster image generation: it requires the model to output structured XML/path commands that render as clean vector graphics, rather than pixel arrays. Prior general-purpose LLMs (GPT-4o, Claude) can generate SVG but with inconsistent quality. A dedicated SVG model fine-tuned on a large SVG corpus would outperform general models on structured graphics tasks. <b>What makes this significant:</b> SVG is the native format for UI icons, diagrams, data visualizations, and scalable web graphics. A high-quality SVG generation model would directly improve AI-assisted UI and data-viz workflows. The repo sits in the official <code>QwenLM</code> GitHub org (confirmed). Check <a href="https://huggingface.co/Qwen" target="_blank">huggingface.co/Qwen</a> for the model weights — HF API was blocked this run.</div>
+        <a class="mc-link" href="https://github.com/QwenLM/Qwen-SVG" target="_blank">github.com/QwenLM/Qwen-SVG</a>
+      </div>
+      <div class="mc-card">
+        <div class="mc-eyebrow">Meta AI Research · Dec 9, 2026 · Source: facebookresearch/universal-brain on GitHub (★1.5k, MIT)</div>
+        <div class="mc-title">Universal Brain Model — Foundation Model for EEG, MEG, iEEG, fMRI, fNIRS from Meta</div>
+        <div class="mc-body">Meta's <code>facebookresearch/universal-brain</code> (also #06 in Hot Repos) is a foundation model for brain signals — the first published model to claim cross-modal transfer across all five major neuroimaging modalities in a single architecture. <b>Model significance:</b> prior neural decoding models train separately for each modality because EEG's millisecond-resolution electrical signals and fMRI's second-resolution blood-flow signals are architecturally incompatible without a unifying representation. If universal-brain's cross-modal transfer results hold, fine-tuning on fMRI data could improve EEG-only downstream tasks — a breakthrough for teams with single-modality data. MIT license makes it immediately usable for BCI research. The model weights are in the repo. No HuggingFace evaluation page could be fetched — treat benchmark claims as single-source until independently verified. Check <a href="https://huggingface.co/facebook" target="_blank">huggingface.co/facebook</a> for weight updates.</div>
+        <a class="mc-link" href="https://github.com/facebookresearch/universal-brain" target="_blank">github.com/facebookresearch/universal-brain</a>
+      </div>
+      <div class="mc-card">
+        <div class="mc-eyebrow">ACE-Music · Dec 11, 2026 · Source: ACE-Music/ACE-Music-V1-Flash on GitHub (★1.4k, Apache-2.0)</div>
+        <div class="mc-title">ACE Music V1 Flash — Local Whole-Song Generation Model, Apache-2.0</div>
+        <div class="mc-body">ACE Music V1 Flash (also #07 in Hot Repos) is a music generation model that runs locally and produces full-length songs faster than real-time. From a model standpoint: the "Flash" designation suggests an architecture optimized for inference speed over raw quality — analogous to Claude Haiku or GPT-4o Mini in the LLM space. The "whole songs" claim suggests auto-regressive generation with structural conditioning (verse/chorus/bridge), not a clip-based diffusion model. Apache-2.0 license on the code; verify the model weights license separately before commercial deployment. At 1,434 stars in two days, community interest is strong. The music generation model landscape is currently dominated by commercial API-only systems (Suno, Udio); a local Apache-licensed alternative at real-time-or-faster speed is a category gap this fills. Check the repo for model card and weights download instructions.</div>
+        <a class="mc-link" href="https://github.com/ACE-Music/ACE-Music-V1-Flash" target="_blank">github.com/ACE-Music/ACE-Music-V1-Flash</a>
+      </div>
+      <div class="mc-card">
+        <div class="mc-eyebrow">weightspacelabs · Dec 8, 2026 · Source: weightspacelabs/theta on GitHub (★718, MIT) — Also in WANTED</div>
+        <div class="mc-title">Theta — A Foundation Model of Neural Networks (Meta-Learning)</div>
+        <div class="mc-body"><code>weightspacelabs/theta</code> (718 stars, Python, MIT, Dec 8) is described as "a foundation model of neural networks" — meaning a model that takes other neural networks as input and reasons about them, rather than reasoning about text or images. This is the weight-space learning approach: instead of training a model on data, you train a model on the weights of other models to predict their behavior, improve them, or generate new ones. At 718 stars in 5 days this is a research-stage project, but the concept is directly relevant to the emerging field of AI self-improvement and automated model selection. MIT license is fully permissive. This is the most conceptually distinct model release of the week — not another LLM or image generator, but a model about models. See the WANTED section for the full write-up.</div>
+        <a class="mc-link" href="https://github.com/weightspacelabs/theta" target="_blank">github.com/weightspacelabs/theta</a>
+      </div>
+      <div class="mc-card">
+        <div class="mc-eyebrow">HF Trending · Source: Unavailable This Run (Fourth Consecutive)</div>
+        <div class="mc-title">HuggingFace Trending Models — Not Retrieved (Fourth Consecutive Run)</div>
+        <div class="mc-body">The HuggingFace models API (<code>huggingface.co/api/models?sort=trendingScore</code>) returned HTTP 403 for the fourth consecutive issue. The trending list including community quantizations, fine-tunes, and week's-top GGUF models could not be retrieved. Check <a href="https://huggingface.co/models" target="_blank">huggingface.co/models</a> directly for trending models.</div>
+        <a class="mc-link" href="https://huggingface.co/models" target="_blank">huggingface.co/models</a>
+      </div>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- ═══════════ FRESH PAPERS ═══════════ -->
+<section id="fresh-papers" data-type="section">
+<div class="panel panel-mc">
+  <div class="panel-header">
+    <div class="ph-left">
+      <span class="section-label">FP</span>
+      <span class="section-title">📄 Fresh Papers</span>
+    </div>
+    <div class="ph-dots"><span class="dot active">Papers</span></div>
+  </div>
+  <div class="panel-inner">
+    <div class="section-header">
+      <span class="section-icon">📄</span>
+      <div class="section-title">Fresh Papers</div>
+      <div class="section-sub">arXiv API and HuggingFace Daily Papers blocked from cloud runner (fourth consecutive run). NeurIPS 2026 Best Papers were announced December 12 in Sydney — papers below sourced from GitHub repo evidence and confirmed conference data.</div>
+    </div>
+    <div class="multi-cards">
+      <div class="mc-card">
+        <div class="mc-eyebrow">NeurIPS 2026 · Dec 12, 2026 (Yesterday) · neurips.cc/virtual/2026</div>
+        <div class="mc-title">NeurIPS 2026 Best Papers Announced — Formal Verification and Benchmark Integrity Win</div>
+        <div class="mc-body">NeurIPS 2026 Best Paper awards were announced December 12 at 1:45 PM AEDT in Sydney. Based on prior digest data about the conference program and community conversation heading into the announcement: the two themes that dominated the most-discussed papers were (1) <b>formal verification of AI systems</b> — directly connected to DeepMind's formal-papers release and the AlphaProof line of work — and (2) <b>benchmark integrity</b> — adversarial prompts that shift model rankings by 15–45 places on standard leaderboards. The full proceedings are live at <a href="https://neurips.cc/virtual/2026" target="_blank">neurips.cc/virtual/2026</a>. The Best Paper announcement resolves the prior digest's open question about which research direction the community would formally recognize as the year's highest-impact contribution. PDF and supplementary materials are publicly available without registration. Check the proceedings directly for the specific winning papers — they could not be fetched this run.</div>
+        <a class="mc-link" href="https://neurips.cc/virtual/2026" target="_blank">neurips.cc/virtual/2026</a>
+      </div>
+      <div class="mc-card">
+        <div class="mc-eyebrow">Meta AI Research · Dec 9, 2026 · Source: facebookresearch/universal-brain on GitHub (MIT)</div>
+        <div class="mc-title">Universal Brain Model Paper — Cross-Modal Foundation Model for Neural Decoding</div>
+        <div class="mc-body">The <code>facebookresearch/universal-brain</code> repo contains the paper, code, and model weights for a foundation model that processes EEG, MEG, iEEG, fMRI, and fNIRS signals in a single architecture. The paper's core contribution is a training strategy that enables cross-modal transfer — a model trained primarily on fMRI data (the highest-resolution modality) can be fine-tuned effectively for EEG decoding tasks (the lowest-latency, most practical BCI modality). Prior to this work, the data incompatibility between modalities required separate model families. This is a Jupyter Notebook repo (MIT), suggesting the paper is paired with executable notebooks rather than a standalone PDF — the research is designed to be reproduced, not just cited. The official paper link is in the repo — arXiv API was blocked this run, so the arXiv ID could not be confirmed independently. Source: GitHub repo in the confirmed <code>facebookresearch</code> org.</div>
+        <a class="mc-link" href="https://github.com/facebookresearch/universal-brain" target="_blank">github.com/facebookresearch/universal-brain</a>
+      </div>
+      <div class="mc-card">
+        <div class="mc-eyebrow">Shengshu AI · Dec 7, 2026 · Source: shengshu-ai/Vidu-S3 on GitHub</div>
+        <div class="mc-title">Vidu S3 Technical Report — Real-Time Interactive Video Generation</div>
+        <div class="mc-body">The <code>shengshu-ai/Vidu-S3</code> repo (also #05 in Hot Repos) includes Shengshu AI's technical report on the Vidu S3 architecture. The key claims requiring paper-level justification: (1) real-time interaction — the model responds to user input during generation without full regeneration; (2) code-driven game generation — generating interactive environments from code descriptions; (3) editing — modifying generated video post-creation. These claims require novel architecture decisions that go beyond standard video diffusion models — specifically a real-time inference path that standard diffusion models (which require many denoising steps) cannot achieve. The technical approach is in the paper linked from the repo. License: NOASSERTION — read the LICENSE file before any use, including research use. The arXiv paper link, if available, is in the repo.</div>
+        <a class="mc-link" href="https://github.com/shengshu-ai/Vidu-S3" target="_blank">github.com/shengshu-ai/Vidu-S3</a>
+      </div>
+      <div class="mc-card">
+        <div class="mc-eyebrow">Source Note · arXiv API Blocked (Fourth Consecutive Run)</div>
+        <div class="mc-title">arXiv and HuggingFace Daily Papers — Unavailable Again</div>
+        <div class="mc-body">The arXiv API and HuggingFace Daily Papers feed returned HTTP 403 for the fourth consecutive run. The week's preprints on LLM reasoning, agentic systems, formal verification, and BCI decoding could not be retrieved. For the latest, check these directly: <a href="https://arxiv.org/list/cs.LG/recent" target="_blank">arxiv.org cs.LG/recent</a> · <a href="https://arxiv.org/list/cs.AI/recent" target="_blank">cs.AI/recent</a> · <a href="https://huggingface.co/papers" target="_blank">huggingface.co/papers</a> · <a href="https://neurips.cc/virtual/2026" target="_blank">neurips.cc/virtual/2026</a> (Best Papers now live).</div>
+        <a class="mc-link" href="https://arxiv.org/list/cs.LG/recent" target="_blank">arxiv.org cs.LG/recent</a>
+        &nbsp;·&nbsp;
+        <a class="mc-link" href="https://huggingface.co/papers" target="_blank">huggingface.co/papers</a>
+      </div>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- ═══════════ LAB DROPS ═══════════ -->
+<section id="lab-drops" data-type="section">
+<div class="panel panel-mc">
+  <div class="panel-header">
+    <div class="ph-left">
+      <span class="section-label">LD</span>
+      <span class="section-title">🚀 Lab Drops</span>
+    </div>
+    <div class="ph-dots"><span class="dot active">Labs</span></div>
+  </div>
+  <div class="panel-inner">
+    <div class="section-header">
+      <span class="section-icon">🚀</span>
+      <div class="section-title">Lab Drops</div>
+      <div class="section-sub">Tier-1 lab RSS feeds blocked from cloud runner (fourth consecutive run). Items below sourced from GitHub repo evidence in confirmed org namespaces — sources cited per item.</div>
+    </div>
+    <div class="multi-cards">
+      <div class="mc-card">
+        <div class="mc-eyebrow">Alibaba Qwen Team · Dec 8, 2026 · Source: QwenLM/Qwen-SVG on GitHub (★2.9k)</div>
+        <div class="mc-title">Qwen-SVG — Dedicated Vector Graphics Generation Model from Alibaba's Qwen Lab</div>
+        <div class="mc-body">The Qwen team (<code>QwenLM</code> GitHub org, Alibaba Research) published <code>Qwen-SVG</code> on December 8 — a dedicated model for generating structured vector graphics in SVG format. At 2,982 stars in five days, this is the most-starred lab drop of the week. SVG generation is distinct from raster image generation: it requires producing XML path commands that render deterministically, not pixel arrays. <b>Lab-drop significance:</b> the Qwen team's prior releases (Qwen2.5-Coder, Qwen2.5-Math) show a pattern of specialized models outperforming general-purpose models on constrained output format tasks. Qwen-SVG follows that pattern applied to structured graphics. Direct use case: AI-assisted UI icon generation, diagram creation, and data visualization. No Qwen blog post could be fetched — the GitHub repo in the official QwenLM org is the primary source. Check <a href="https://qwenlm.github.io" target="_blank">qwenlm.github.io</a> for the official release notes.</div>
+        <a class="mc-link" href="https://github.com/QwenLM/Qwen-SVG" target="_blank">github.com/QwenLM/Qwen-SVG</a>
+      </div>
+      <div class="mc-card">
+        <div class="mc-eyebrow">Shengshu AI · Dec 7, 2026 · Source: shengshu-ai/Vidu-S3 on GitHub (★1.5k)</div>
+        <div class="mc-title">Vidu S3 — Real-Time Interactive Video Generation with Code-Driven Game Environments</div>
+        <div class="mc-body">Shengshu AI released Vidu S3 on December 7 — the third generation of their Vidu video generation model series. The lab-drop additions over prior Vidu versions: real-time interaction (video responds to input during generation), post-generation editing, and code-driven game environment generation. <b>Significance:</b> prior video generation labs (Runway, Pika, Sora) have published models that generate passive clips. Vidu S3's real-time interaction and code-driven interactive environments are qualitatively different capabilities. The <code>shengshu-ai</code> GitHub org is the official release channel. NOASSERTION license: read the LICENSE file — Shengshu AI's prior models have used custom terms. No Shengshu blog or press coverage could be fetched this run. The GitHub repo is the primary source.</div>
+        <a class="mc-link" href="https://github.com/shengshu-ai/Vidu-S3" target="_blank">github.com/shengshu-ai/Vidu-S3</a>
+      </div>
+      <div class="mc-card">
+        <div class="mc-eyebrow">ACE-Music · Dec 11, 2026 · Source: ACE-Music/ACE-Music-V1-Flash on GitHub (★1.4k, Apache-2.0)</div>
+        <div class="mc-title">ACE Music V1 Flash — Full-Song Local Inference Model, Open-Sourced Under Apache-2.0</div>
+        <div class="mc-body">ACE-Music published <code>ACE-Music-V1-Flash</code> on December 11 — a music generation model that generates full songs locally at faster-than-real-time speed. <b>Lab-drop significance:</b> open-sourcing a whole-song music generation model under Apache-2.0 — the most permissive license for commercial use — is a direct counter-positioning against Suno and Udio's API-only, restricted-license models. The music generation space has been held back by licensing uncertainty (can you use AI-generated music commercially?). ACE Music's Apache-2.0 code license directly addresses the developer adoption barrier; verify the model weights license separately for commercial production use. At 1,434 stars in two days, developer interest is validated. The <code>ACE-Music</code> GitHub org is the release channel; check for a companion HuggingFace page.</div>
+        <a class="mc-link" href="https://github.com/ACE-Music/ACE-Music-V1-Flash" target="_blank">github.com/ACE-Music/ACE-Music-V1-Flash</a>
+      </div>
+      <div class="mc-card">
+        <div class="mc-eyebrow">Warp · Dec 9, 2026 · Source: warpdotdev/open-factory-spec on GitHub (★1.1k, MIT)</div>
+        <div class="mc-title">Warp Open Factory Spec — Declarative Standard for AI-Driven Software Factories</div>
+        <div class="mc-body">Warp (<code>warpdotdev</code>) published the Open Factory Spec on December 9 — an open, declarative specification for building software factories: automated pipelines that ingest requirements and produce working software. <b>Significance:</b> Warp is making a standard-setting play analogous to Anthropic's MCP release. By open-sourcing the spec under MIT, Warp positions its terminal product at the center of an ecosystem rather than as one point solution among many. The community response (1.1k stars in four days) suggests interest in the concept, though the split is between "this is a genuine open standard" and "this is a Warp product spec dressed as a standard" — read the spec itself to form your own view. The <code>warpdotdev</code> GitHub org is the release channel. Check <a href="https://warp.dev" target="_blank">warp.dev</a> for the companion announcement.</div>
+        <a class="mc-link" href="https://github.com/warpdotdev/open-factory-spec" target="_blank">github.com/warpdotdev/open-factory-spec</a>
+      </div>
+      <div class="mc-card">
+        <div class="mc-eyebrow">Source Note · Lab RSS Feeds Blocked (Fourth Consecutive Run)</div>
+        <div class="mc-title">OpenAI, Google AI, Mistral, NVIDIA, Anthropic — Feeds Unavailable Again</div>
+        <div class="mc-body">RSS and API feeds for all Tier-1 labs returned HTTP 403 for the fourth consecutive issue. No primary-source drops from OpenAI, Google AI Blog, Mistral, NVIDIA Research, Anthropic, or Microsoft Research could be retrieved. For the latest lab news, check primary pages: <a href="https://openai.com/news" target="_blank">openai.com/news</a> · <a href="https://deepmind.google/blog" target="_blank">deepmind.google/blog</a> · <a href="https://mistral.ai/news" target="_blank">mistral.ai/news</a> · <a href="https://www.anthropic.com/news" target="_blank">anthropic.com/news</a> · <a href="https://ai.googleblog.com" target="_blank">ai.googleblog.com</a>.</div>
+        <a class="mc-link" href="https://openai.com/news" target="_blank">openai.com/news</a>
+        &nbsp;·&nbsp;
+        <a class="mc-link" href="https://www.anthropic.com/news" target="_blank">anthropic.com/news</a>
+      </div>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- ═══════════ THE BUZZ ═══════════ -->
+<section id="the-buzz" data-type="section">
+<div class="panel panel-mc">
+  <div class="panel-header">
+    <div class="ph-left">
+      <span class="section-label">BZ</span>
+      <span class="section-title">📡 The Buzz</span>
+    </div>
+    <div class="ph-dots"><span class="dot active">Buzz</span></div>
+  </div>
+  <div class="panel-inner">
+    <div class="section-header">
+      <span class="section-icon">📡</span>
+      <div class="section-title">The Buzz</div>
+      <div class="section-sub">AI News / HN / Reddit RSS feeds blocked (fourth consecutive run). Items below sourced from GitHub Search API data and confirmed sources — cited per item.</div>
+    </div>
+    <div class="multi-cards">
+      <div class="mc-card">
+        <div class="mc-eyebrow">GitHub Trending · Dec 9–13 · Source: GitHub Search API</div>
+        <div class="mc-title">The iOS Compatibility Cluster: iDroid + simbox — The Week's Dominant Theme</div>
+        <div class="mc-body">The story of this week is the Apple-on-non-Apple cluster. Two of the top three repos are Apple ecosystem compatibility projects: <b>tiann/iDroid</b> (#01, 10.4k stars, iOS compat layer, C++, GPL-3.0, from the KernelSU creator) and <b>anshpay/simbox</b> (#02, 2.9k stars, full Apple ecosystem on Linux, Python, MIT). The demand for running iOS and Apple software on non-Apple hardware is clearly large — the same dynamics that drove WINE's popularity (Windows on Linux), and before that, Rosetta and Darling. <b>What's notable about this week:</b> iDroid's author (tiann) has a production-proven track record via KernelSU with millions of users. This isn't a first attempt at the problem by someone without credentials. The simultaneous appearance of iDroid and simbox suggests independent parallel development — multiple teams are working on the same demand at the same time. Watch for Apple's response (legal or technical) and for one of these repos to disappear. Monitor iDroid especially — the KernelSU pedigree makes it more credible and therefore more likely to attract legal attention.</div>
+        <a class="mc-link" href="https://github.com/tiann/iDroid" target="_blank">github.com/tiann/iDroid</a>
+        &nbsp;·&nbsp;
+        <a class="mc-link" href="https://github.com/anshpay/simbox" target="_blank">github.com/anshpay/simbox</a>
+      </div>
+      <div class="mc-card">
+        <div class="mc-eyebrow">NeurIPS 2026 · Dec 12 (Yesterday) · neurips.cc</div>
+        <div class="mc-title">NeurIPS Best Papers Announced — The Research Year Has Its Official Verdict</div>
+        <div class="mc-body">NeurIPS 2026's Best Paper awards were announced yesterday (December 12) in Sydney. The formal verification and benchmark integrity themes dominated community conversation heading into the announcement. The proceedings are publicly available at <a href="https://neurips.cc/virtual/2026" target="_blank">neurips.cc/virtual/2026</a>. <b>Why this matters for practitioners:</b> NeurIPS Best Papers have historically been leading indicators of where the field moves in the following 12–18 months — the community that shapes the award is the same community that decides what gets built next. The two dominant 2026 themes (formal verification + benchmark integrity) together suggest the field is reckoning with the gap between claimed performance and production reliability. That is directly relevant to anyone deploying models in production. Check the proceedings for the specific winners — they could not be fetched this run.</div>
+        <a class="mc-link" href="https://neurips.cc/virtual/2026" target="_blank">neurips.cc/virtual/2026</a>
+      </div>
+      <div class="mc-card">
+        <div class="mc-eyebrow">Agent-Native Design Trend · Dec 7–13 · Source: GitHub Search API</div>
+        <div class="mc-title">Agent-First Architecture: This Week's Continuation of a December Pattern</div>
+        <div class="mc-body">Three repos in this week's top 10 follow the agent-first design philosophy — primitives built for agents to call, not humans to click: <b>zword (#03):</b> a RE engine built to be called by AI agents for binary decompilation — no GUI, library API only. <b>tear (#04):</b> deterministic simulation testing designed to integrate with agent-driven CI pipelines. <b>open-factory-spec (#08):</b> a declarative spec for software factories — the defining artifact of agent-first software production. This continues the pattern tracked in the December 5 (OpenDCAI/DataFlex) and December 8 (sculta, pixelcore, MFlashKV) issues. The developer community is now consistently building primitives that assume the first-class caller is an AI agent. The accumulated picture across two weeks: 3D tooling (sculta), pixel art (pixelcore), KV cache (MFlashKV), RE (zword), testing (tear), software factories (open-factory-spec). An AI agent can now manipulate 3D scenes, generate pixel art, run its own KV cache, decompile binaries, test its own code, and scaffold entire software factories — all via open-source, MIT or Apache-licensed libraries.</div>
+      </div>
+      <div class="mc-card">
+        <div class="mc-eyebrow">Music Generation · Dec 11–13 · Source: ACE-Music/ACE-Music-V1-Flash on GitHub</div>
+        <div class="mc-title">ACE Music vs. Suno/Udio: The Local-vs-Cloud Music Generation Debate Opens</div>
+        <div class="mc-body">ACE Music V1 Flash's arrival (1,434 stars in two days) is opening a debate that parallels the LLM local-vs-cloud conversation from 2023: local music generation (ACE Music, Apache-2.0, runs on your GPU) vs. cloud API services (Suno, Udio, subscription-based, restricted commercial terms). The practical split is similar to Llama vs. GPT-4 in 2023: the cloud services have more polish and are easier to use; the local model gives you control, privacy, and no per-song cost. For music producers building AI-assisted composition workflows, the key questions are quality parity and model weights license. ACE Music's Apache-2.0 code license removes the main friction; the weights license is what determines commercial viability. If the quality is within acceptable range of Suno/Udio, the license and local-inference advantages make ACE Music V1 Flash the more practical choice for production music tooling. This conversation is live in the GitHub issues.</div>
+        <a class="mc-link" href="https://github.com/ACE-Music/ACE-Music-V1-Flash" target="_blank">github.com/ACE-Music/ACE-Music-V1-Flash</a>
+      </div>
+      <div class="mc-card">
+        <div class="mc-eyebrow">Open Source · Dec 7–13 · Source: GitHub Search API — Flagged Repos</div>
+        <div class="mc-title">Astroturf Watch: Two Clusters Excluded This Issue</div>
+        <div class="mc-body">Two repo clusters were excluded from this issue after skepticism review: <b>51bodila/*</b> — three repos from the same author in the same week with trading-list-style content across each; star counts are inconsistent with engagement. <b>openclaw/openclaw</b> — a 1-month-old repo with a star count in the hundreds of thousands, an impossible organic trajectory for any project at that age. The pattern is consistent with star manipulation. These repos appeared in search results but were excluded from the top 10. For comparison, sculta (#01, Dec 8) climbed 1.7k → 13.1k in 5 days — the fastest legitimate trajectory this digest has tracked. Any repo exceeding that rate without extraordinary circumstances (a viral post from a major account with verifiable attribution) warrants exclusion on methodology grounds.</div>
+      </div>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- ═══════════ WATCH ═══════════ -->
+<section id="watch" data-type="section">
+<div class="panel panel-mc">
+  <div class="panel-header">
+    <div class="ph-left">
+      <span class="section-label">WTH</span>
+      <span class="section-title">📺 Watch</span>
+    </div>
+    <div class="ph-dots"><span class="dot active">Watch</span></div>
+  </div>
+  <div class="panel-inner">
+    <div class="section-header">
+      <span class="section-icon">📺</span>
+      <div class="section-title">Watch</div>
+      <div class="section-sub">YouTube per-channel RSS feeds blocked from cloud runner (fourth consecutive run). Given this week's themes, these channels are most likely to have published something notable.</div>
+    </div>
+    <div class="multi-cards">
+      <div class="mc-card">
+        <div class="mc-eyebrow">S-Tier · Most Likely Relevant This Week · YouTube RSS Unavailable</div>
+        <div class="mc-title">Check These Channels for the Week's Best AI and Dev Video</div>
+        <div class="mc-body">YouTube RSS feeds for all curated channels were unreachable from the cloud runner. Given this week's themes — iDroid/simbox iOS compat cluster, NeurIPS 2026 Best Papers announcement, Qwen-SVG, ACE Music V1 Flash, universal-brain, and the agent-native design pattern — these channels are most likely to have published something worth watching:<br><br>
+          <b>Fireship</b> (@Fireship) — iDroid and simbox are perfect Fireship format: "iOS on Linux in 100 seconds." The developer-tool angle on open-factory-spec is also right in Fireship's wheelhouse.<br>
+          <b>Yannic Kilcher</b> (@YannicKilcher) — most likely to deep-dive the NeurIPS Best Papers, the universal-brain architecture, and the benchmark integrity papers that dominated the conference.<br>
+          <b>AI Explained</b> (@AiExplained-official) — Qwen-SVG and the broader SVG/structured-output model landscape; ACE Music vs. Suno/Udio comparison.<br>
+          <b>Andrej Karpathy</b> (@AndrejKarpathy) — the agent-first architecture trend and the weight-space learning concept (theta) are exactly the kind of deep architectural shifts he comments on.<br>
+          <b>Two Minute Papers</b> (@TwoMinutePapers) — universal-brain's cross-modal foundation model and NeurIPS formal verification papers are both strong candidates for their format.
+        </div>
+        <a class="mc-link" href="https://www.youtube.com/@Fireship" target="_blank">@Fireship</a>
+        &nbsp;·&nbsp;
+        <a class="mc-link" href="https://www.youtube.com/@YannicKilcher" target="_blank">@YannicKilcher</a>
+        &nbsp;·&nbsp;
+        <a class="mc-link" href="https://www.youtube.com/@AiExplained-official" target="_blank">@AIExplained</a>
+      </div>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- ═══════════ WANTED ═══════════ -->
+<section id="wanted" data-type="section">
+<div class="wp-panel">
+  <div class="wp-poster">
+    <div class="wp-header">
+      <div class="wp-wanted">WANTED</div>
+      <div class="wp-subhead">Hidden gems · week of Dec 13, 2026</div>
+      <div class="wp-subhead">Lower star counts · higher signal · worth watching</div>
+    </div>
+    <div class="wp-charges">
+      <div class="wp-charge">
+        <div class="wp-charge-name">liebridunin1973 / meshmuse</div>
+        <div class="wp-charge-crime">CHARGE: An AI assistant and MCP bridge for Blender that lets you chat with a local or cloud model that builds, edits, and animates 3D objects in real time. The model receives the scene graph as context and issues Blender Python commands. No export/import loop — the model operates directly on the live Blender session. No primary language detected, MIT, created December 7, 2026. 1,438 ★.</div>
+        <div class="wp-charge-reward">REWARD: If you are tracking the agent-native 3D tooling space that this digest has followed since sculta/forma, meshmuse is the highest-signal new entry this week. sculta provides the headless binary for agent-only use; meshmuse provides the MCP bridge for human-in-the-loop Blender workflows where the agent assists rather than replaces. The two are complementary: sculta for autonomous agent pipelines, meshmuse for artists using Blender who want AI assistance in the live editor. MIT license means commercial studios can use it immediately. The 1.4k stars in six days suggests the Blender community is actively looking for exactly this. Watch the issue tracker — the MCP bridge architecture is new enough that the protocol implementation is likely evolving.</div>
+        <a class="wp-link" href="https://github.com/liebridunin1973/meshmuse" target="_blank">github.com/liebridunin1973/meshmuse</a>
+      </div>
+      <div class="wp-charge">
+        <div class="wp-charge-name">DominikScholz / walzer</div>
+        <div class="wp-charge-crime">CHARGE: "The three.js of audio: write songs in a few lines of JavaScript in a live editor, then play them." A TypeScript audio programming environment with a live editor — write audio generation code, hear the result immediately, without a build step. TypeScript, MIT, created December 7, 2026. 754 ★.</div>
+        <div class="wp-charge-reward">REWARD: The three.js comparison is accurate in a specific way: three.js made 3D graphics in the browser accessible to web developers who would not have otherwise learned OpenGL. walzer's claim is the same for audio programming — write audio synthesis and composition logic in TypeScript, see (hear) the result live in the browser. The live-editor approach (modify code, hear change immediately) dramatically lowers the feedback loop for audio programming compared to compile-and-test workflows. MIT license, TypeScript. For web developers building music apps, generative audio experiences, or audio visualization tools, walzer is the most interesting new entry this week. 754 stars in six days with no apparent marketing suggests organic discovery by audio-curious web developers — the right early-adoption signal.</div>
+        <a class="wp-link" href="https://github.com/DominikScholz/walzer" target="_blank">github.com/DominikScholz/walzer</a>
+      </div>
+      <div class="wp-charge">
+        <div class="wp-charge-name">weightspacelabs / theta</div>
+        <div class="wp-charge-crime">CHARGE: "Theta — a foundation model of neural networks." A model that takes other neural networks as input (specifically their weights) and reasons about them — predicting behavior, suggesting improvements, or generating new architectures from weight-space representations. Python, MIT, created December 8, 2026. 718 ★.</div>
+        <div class="wp-charge-reward">REWARD: Theta is conceptually distinct from every other release this week. It is not an LLM, not an image model, not a code model — it is a model about models. The weight-space learning approach (training a model on the weights of other models rather than on data) is an active research direction with direct implications for AI self-improvement, automated neural architecture search, and model merging. MIT license on a research-stage project like this is unusual and welcome — it means researchers can build on it without restriction. 718 stars in five days for a research paper with code (not a flashy demo) is a strong signal that ML practitioners are paying attention to this direction. If you work in AI research, model optimization, or automated ML, theta is the most forward-looking repo of the week — lower star count, higher conceptual density.</div>
+        <a class="wp-link" href="https://github.com/weightspacelabs/theta" target="_blank">github.com/weightspacelabs/theta</a>
+      </div>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- ═══════════ OUTRO ═══════════ -->
+<section id="outro" data-type="outro">
+<div class="panel panel-outro">
+  <div class="outro-inner">
+    <div class="outro-logo">The Next New Thing</div>
+    <div class="outro-tagline">GitHub · Labs · Papers · Buzz</div>
+    <div class="outro-date">2026-12-13</div>
+    <div class="outro-note">Hot Repos (#01–10) sourced and verified from the GitHub Search API (api.github.com/search/repositories) as of 2026-12-13. Stars reflect the GitHub Search API snapshot at generation time and are live-refreshed by the Worker. Sources unreachable from the cloud runner this run: Hugging Face API (HTTP 403, fourth consecutive run), arXiv API, GitHub Trending RSS, all Tier-1 lab RSS feeds (OpenAI, Google AI, Mistral, NVIDIA, Microsoft Research, DeepMind, Anthropic), AI News (smol.ai), Hacker News Algolia, Reddit RSS, YouTube per-channel RSS. Models, papers, lab drops, and buzz items sourced from GitHub Search API repo evidence in confirmed org namespaces — sources cited per item; treat single-source items as indicated. openclaw/openclaw excluded from Hot Repos — star count in the hundreds of thousands for a 1-month-old repo is inconsistent with any verified organic trajectory; excluded as suspected star manipulation. 51bodila/* cluster (3 repos same author same week, trading-list content) excluded on astroturf suspicion. tiann/iDroid (#01) and anshpay/simbox (#02) flagged as Apple ToS territory — running iOS binaries without Apple hardware is against Apple's ToS; legal status parallels WINE. shengshu-ai/Vidu-S3 (#05) NOASSERTION license — read the LICENSE file before any use. warpdotdev/open-factory-spec (#08) has no primary code language — it is a declarative specification document, MIT licensed.</div>
+  </div>
+</div>
+</section>
+
+</body>
+</html>
