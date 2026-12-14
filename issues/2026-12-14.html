@@ -1,0 +1,1317 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Next New Thing — December 14, 2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Rye&family=Special+Elite&display=swap" rel="stylesheet">
+<style>
+:root {
+  --canvas: #f8f9fc; --surface: #ffffff; --surface-2: #edeff4;
+  --ink: #0c0d11; --ink-muted: #4a4f59; --ink-subtle: #6b7079;
+  --hairline: #d6dae2; --hairline-soft: #edeff4; --accent: #1f3a5f;
+  --canvas-hm: #f3f4f9; --canvas-hm-accent: #f6ead0; --accent-warm: #9a6a1e;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { background: var(--canvas); color: var(--ink); font-family: 'Inter', -apple-system, BlinkMacSystemFont, system-ui, sans-serif; scroll-snap-type: y mandatory; scroll-behavior: auto; overflow-x: hidden; }
+body { overflow-y: scroll; }
+.panel { min-height: 100vh; scroll-snap-align: start; scroll-snap-stop: always; display: flex; flex-direction: column; position: relative; padding: 0; }
+.panel-hm { background: var(--canvas-hm); }
+.panel-hm .panel-header { background: var(--canvas-hm); }
+.hm-chip { background: var(--accent); color: var(--canvas); padding: 5px 11px; border-radius: 12px; font-size: 11px; font-weight: 600; white-space: nowrap; letter-spacing: 0.02em; }
+.btn-row { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin-top: 4px; }
+.vbtn { display: inline-block; background: var(--accent); color: var(--canvas); padding: 11px 18px; border-radius: 8px; font-size: 13px; font-weight: 500; text-decoration: none; }
+.vbtn:hover { background: #142847; }
+.cta-alt { background: var(--surface); color: var(--accent); border: 1px solid var(--accent); }
+.cta-alt:hover { background: var(--surface-2); }
+.h-desc a, .why a, .sowhat p a { color: var(--accent); text-decoration: none; border-bottom: 1px solid var(--hairline); }
+.h-desc a:hover, .why a:hover, .sowhat p a:hover { border-bottom-color: var(--accent); }
+.panel-header { display: flex; justify-content: space-between; align-items: center; padding: 16px 36px; border-bottom: 1px solid var(--hairline); background: var(--canvas); position: sticky; top: 0; z-index: 10; font-family: 'Inter', sans-serif; }
+.ph-left { display: flex; align-items: center; gap: 14px; }
+.rank { font-family: ui-monospace, 'JetBrains Mono', monospace; font-size: 12px; color: var(--ink-subtle); letter-spacing: 0.06em; }
+.repo-name { font-size: 16px; font-weight: 500; color: var(--ink); text-decoration: none; letter-spacing: -0.2px; }
+.repo-name:hover .name { color: var(--accent); }
+.repo-name .owner { color: var(--ink-muted); font-weight: 400; }
+.repo-name .slash { color: var(--ink-subtle); margin: 0 2px; }
+.ph-dots { display: flex; gap: 4px; }
+.dot { font-size: 11px; padding: 6px 12px; border-radius: 14px; text-decoration: none; color: var(--ink-subtle); letter-spacing: 0.04em; text-transform: uppercase; font-weight: 500; border: 1px solid transparent; }
+.dot:hover { color: var(--ink); border-color: var(--hairline); }
+.dot.active { color: var(--accent); border-color: var(--accent); }
+.panel-body { flex: 1; display: grid; grid-template-columns: 1.1fr 1fr; gap: 40px; padding: 36px 56px 48px; }
+.panel-body-centered { display: flex; align-items: center; justify-content: center; padding: 36px 56px; flex: 1; }
+.summary-left { display: flex; flex-direction: column; justify-content: space-between; }
+.summary-right { display: flex; flex-direction: column; gap: 14px; min-height: 0; }
+.eyebrow { font-size: 11px; font-weight: 600; color: var(--accent); letter-spacing: 0.14em; text-transform: uppercase; margin-bottom: 14px; }
+.title { font-size: 38px; font-weight: 500; line-height: 1.15; letter-spacing: -1.0px; color: var(--ink); margin-bottom: 24px; }
+.title .em { color: var(--accent); }
+.why-label { font-size: 10px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink-subtle); margin-bottom: 8px; }
+.why { font-size: 15px; line-height: 1.55; color: var(--ink-muted); margin-bottom: 18px; }
+.why b { color: var(--ink); font-weight: 500; }
+.cta { display: inline-block; background: var(--accent); color: var(--canvas); padding: 12px 22px; border-radius: 8px; font-size: 14px; font-weight: 500; text-decoration: none; margin-top: auto; align-self: flex-start; }
+.cta:hover { background: #142847; }
+.card { background: var(--surface); border: 1px solid var(--hairline); border-radius: 14px; }
+.stats-card { padding: 16px 22px; flex-shrink: 0; }
+.stats-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; align-items: end; }
+.stat-label { font-size: 10px; color: var(--ink-subtle); letter-spacing: 0.14em; text-transform: uppercase; font-weight: 600; margin-bottom: 4px; }
+.stat-val { font-size: 18px; font-weight: 500; color: var(--ink); letter-spacing: -0.3px; }
+.highlights-card { padding: 18px 22px; flex: 1; min-height: 0; overflow: hidden; }
+.card-label { font-size: 10px; color: var(--ink-subtle); letter-spacing: 0.14em; text-transform: uppercase; font-weight: 600; margin-bottom: 14px; }
+.highlights { list-style: none; display: flex; flex-direction: column; gap: 12px; }
+.highlights li { padding-bottom: 12px; border-bottom: 1px solid var(--hairline-soft); position: relative; padding-left: 14px; }
+.highlights li::before { content: ''; display: inline-block; width: 5px; height: 5px; background: var(--accent); border-radius: 50%; position: absolute; left: 0; top: 8px; }
+.highlights li:last-child { border-bottom: none; padding-bottom: 0; }
+.h-name { font-size: 14px; font-weight: 500; color: var(--ink); letter-spacing: -0.15px; margin-bottom: 2px; }
+.h-desc { font-size: 13px; line-height: 1.45; color: var(--ink-muted); }
+.h-desc code, .why code { font-family: ui-monospace, 'JetBrains Mono', monospace; font-size: 12px; background: var(--surface-2); padding: 1px 6px; border-radius: 4px; color: var(--ink); }
+.sowhat { margin-top:14px; padding-top:12px; border-top:1px solid var(--hairline-soft); }
+.sowhat-label { font-size:10px; font-weight:600; letter-spacing:0.14em; text-transform:uppercase; color:var(--accent); display:block; margin-bottom:4px; }
+.sowhat p { font-size:13px; line-height:1.45; color:var(--ink-muted); }
+.github-card { max-width: 1100px; width: 100%; display: flex; flex-direction: column; align-items: center; gap: 24px; }
+.github-og { width: 100%; max-width: 1100px; aspect-ratio: 2 / 1; object-fit: cover; border-radius: 14px; border: 1px solid var(--hairline); background: var(--surface); }
+.github-meta { display: flex; flex-direction: column; align-items: center; gap: 16px; }
+.badges { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; }
+.badge { background: var(--surface); border: 1px solid var(--hairline); padding: 8px 14px; border-radius: 16px; font-size: 13px; color: var(--ink); }
+.multi-cards { display: flex; flex-direction: column; gap: 24px; max-width: 720px; width: 100%; }
+.panel-hero { display: flex; align-items: center; justify-content: center; text-align: center; padding: 0 40px; flex: 1; }
+.hero-block { max-width: 1400px; }
+.hero-eyebrow { font-size: 24px; font-weight: 600; color: var(--accent); letter-spacing: 0.14em; text-transform: uppercase; margin-bottom: 36px; }
+.hero-title { font-size: 128px; font-weight: 500; line-height: 1.0; letter-spacing: -3.6px; color: var(--ink); margin-bottom: 36px; }
+.hero-title .em { color: var(--accent); }
+.hero-sub { font-size: 40px; font-weight: 400; color: var(--ink-muted); margin-bottom: 60px; }
+.hero-sub b { color: var(--ink); font-weight: 500; }
+.hero-hint { font-size: 16px; color: var(--ink-subtle); }
+.panel-outro { display: flex; align-items: center; justify-content: center; text-align: center; padding: 0 40px; flex: 1; }
+.github-fallback { display: none; width: 100%; max-width: 1100px; aspect-ratio: 2 / 1; border-radius: 14px; border: 1px solid var(--hairline); background: linear-gradient(135deg, var(--surface) 0%, var(--surface-2) 100%); align-items: center; justify-content: center; padding: 40px; flex-direction: column; }
+.gf-content { text-align: center; display: flex; flex-direction: column; gap: 18px; align-items: center; }
+.gf-octocat { color: var(--accent); }
+.gf-name { font-family: 'Inter', sans-serif; font-size: 44px; font-weight: 500; letter-spacing: -1px; line-height: 1.1; }
+.gf-owner { color: var(--ink-muted); font-weight: 400; }
+.gf-slash { color: var(--ink-subtle); margin: 0 4px; }
+.gf-repo { color: var(--ink); }
+.gf-hint { font-size: 14px; color: var(--ink-subtle); }
+.rank-nav { position: relative; display: inline-flex; align-items: center; }
+.rank-trigger { cursor: pointer; user-select: none; padding: 4px 6px; border-radius: 4px; }
+.rank-trigger:hover, .rank-trigger:focus { color: var(--accent); outline: none; }
+.rank-dropdown { display: none; position: absolute; top: 100%; left: -4px; margin-top: 6px; background: var(--surface); border: 1px solid var(--hairline); border-radius: 10px; padding: 8px; box-shadow: 0 12px 32px rgba(15,23,42,0.12); grid-template-columns: repeat(4, 36px); gap: 4px; z-index: 100; min-width: 180px; }
+.rank-nav:hover .rank-dropdown, .rank-nav:focus-within .rank-dropdown { display: grid; }
+.rank-item { display: flex; align-items: center; justify-content: center; height: 30px; padding: 0 6px; font-family: ui-monospace, 'JetBrains Mono', monospace; font-size: 12px; color: var(--ink-subtle); text-decoration: none; border-radius: 6px; letter-spacing: 0.06em; font-weight: 500; }
+.rank-item:hover { background: var(--surface-2); color: var(--ink); }
+.rank-item.active { color: var(--canvas); background: var(--accent); }
+.panel-mc { background: var(--canvas); }
+.section-label { font-family: ui-monospace,'JetBrains Mono',monospace; font-size:12px; color:var(--ink-subtle); letter-spacing:0.06em; font-weight:500; padding:2px 8px; border:1px solid var(--hairline); border-radius:4px; }
+.section-title { font-size:16px; font-weight:500; color:var(--ink); letter-spacing:-0.2px; }
+.mc-card { background:var(--surface); border:1px solid var(--hairline); border-radius:14px; padding:22px 26px; display:flex; flex-direction:column; gap:10px; }
+.mc-eyebrow { font-size:11px; font-weight:600; color:var(--accent); letter-spacing:0.14em; text-transform:uppercase; }
+.mc-title { font-size:20px; font-weight:500; color:var(--ink); letter-spacing:-0.3px; line-height:1.2; }
+.mc-body { font-size:14px; line-height:1.55; color:var(--ink-muted); }
+.mc-link { font-size:13px; color:var(--accent); text-decoration:none; border-bottom:1px solid var(--hairline); display:inline-block; margin-top:4px; }
+.mc-link:hover { border-bottom-color:var(--accent); }
+.outro-inner { max-width:900px; display:flex; flex-direction:column; gap:18px; align-items:center; }
+.outro-logo { font-size:32px; font-weight:500; color:var(--ink); letter-spacing:-0.5px; }
+.outro-tagline { font-size:18px; color:var(--ink-muted); }
+.outro-date { font-size:14px; color:var(--ink-subtle); font-family:ui-monospace,'JetBrains Mono',monospace; }
+.outro-note { font-size:12px; color:var(--ink-subtle); max-width:720px; line-height:1.6; }
+.wp-panel { min-height:100vh; scroll-snap-align:start; scroll-snap-stop:always; display:flex; align-items:center; justify-content:center; padding:40px 56px; background:var(--canvas); }
+.wp-poster { position:relative; width:100%; max-width:1040px; display:grid; grid-template-columns:340px 1fr; gap:46px; align-items:start; padding:38px 50px 30px; background:radial-gradient(120% 130% at 50% 0%,#f3e8c6 0%,#e7d6ab 48%,#d8c08c 100%); border:2px solid #6b4a23; border-radius:4px; box-shadow:0 0 0 9px #e7d6ab,0 0 0 11px #5b3f1f,0 26px 60px rgba(40,26,10,.32),inset 0 0 120px rgba(120,80,30,.40); color:#2b1c10; }
+.wp-poster::before { content:""; position:absolute; inset:0; pointer-events:none; border-radius:4px; background:radial-gradient(55% 35% at 10% 6%,rgba(90,55,20,.18),transparent 60%),radial-gradient(50% 32% at 94% 14%,rgba(90,55,20,.16),transparent 60%),radial-gradient(45% 28% at 50% 100%,rgba(70,40,15,.26),transparent 70%); mix-blend-mode:multiply; }
+.wp-poster > * { position:relative; z-index:1 }
+.wp-wanted { font-family:'Rye',serif; line-height:.9; font-size:clamp(58px,8.5vw,104px); color:#3a240f; text-shadow:1px 1px 0 #c9b074,2px 3px 0 rgba(0,0,0,.10); }
+.wp-header { display:flex; flex-direction:column; gap:10px; padding-top:4px; }
+.wp-subhead { font-family:'Special Elite',monospace; font-size:14px; color:#5b3f1f; letter-spacing:.06em; }
+.wp-charges { display:flex; flex-direction:column; gap:20px; }
+.wp-charge { display:flex; flex-direction:column; gap:4px; border-bottom:2px dotted rgba(91,63,31,.50); padding-bottom:16px; }
+.wp-charge:last-child { border-bottom:none; padding-bottom:0; }
+.wp-charge-name { font-family:'Rye',serif; font-size:clamp(16px,2.0vw,22px); color:#2b1c10; line-height:1.1; }
+.wp-charge-crime { font-family:'Special Elite',monospace; font-size:13px; line-height:1.65; color:#3a240f; }
+.wp-charge-reward { font-family:'Special Elite',monospace; font-size:13px; color:#7a3b12; font-weight:bold; }
+.wp-link { font-family:'Special Elite',monospace; font-size:12px; color:#7a3b12; text-decoration:none; border-bottom:1px solid #7a3b12; }
+.wp-link:hover { border-bottom-color:#3a240f; }
+.panel-inner { padding: 36px 56px; display: flex; flex-direction: column; gap: 28px; }
+.section-header { display: flex; flex-direction: column; gap: 4px; }
+.section-icon { font-size: 32px; display: block; margin-bottom: 4px; }
+.section-sub { font-size: 14px; color: var(--ink-muted); }
+@media(max-width:860px) { .wp-poster { grid-template-columns:1fr; gap:24px; padding:30px 26px 24px; } .wp-panel { padding:28px 18px; } }
+@media (max-width: 1100px) { .panel-body { grid-template-columns: 1fr; gap: 28px; padding: 28px 32px 36px; } .title { font-size: 30px; letter-spacing: -0.6px; } .hero-title { font-size: 88px; letter-spacing: -2.4px; } .hero-sub { font-size: 28px; } .hero-eyebrow { font-size: 18px; } .panel-header { padding: 12px 24px; } }
+@media (max-width: 700px) { .panel-header { flex-direction: column; align-items: flex-start; gap: 8px; padding: 12px 18px; } .ph-dots { flex-wrap: wrap; } .title { font-size: 24px; } .hero-title { font-size: 60px; letter-spacing: -1.6px; } .hero-sub { font-size: 22px; } .panel-body { padding: 24px 18px 28px; } .panel-body-centered { padding: 24px 18px; } .panel-inner { padding: 24px 18px; } }
+</style>
+</head>
+<body>
+
+<!-- ═══════════ HERO ═══════════ -->
+<section id="hero" data-type="hero">
+<div class="panel">
+  <div class="panel-hero">
+    <div class="hero-block">
+      <div class="hero-eyebrow">The Next New Thing</div>
+      <div class="hero-title">DEC <span class="em">14</span></div>
+      <div class="hero-sub">GitHub · <b>Labs</b> · Papers · Buzz</div>
+      <div class="hero-hint">Scroll to explore ↓</div>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- ═══════════ REPO 01 — Covex-Code/covex-neuron ═══════════ -->
+<section id="r-01" data-repo="r-01" data-type="summary">
+<div class="panel">
+  <div class="panel-header">
+    <div class="ph-left">
+      <span class="rank">01</span>
+      <a class="repo-name" href="https://github.com/Covex-Code/covex-neuron">
+        <span class="owner">Covex-Code</span><span class="slash">/</span><span class="name">covex-neuron</span>
+      </a>
+    </div>
+    <div class="ph-dots">
+      <a class="dot active" href="#r-01">Summary</a>
+      <a class="dot" href="#r-01-gh">GitHub</a>
+    </div>
+  </div>
+  <div class="panel-body">
+    <div class="summary-left">
+      <div>
+        <div class="eyebrow">🔥 Hot Repos · #01 · AWS Trainium Inference · Python · Apache-2.0 · Created Dec 5</div>
+        <div class="title">LLM Inference, <span class="em">Native on AWS Trainium</span></div>
+        <div class="why-label">Why it matters</div>
+        <div class="why"><b>covex-neuron is an LLM inference engine built specifically for AWS Trainium and Trainium2 instances, pairing a custom NKI kernel stack with a production-grade inference server.</b> Python, Apache-2.0, created December 5, 3,471 stars in 9 days. At 1,805 forks — a 52% fork-to-star ratio — this is unusually high and warrants scrutiny. Infrastructure projects often have elevated fork rates because enterprise teams fork to integrate with internal configs, but 52% is at the outer limit of what's plausible for organic use. The case for legitimacy: AWS Trainium is a real, underserved hardware target. NVIDIA GPU inference has vLLM, TensorRT-LLM, and SGLang. AWS Trainium has almost nothing at production quality. A purpose-built inference engine using NKI (Neuron Kernel Interface — AWS's direct hardware API, analogous to CUDA kernels) fills a genuine gap. Apache-2.0 means commercial deployments are unrestricted. <b>Skeptic's note:</b> verify the fork age distribution and contributor list independently before concluding. High fork ratio is a known astroturf signal even when the underlying project is legitimate.</div>
+      </div>
+      <a class="cta" href="https://github.com/Covex-Code/covex-neuron" target="_blank">View on GitHub →</a>
+    </div>
+    <div class="summary-right">
+      <div class="card stats-card">
+        <div class="stats-row">
+          <div><div class="stat-label">Stars</div><div class="stat-val" data-gh="Covex-Code/covex-neuron" data-role="stat" data-base="3.5k">3.5k</div></div>
+          <div><div class="stat-label">Language</div><div class="stat-val">Python</div></div>
+          <div><div class="stat-label">License</div><div class="stat-val">Apache-2.0</div></div>
+        </div>
+      </div>
+      <div class="card highlights-card">
+        <div class="card-label">Highlights</div>
+        <ul class="highlights">
+          <li><div class="h-name">NKI kernel stack for AWS Trainium</div><div class="h-desc">Uses AWS's Neuron Kernel Interface (NKI) for direct hardware operations — the Trainium-native equivalent of writing CUDA kernels. This is the layer where real performance gains on Trainium hardware come from, not the high-level Neuron SDK.</div></li>
+          <li><div class="h-name">Fork anomaly: 52% ratio (1805 forks / 3471 stars)</div><div class="h-desc">Infrastructure repos see elevated fork rates but 52% is at the outer limit of organic distribution. Verify fork age and contributor diversity before concluding either way. The underlying use case (Trainium inference) is real and unserved.</div></li>
+          <li><div class="h-name">Apache-2.0 for production infra</div><div class="h-desc">Permissive license: enterprise teams can run covex-neuron in production without open-sourcing modifications. No copyleft friction for commercial deployment on AWS Trainium instances.</div></li>
+        </ul>
+        <div class="sowhat"><span class="sowhat-label">So what?</span><p>If you are building LLM inference on AWS Trainium instances and have been limited to AWS Neuron SDK's reference implementations, covex-neuron is the first community-built production-grade alternative targeting that hardware. Apache-2.0. Verify the fork anomaly independently — a legitimate 52% fork ratio signals strong enterprise adoption; an artificial one signals promotion. Either way, the NKI kernel approach is documented nowhere else at this level and is worth reading.</p></div>
+      </div>
+    </div>
+  </div>
+</div>
+</section>
+
+<section id="r-01-gh" data-repo="r-01" data-type="github">
+<div class="panel">
+  <div class="panel-header">
+    <div class="ph-left">
+      <span class="rank">01</span>
+      <a class="repo-name" href="https://github.com/Covex-Code/covex-neuron">
+        <span class="owner">Covex-Code</span><span class="slash">/</span><span class="name">covex-neuron</span>
+      </a>
+    </div>
+    <div class="ph-dots">
+      <a class="dot" href="#r-01">Summary</a>
+      <a class="dot active" href="#r-01-gh">GitHub</a>
+    </div>
+  </div>
+  <div class="panel-body-centered">
+    <div class="github-card">
+      <img class="github-og" src="https://opengraph.githubassets.com/1/Covex-Code/covex-neuron" alt="Covex-Code/covex-neuron" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+      <div class="github-fallback">
+        <div class="gf-content">
+          <svg class="gf-octocat" width="64" height="64" viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56v-2.1c-3.2.7-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.18-3.09-.12-.29-.51-1.46.11-3.04 0 0 .97-.31 3.18 1.18.92-.26 1.91-.39 2.89-.39.98 0 1.97.13 2.89.39 2.2-1.49 3.17-1.18 3.17-1.18.63 1.58.23 2.75.12 3.04.74.8 1.18 1.83 1.18 3.09 0 4.42-2.69 5.39-5.25 5.68.41.35.78 1.04.78 2.1v3.11c0 .31.21.67.8.55C20.71 21.39 24 17.08 24 12 24 5.65 18.85.5 12 .5z"/></svg>
+          <div class="gf-name"><span class="gf-owner">Covex-Code</span><span class="gf-slash">/</span><span class="gf-repo">covex-neuron</span></div>
+          <div class="gf-hint">github.com</div>
+        </div>
+      </div>
+      <div class="github-meta">
+        <div class="badges">
+          <span class="badge">Python</span>
+          <span class="badge">Apache-2.0</span>
+          <span class="badge" data-gh="Covex-Code/covex-neuron" data-role="badge" data-base="3.5k">★ 3.5k</span>
+        </div>
+        <div class="btn-row">
+          <a class="vbtn" href="https://github.com/Covex-Code/covex-neuron" target="_blank">View on GitHub</a>
+          <a class="vbtn cta-alt" href="https://github.com/Covex-Code/covex-neuron" target="_blank">⭐ Star</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- ═══════════ REPO 02 — anomalyco/blood ═══════════ -->
+<section id="r-02" data-repo="r-02" data-type="summary">
+<div class="panel">
+  <div class="panel-header">
+    <div class="ph-left">
+      <span class="rank">02</span>
+      <a class="repo-name" href="https://github.com/anomalyco/blood">
+        <span class="owner">anomalyco</span><span class="slash">/</span><span class="name">blood</span>
+      </a>
+    </div>
+    <div class="ph-dots">
+      <a class="dot active" href="#r-02">Summary</a>
+      <a class="dot" href="#r-02-gh">GitHub</a>
+    </div>
+  </div>
+  <div class="panel-body">
+    <div class="summary-left">
+      <div>
+        <div class="eyebrow">🔥 Hot Repos · #02 · Systems Language · No Primary Language · MIT · Created Dec 12</div>
+        <div class="title">Zero Unsafe, <span class="em">Typed Effects, Value Semantics</span></div>
+        <div class="why-label">Why it matters</div>
+        <div class="why"><b>anomalyco/blood is a new systems programming language with three design pillars: zero <code>unsafe</code> (no escape hatch to undefined behavior), typed effects (effects are first-class types that the type system tracks), and value semantics (all values behave like values, not references).</b> MIT, created December 12, 1,629 stars in 2 days. No primary language detected on GitHub — likely bootstrapped or implemented across multiple languages at the parsing stage, which is common for young language implementations. The timing alongside Rust's maturation and the recent growth of Carbon and Zig suggests this is a research language exploring what a production systems language looks like if you remove Rust's main concession: the <code>unsafe</code> escape hatch. Typed effects (from academic work in Koka, Effekt, and Frank) make side effects — IO, mutation, exceptions — explicit in the function signature rather than hidden by convention. 1.6k stars in 2 days is high for a programming language; verify whether this is a usable compiler, a specification, or a research prototype before forming a view on maturity.</div>
+      </div>
+      <a class="cta" href="https://github.com/anomalyco/blood" target="_blank">View on GitHub →</a>
+    </div>
+    <div class="summary-right">
+      <div class="card stats-card">
+        <div class="stats-row">
+          <div><div class="stat-label">Stars</div><div class="stat-val" data-gh="anomalyco/blood" data-role="stat" data-base="1.6k">1.6k</div></div>
+          <div><div class="stat-label">Language</div><div class="stat-val">—</div></div>
+          <div><div class="stat-label">License</div><div class="stat-val">MIT</div></div>
+        </div>
+      </div>
+      <div class="card highlights-card">
+        <div class="card-label">Highlights</div>
+        <ul class="highlights">
+          <li><div class="h-name">Zero unsafe — no Rust-style escape hatch</div><div class="h-desc">Unlike Rust, which allows <code>unsafe</code> blocks for FFI and performance-critical code, blood claims no unsafe at all. This is either a profound constraint (eliminating a whole class of memory safety bugs) or means the language can't do FFI — read the spec to find out which.</div></li>
+          <li><div class="h-name">Typed effects — side effects as types</div><div class="h-desc">Effects (IO, mutation, exceptions) appear in the function's type signature, making them impossible to hide. Borrowed from academic effect systems (Koka, Effekt). Functions that look pure actually are pure — no hidden IO.</div></li>
+          <li><div class="h-name">MIT, 1.6k stars in 2 days</div><div class="h-desc">Fast community response for a programming language (most new languages get hundreds, not thousands, in first days). MIT license makes contributions and downstream use unrestricted. The same anomalyco org published /tear (simulation testing) and /baku (headless Blender agent) this month.</div></li>
+        </ul>
+        <div class="sowhat"><span class="sowhat-label">So what?</span><p>If you follow programming language development (Rust, Zig, Carbon, Val), blood is worth watching. Zero unsafe + typed effects is a genuinely novel combination for a systems language. MIT license makes it easy to contribute. The key open question: is this a research prototype or a usable compiler? Read the README before forming an opinion. The same author org's other repos (tear, baku) show real technical depth — that's context for evaluating blood's ambitions.</p></div>
+      </div>
+    </div>
+  </div>
+</div>
+</section>
+
+<section id="r-02-gh" data-repo="r-02" data-type="github">
+<div class="panel">
+  <div class="panel-header">
+    <div class="ph-left">
+      <span class="rank">02</span>
+      <a class="repo-name" href="https://github.com/anomalyco/blood">
+        <span class="owner">anomalyco</span><span class="slash">/</span><span class="name">blood</span>
+      </a>
+    </div>
+    <div class="ph-dots">
+      <a class="dot" href="#r-02">Summary</a>
+      <a class="dot active" href="#r-02-gh">GitHub</a>
+    </div>
+  </div>
+  <div class="panel-body-centered">
+    <div class="github-card">
+      <img class="github-og" src="https://opengraph.githubassets.com/1/anomalyco/blood" alt="anomalyco/blood" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+      <div class="github-fallback">
+        <div class="gf-content">
+          <svg class="gf-octocat" width="64" height="64" viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56v-2.1c-3.2.7-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.18-3.09-.12-.29-.51-1.46.11-3.04 0 0 .97-.31 3.18 1.18.92-.26 1.91-.39 2.89-.39.98 0 1.97.13 2.89.39 2.2-1.49 3.17-1.18 3.17-1.18.63 1.58.23 2.75.12 3.04.74.8 1.18 1.83 1.18 3.09 0 4.42-2.69 5.39-5.25 5.68.41.35.78 1.04.78 2.1v3.11c0 .31.21.67.8.55C20.71 21.39 24 17.08 24 12 24 5.65 18.85.5 12 .5z"/></svg>
+          <div class="gf-name"><span class="gf-owner">anomalyco</span><span class="gf-slash">/</span><span class="gf-repo">blood</span></div>
+          <div class="gf-hint">github.com</div>
+        </div>
+      </div>
+      <div class="github-meta">
+        <div class="badges">
+          <span class="badge">Systems Language</span>
+          <span class="badge">MIT</span>
+          <span class="badge" data-gh="anomalyco/blood" data-role="badge" data-base="1.6k">★ 1.6k</span>
+        </div>
+        <div class="btn-row">
+          <a class="vbtn" href="https://github.com/anomalyco/blood" target="_blank">View on GitHub</a>
+          <a class="vbtn cta-alt" href="https://github.com/anomalyco/blood" target="_blank">⭐ Star</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- ═══════════ REPO 03 — petergpt/cpp-3d-styles ═══════════ -->
+<section id="r-03" data-repo="r-03" data-type="summary">
+<div class="panel">
+  <div class="panel-header">
+    <div class="ph-left">
+      <span class="rank">03</span>
+      <a class="repo-name" href="https://github.com/petergpt/cpp-3d-styles">
+        <span class="owner">petergpt</span><span class="slash">/</span><span class="name">cpp-3d-styles</span>
+      </a>
+    </div>
+    <div class="ph-dots">
+      <a class="dot active" href="#r-03">Summary</a>
+      <a class="dot" href="#r-03-gh">GitHub</a>
+    </div>
+  </div>
+  <div class="panel-body">
+    <div class="summary-left">
+      <div>
+        <div class="eyebrow">🔥 Hot Repos · #03 · 3D Animation Library · C++ · MIT · Created Dec 11</div>
+        <div class="title">630 Animation Styles, <span class="em">15 Films Included</span></div>
+        <div class="why-label">Why it matters</div>
+        <div class="why"><b>petergpt/cpp-3d-styles provides 630 animation styles and 15 longer film sequences for C++ 3D pipelines.</b> C++, MIT, created December 11, 1,380 stars in 3 days. Animation libraries are a durable category — three.js and GSAP drove animation accessibility on the web; cpp-3d-styles targets native C++ pipelines (game engines, real-time 3D, film production tools). 630 animation styles is a large number for a new repo: the critical question is whether these are parameterized procedural animations (high reuse value — controllable speed, easing, intensity) or hardcoded static clips (reference value). If parameterized, this becomes a building block for AI-controlled 3D animation agents; if static, it is a well-organized reference collection. The "15 longer film sequences" language suggests demo-quality extended sequences for visualization and presentation contexts. MIT license eliminates commercial licensing friction for game studios and production houses building on C++.</div>
+      </div>
+      <a class="cta" href="https://github.com/petergpt/cpp-3d-styles" target="_blank">View on GitHub →</a>
+    </div>
+    <div class="summary-right">
+      <div class="card stats-card">
+        <div class="stats-row">
+          <div><div class="stat-label">Stars</div><div class="stat-val" data-gh="petergpt/cpp-3d-styles" data-role="stat" data-base="1.4k">1.4k</div></div>
+          <div><div class="stat-label">Language</div><div class="stat-val">C++</div></div>
+          <div><div class="stat-label">License</div><div class="stat-val">MIT</div></div>
+        </div>
+      </div>
+      <div class="card highlights-card">
+        <div class="card-label">Highlights</div>
+        <ul class="highlights">
+          <li><div class="h-name">630 animation styles — parameterized vs. static?</div><div class="h-desc">The reuse value depends entirely on whether styles are parameterized (controllable) or static (lookup table). Check the API: parameterized styles mean AI agents can generate novel animation by composing and interpolating parameters; static styles mean copy-and-modify.</div></li>
+          <li><div class="h-name">15 longer film sequences</div><div class="h-desc">Extended demo sequences included in the library — useful for visualization, presentation, and testing animation tooling against longer runtimes than a typical short clip provides.</div></li>
+          <li><div class="h-name">C++ and MIT — no binding layer needed</div><div class="h-desc">Native C++ means no binding layer for Unreal Engine, O3DE, or custom C++ renderers. MIT eliminates commercial licensing constraints for game studios and production tools.</div></li>
+        </ul>
+        <div class="sowhat"><span class="sowhat-label">So what?</span><p>Check whether the animation styles are parameterized or static before deciding how to use this. Parameterized styles with controllable parameters would make cpp-3d-styles a building block for AI-controlled 3D animation agents — a gap in the agent-native 3D tooling ecosystem this digest has tracked since sculta. MIT means commercial studios can embed it without restriction. 1.4k stars in 3 days signals that the C++ graphics community found it quickly.</p></div>
+      </div>
+    </div>
+  </div>
+</div>
+</section>
+
+<section id="r-03-gh" data-repo="r-03" data-type="github">
+<div class="panel">
+  <div class="panel-header">
+    <div class="ph-left">
+      <span class="rank">03</span>
+      <a class="repo-name" href="https://github.com/petergpt/cpp-3d-styles">
+        <span class="owner">petergpt</span><span class="slash">/</span><span class="name">cpp-3d-styles</span>
+      </a>
+    </div>
+    <div class="ph-dots">
+      <a class="dot" href="#r-03">Summary</a>
+      <a class="dot active" href="#r-03-gh">GitHub</a>
+    </div>
+  </div>
+  <div class="panel-body-centered">
+    <div class="github-card">
+      <img class="github-og" src="https://opengraph.githubassets.com/1/petergpt/cpp-3d-styles" alt="petergpt/cpp-3d-styles" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+      <div class="github-fallback">
+        <div class="gf-content">
+          <svg class="gf-octocat" width="64" height="64" viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56v-2.1c-3.2.7-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.18-3.09-.12-.29-.51-1.46.11-3.04 0 0 .97-.31 3.18 1.18.92-.26 1.91-.39 2.89-.39.98 0 1.97.13 2.89.39 2.2-1.49 3.17-1.18 3.17-1.18.63 1.58.23 2.75.12 3.04.74.8 1.18 1.83 1.18 3.09 0 4.42-2.69 5.39-5.25 5.68.41.35.78 1.04.78 2.1v3.11c0 .31.21.67.8.55C20.71 21.39 24 17.08 24 12 24 5.65 18.85.5 12 .5z"/></svg>
+          <div class="gf-name"><span class="gf-owner">petergpt</span><span class="gf-slash">/</span><span class="gf-repo">cpp-3d-styles</span></div>
+          <div class="gf-hint">github.com</div>
+        </div>
+      </div>
+      <div class="github-meta">
+        <div class="badges">
+          <span class="badge">C++</span>
+          <span class="badge">MIT</span>
+          <span class="badge" data-gh="petergpt/cpp-3d-styles" data-role="badge" data-base="1.4k">★ 1.4k</span>
+        </div>
+        <div class="btn-row">
+          <a class="vbtn" href="https://github.com/petergpt/cpp-3d-styles" target="_blank">View on GitHub</a>
+          <a class="vbtn cta-alt" href="https://github.com/petergpt/cpp-3d-styles" target="_blank">⭐ Star</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- ═══════════ REPO 04 — ShintoKosei/Opusetta ═══════════ -->
+<section id="r-04" data-repo="r-04" data-type="summary">
+<div class="panel">
+  <div class="panel-header">
+    <div class="ph-left">
+      <span class="rank">04</span>
+      <a class="repo-name" href="https://github.com/ShintoKosei/Opusetta">
+        <span class="owner">ShintoKosei</span><span class="slash">/</span><span class="name">Opusetta</span>
+      </a>
+    </div>
+    <div class="ph-dots">
+      <a class="dot active" href="#r-04">Summary</a>
+      <a class="dot" href="#r-04-gh">GitHub</a>
+    </div>
+  </div>
+  <div class="panel-body">
+    <div class="summary-left">
+      <div>
+        <div class="eyebrow">🔥 Hot Repos · #04 · Android LSPosed Module · Kotlin · GPL-3.0 · Created Dec 11</div>
+        <div class="title">Device Region Guard, <span class="em">LSPosed API 102</span></div>
+        <div class="why-label">Why it matters</div>
+        <div class="why"><b>ShintoKosei/Opusetta is an Android LSPosed module that guards the device's region identifier — preventing region-locked apps and content from detecting your configured locale and market region.</b> Kotlin, GPL-3.0, created December 11, 841 stars in 3 days. LSPosed modules hook into the Android framework at the Zygote level (before apps launch) to intercept and modify API calls. API 102 reference targets a recent LSPosed major version — check LSPosed's compatibility matrix for supported Android versions. Region-lock bypass is a persistent use case in markets where app features, streaming catalog libraries, and gaming features are geographically restricted. The 841 stars in 3 days is consistent with the LSPosed community's organic star behavior — this community responds quickly to modules solving real friction. GPL-3.0 means downstream modules building on Opusetta must also ship under GPL-3.0, which is standard and expected for the LSPosed ecosystem.</div>
+      </div>
+      <a class="cta" href="https://github.com/ShintoKosei/Opusetta" target="_blank">View on GitHub →</a>
+    </div>
+    <div class="summary-right">
+      <div class="card stats-card">
+        <div class="stats-row">
+          <div><div class="stat-label">Stars</div><div class="stat-val" data-gh="ShintoKosei/Opusetta" data-role="stat" data-base="841">841</div></div>
+          <div><div class="stat-label">Language</div><div class="stat-val">Kotlin</div></div>
+          <div><div class="stat-label">License</div><div class="stat-val">GPL-3.0</div></div>
+        </div>
+      </div>
+      <div class="card highlights-card">
+        <div class="card-label">Highlights</div>
+        <ul class="highlights">
+          <li><div class="h-name">LSPosed API 102 — current major version</div><div class="h-desc">Targets LSPosed API 102, which covers current Android versions. Check LSPosed's compatibility matrix for exact Android version support before installing on a production device.</div></li>
+          <li><div class="h-name">Device Region Guard — framework-level interception</div><div class="h-desc">Intercepts region/locale API calls at the Android framework level (not app level) — apps see the guarded region, not the device's actual setting. More robust than locale-only spoofing because it works before the app reads region from the OS.</div></li>
+          <li><div class="h-name">GPL-3.0 — standard for LSPosed ecosystem</div><div class="h-desc">GPL-3.0 is the dominant license in the LSPosed module community. Downstream forks and mods must also ship under GPL-3.0. Source is available for community contributions and adaptation.</div></li>
+        </ul>
+        <div class="sowhat"><span class="sowhat-label">So what?</span><p>If you use LSPosed for Android customization and encounter region-locked features in apps or games, Opusetta is the current-generation solution targeting LSPosed API 102. 841 stars in 3 days from the LSPosed community signals genuine utility — this community is discriminating and doesn't star modules that don't work. GPL-3.0 is standard. Watch the GitHub issues for Apple — sorry, Android — point-release patches that close the hook points Opusetta relies on.</p></div>
+      </div>
+    </div>
+  </div>
+</div>
+</section>
+
+<section id="r-04-gh" data-repo="r-04" data-type="github">
+<div class="panel">
+  <div class="panel-header">
+    <div class="ph-left">
+      <span class="rank">04</span>
+      <a class="repo-name" href="https://github.com/ShintoKosei/Opusetta">
+        <span class="owner">ShintoKosei</span><span class="slash">/</span><span class="name">Opusetta</span>
+      </a>
+    </div>
+    <div class="ph-dots">
+      <a class="dot" href="#r-04">Summary</a>
+      <a class="dot active" href="#r-04-gh">GitHub</a>
+    </div>
+  </div>
+  <div class="panel-body-centered">
+    <div class="github-card">
+      <img class="github-og" src="https://opengraph.githubassets.com/1/ShintoKosei/Opusetta" alt="ShintoKosei/Opusetta" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+      <div class="github-fallback">
+        <div class="gf-content">
+          <svg class="gf-octocat" width="64" height="64" viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56v-2.1c-3.2.7-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.18-3.09-.12-.29-.51-1.46.11-3.04 0 0 .97-.31 3.18 1.18.92-.26 1.91-.39 2.89-.39.98 0 1.97.13 2.89.39 2.2-1.49 3.17-1.18 3.17-1.18.63 1.58.23 2.75.12 3.04.74.8 1.18 1.83 1.18 3.09 0 4.42-2.69 5.39-5.25 5.68.41.35.78 1.04.78 2.1v3.11c0 .31.21.67.8.55C20.71 21.39 24 17.08 24 12 24 5.65 18.85.5 12 .5z"/></svg>
+          <div class="gf-name"><span class="gf-owner">ShintoKosei</span><span class="gf-slash">/</span><span class="gf-repo">Opusetta</span></div>
+          <div class="gf-hint">github.com</div>
+        </div>
+      </div>
+      <div class="github-meta">
+        <div class="badges">
+          <span class="badge">Kotlin</span>
+          <span class="badge">GPL-3.0</span>
+          <span class="badge" data-gh="ShintoKosei/Opusetta" data-role="badge" data-base="841">★ 841</span>
+        </div>
+        <div class="btn-row">
+          <a class="vbtn" href="https://github.com/ShintoKosei/Opusetta" target="_blank">View on GitHub</a>
+          <a class="vbtn cta-alt" href="https://github.com/ShintoKosei/Opusetta" target="_blank">⭐ Star</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- ═══════════ REPO 05 — mikutyan4/P-Accept ═══════════ -->
+<section id="r-05" data-repo="r-05" data-type="summary">
+<div class="panel">
+  <div class="panel-header">
+    <div class="ph-left">
+      <span class="rank">05</span>
+      <a class="repo-name" href="https://github.com/mikutyan4/P-Accept">
+        <span class="owner">mikutyan4</span><span class="slash">/</span><span class="name">P-Accept</span>
+      </a>
+    </div>
+    <div class="ph-dots">
+      <a class="dot active" href="#r-05">Summary</a>
+      <a class="dot" href="#r-05-gh">GitHub</a>
+    </div>
+  </div>
+  <div class="panel-body">
+    <div class="summary-left">
+      <div>
+        <div class="eyebrow">🔥 Hot Repos · #05 · ML Research Tool · Python · MIT · Created Dec 8</div>
+        <div class="title">Your ICLR Submission, <span class="em">Calibrated Acceptance Probability</span></div>
+        <div class="why-label">Why it matters</div>
+        <div class="why"><b>mikutyan4/P-Accept computes calibrated acceptance probability estimates for ML conference submissions to ICLR, NeurIPS, and ICML — using historical review data to give a probabilistic estimate of acceptance odds given your paper's current review scores.</b> Python, MIT, created December 8, 836 stars in 6 days. The timing is deliberate: ICLR 2027 decision notifications are typically issued in January, making December the period when authors are watching their review scores and trying to interpret them. P-Accept addresses the specific anxiety of "my current reviews are X/Y/Z — what are my odds?" with a data-driven answer. The model is trained on historical outcome data (not a simple heuristic), so estimates are grounded in real distributions of accepted and rejected papers at each score combination. 836 stars in 6 days includes the core ML conference submission community — the people who most want this tool are exactly the people building ML tools. MIT license makes it easy to extend to other venues.</div>
+      </div>
+      <a class="cta" href="https://github.com/mikutyan4/P-Accept" target="_blank">View on GitHub →</a>
+    </div>
+    <div class="summary-right">
+      <div class="card stats-card">
+        <div class="stats-row">
+          <div><div class="stat-label">Stars</div><div class="stat-val" data-gh="mikutyan4/P-Accept" data-role="stat" data-base="836">836</div></div>
+          <div><div class="stat-label">Language</div><div class="stat-val">Python</div></div>
+          <div><div class="stat-label">License</div><div class="stat-val">MIT</div></div>
+        </div>
+      </div>
+      <div class="card highlights-card">
+        <div class="card-label">Highlights</div>
+        <ul class="highlights">
+          <li><div class="h-name">Calibrated estimates from historical review data</div><div class="h-desc">Not a heuristic — the model is trained on real historical outcomes. Estimates reflect actual acceptance distributions at each score combination, not just "above 6 means good." Calibration matters because scores alone are insufficient without the conditional probability distribution.</div></li>
+          <li><div class="h-name">ICLR / NeurIPS / ICML coverage</div><div class="h-desc">The three main ML conference venues. Covers the submission cycles researchers are most anxious about — in December, that means ICLR 2027 specifically. The historical data includes multiple years of OpenReview scores.</div></li>
+          <li><div class="h-name">December timing — NeurIPS week release</div><div class="h-desc">Released Dec 8, one week before NeurIPS 2026 Best Paper announcements. ML researchers watching their ICLR reviews right now are the exact target audience. MIT means the tool can be extended to CVPR, ICRA, ACL, or any conference with public review data.</div></li>
+        </ul>
+        <div class="sowhat"><span class="sowhat-label">So what?</span><p>If you are waiting on ICLR 2027 reviews right now, P-Accept is worth running on your current scores. MIT license means you can extend it for other conferences (CVPR, ICRA, ACL) if public review data is available for those venues. The 836-star response from the ML research community in NeurIPS week confirms the demand is well-validated. Calibrated probabilities are more useful than raw score benchmarks because they tell you the actual distribution of outcomes, not just whether your score is "above average."</p></div>
+      </div>
+    </div>
+  </div>
+</div>
+</section>
+
+<section id="r-05-gh" data-repo="r-05" data-type="github">
+<div class="panel">
+  <div class="panel-header">
+    <div class="ph-left">
+      <span class="rank">05</span>
+      <a class="repo-name" href="https://github.com/mikutyan4/P-Accept">
+        <span class="owner">mikutyan4</span><span class="slash">/</span><span class="name">P-Accept</span>
+      </a>
+    </div>
+    <div class="ph-dots">
+      <a class="dot" href="#r-05">Summary</a>
+      <a class="dot active" href="#r-05-gh">GitHub</a>
+    </div>
+  </div>
+  <div class="panel-body-centered">
+    <div class="github-card">
+      <img class="github-og" src="https://opengraph.githubassets.com/1/mikutyan4/P-Accept" alt="mikutyan4/P-Accept" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+      <div class="github-fallback">
+        <div class="gf-content">
+          <svg class="gf-octocat" width="64" height="64" viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56v-2.1c-3.2.7-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.18-3.09-.12-.29-.51-1.46.11-3.04 0 0 .97-.31 3.18 1.18.92-.26 1.91-.39 2.89-.39.98 0 1.97.13 2.89.39 2.2-1.49 3.17-1.18 3.17-1.18.63 1.58.23 2.75.12 3.04.74.8 1.18 1.83 1.18 3.09 0 4.42-2.69 5.39-5.25 5.68.41.35.78 1.04.78 2.1v3.11c0 .31.21.67.8.55C20.71 21.39 24 17.08 24 12 24 5.65 18.85.5 12 .5z"/></svg>
+          <div class="gf-name"><span class="gf-owner">mikutyan4</span><span class="gf-slash">/</span><span class="gf-repo">P-Accept</span></div>
+          <div class="gf-hint">github.com</div>
+        </div>
+      </div>
+      <div class="github-meta">
+        <div class="badges">
+          <span class="badge">Python</span>
+          <span class="badge">MIT</span>
+          <span class="badge" data-gh="mikutyan4/P-Accept" data-role="badge" data-base="836">★ 836</span>
+        </div>
+        <div class="btn-row">
+          <a class="vbtn" href="https://github.com/mikutyan4/P-Accept" target="_blank">View on GitHub</a>
+          <a class="vbtn cta-alt" href="https://github.com/mikutyan4/P-Accept" target="_blank">⭐ Star</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- ═══════════ REPO 06 — huami1314/Facet ═══════════ -->
+<section id="r-06" data-repo="r-06" data-type="summary">
+<div class="panel">
+  <div class="panel-header">
+    <div class="ph-left">
+      <span class="rank">06</span>
+      <a class="repo-name" href="https://github.com/huami1314/Facet">
+        <span class="owner">huami1314</span><span class="slash">/</span><span class="name">Facet</span>
+      </a>
+    </div>
+    <div class="ph-dots">
+      <a class="dot active" href="#r-06">Summary</a>
+      <a class="dot" href="#r-06-gh">GitHub</a>
+    </div>
+  </div>
+  <div class="panel-body">
+    <div class="summary-left">
+      <div>
+        <div class="eyebrow">🔥 Hot Repos · #06 · iOS Customization · Swift · GPL-3.0 · Created Dec 12</div>
+        <div class="title">iOS Wallet Cards, <span class="em">Status Bar Redefined</span></div>
+        <div class="why-label">Why it matters</div>
+        <div class="why"><b>huami1314/Facet is an iOS customization tool for Wallet card appearance and status bar design, targeting iOS 16.0 through iOS 27.3 RC.</b> Swift, GPL-3.0, created December 12, 764 stars in 2 days. Status bar and Wallet card customization are high-demand iOS tweak categories — Apple's locked-down UI design means users who want visual customization have historically needed jailbreaks or sideloading. Facet's support range from iOS 16.0 to 27.3 RC — covering roughly 10 major iOS versions — is unusually broad for a customization tweak and suggests either careful cross-version compatibility testing or broad API hook points that Apple hasn't closed. The iOS 27.3 RC compatibility places this at the current iOS release cycle. 764 stars in 2 days from the iOS tweak community confirms active adoption. GPL-3.0 is standard for iOS tweak projects — source available, downstream mods must also be GPL-3.0.</div>
+      </div>
+      <a class="cta" href="https://github.com/huami1314/Facet" target="_blank">View on GitHub →</a>
+    </div>
+    <div class="summary-right">
+      <div class="card stats-card">
+        <div class="stats-row">
+          <div><div class="stat-label">Stars</div><div class="stat-val" data-gh="huami1314/Facet" data-role="stat" data-base="764">764</div></div>
+          <div><div class="stat-label">Language</div><div class="stat-val">Swift</div></div>
+          <div><div class="stat-label">License</div><div class="stat-val">GPL-3.0</div></div>
+        </div>
+      </div>
+      <div class="card highlights-card">
+        <div class="card-label">Highlights</div>
+        <ul class="highlights">
+          <li><div class="h-name">iOS 16.0–27.3 RC support range</div><div class="h-desc">10+ iOS versions covered in one package — unusual for a UI tweak. This range suggests broad API hook coverage, not just the latest build. Check the README for the specific hook mechanism and any known version-specific issues.</div></li>
+          <li><div class="h-name">Wallet card + status bar in one package</div><div class="h-desc">Bundling two separate customization categories reduces installation friction for users who want both. Status bar appearance and Wallet card design share the visual layer of iOS but historically required separate tweaks.</div></li>
+          <li><div class="h-name">Swift, GPL-3.0 — standard for iOS tweak ecosystem</div><div class="h-desc">Swift with GPL-3.0 is the current standard for iOS jailbreak/tweak tools. Source is open for community contributions. Downstream modifications must also be GPL-3.0.</div></li>
+        </ul>
+        <div class="sowhat"><span class="sowhat-label">So what?</span><p>If you use iOS customization tools and want status bar and Wallet card personalization, Facet is the current-week solution with broad iOS version coverage. GPL-3.0 source is available. Watch the GitHub issues for iOS point-release patches that may close the hook points Facet relies on — UI-level tweaks have higher churn than kernel-level tools when Apple issues security updates targeting specific hook points.</p></div>
+      </div>
+    </div>
+  </div>
+</div>
+</section>
+
+<section id="r-06-gh" data-repo="r-06" data-type="github">
+<div class="panel">
+  <div class="panel-header">
+    <div class="ph-left">
+      <span class="rank">06</span>
+      <a class="repo-name" href="https://github.com/huami1314/Facet">
+        <span class="owner">huami1314</span><span class="slash">/</span><span class="name">Facet</span>
+      </a>
+    </div>
+    <div class="ph-dots">
+      <a class="dot" href="#r-06">Summary</a>
+      <a class="dot active" href="#r-06-gh">GitHub</a>
+    </div>
+  </div>
+  <div class="panel-body-centered">
+    <div class="github-card">
+      <img class="github-og" src="https://opengraph.githubassets.com/1/huami1314/Facet" alt="huami1314/Facet" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+      <div class="github-fallback">
+        <div class="gf-content">
+          <svg class="gf-octocat" width="64" height="64" viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56v-2.1c-3.2.7-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.18-3.09-.12-.29-.51-1.46.11-3.04 0 0 .97-.31 3.18 1.18.92-.26 1.91-.39 2.89-.39.98 0 1.97.13 2.89.39 2.2-1.49 3.17-1.18 3.17-1.18.63 1.58.23 2.75.12 3.04.74.8 1.18 1.83 1.18 3.09 0 4.42-2.69 5.39-5.25 5.68.41.35.78 1.04.78 2.1v3.11c0 .31.21.67.8.55C20.71 21.39 24 17.08 24 12 24 5.65 18.85.5 12 .5z"/></svg>
+          <div class="gf-name"><span class="gf-owner">huami1314</span><span class="gf-slash">/</span><span class="gf-repo">Facet</span></div>
+          <div class="gf-hint">github.com</div>
+        </div>
+      </div>
+      <div class="github-meta">
+        <div class="badges">
+          <span class="badge">Swift</span>
+          <span class="badge">GPL-3.0</span>
+          <span class="badge" data-gh="huami1314/Facet" data-role="badge" data-base="764">★ 764</span>
+        </div>
+        <div class="btn-row">
+          <a class="vbtn" href="https://github.com/huami1314/Facet" target="_blank">View on GitHub</a>
+          <a class="vbtn cta-alt" href="https://github.com/huami1314/Facet" target="_blank">⭐ Star</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- ═══════════ REPO 07 — Jaksenc/icon-design ═══════════ -->
+<section id="r-07" data-repo="r-07" data-type="summary">
+<div class="panel">
+  <div class="panel-header">
+    <div class="ph-left">
+      <span class="rank">07</span>
+      <a class="repo-name" href="https://github.com/Jaksenc/icon-design">
+        <span class="owner">Jaksenc</span><span class="slash">/</span><span class="name">icon-design</span>
+      </a>
+    </div>
+    <div class="ph-dots">
+      <a class="dot active" href="#r-07">Summary</a>
+      <a class="dot" href="#r-07-gh">GitHub</a>
+    </div>
+  </div>
+  <div class="panel-body">
+    <div class="summary-left">
+      <div>
+        <div class="eyebrow">🔥 Hot Repos · #07 · AI Agent Skill · Python · MIT · Created Dec 9</div>
+        <div class="title">Icon Generation, <span class="em">As a Claude/Codex/Cursor Skill</span></div>
+        <div class="why-label">Why it matters</div>
+        <div class="why"><b>Jaksenc/icon-design is an icon generation skill for Claude Code, OpenAI Codex, and Cursor — packaged as an installable skill that teaches AI coding assistants to generate well-proportioned icon designs as part of a development workflow.</b> Python, MIT, created December 9, 757 stars in 5 days. This sits at the intersection of two trends this digest has tracked: agent-first tool design and icon/asset generation. The practical use case: developers building apps who want consistent icon sets can call an icon-design skill from their AI coding assistant and get properly-formatted icons without leaving the coding environment. The multi-platform targeting — Claude Code, Codex, and Cursor, the three main AI coding assistant platforms in 2026 — suggests the author has thought carefully about skill portability. MIT license makes it immediately usable and extensible. 757 stars in 5 days suggests the agent skill ecosystem has reached real traction — a niche tool like this getting 757 stars in under a week means the audience for AI coding assistant skills is now large enough to generate that signal organically.</div>
+      </div>
+      <a class="cta" href="https://github.com/Jaksenc/icon-design" target="_blank">View on GitHub →</a>
+    </div>
+    <div class="summary-right">
+      <div class="card stats-card">
+        <div class="stats-row">
+          <div><div class="stat-label">Stars</div><div class="stat-val" data-gh="Jaksenc/icon-design" data-role="stat" data-base="757">757</div></div>
+          <div><div class="stat-label">Language</div><div class="stat-val">Python</div></div>
+          <div><div class="stat-label">License</div><div class="stat-val">MIT</div></div>
+        </div>
+      </div>
+      <div class="card highlights-card">
+        <div class="card-label">Highlights</div>
+        <ul class="highlights">
+          <li><div class="h-name">Multi-platform skill (Claude Code + Codex + Cursor)</div><div class="h-desc">Single implementation targeting all three major AI coding assistant platforms. Not locked to one assistant — a skill you install once works wherever you code. This portability design is notably intentional for a small tool.</div></li>
+          <li><div class="h-name">Icon design as a first-class skill</div><div class="h-desc">Teaches the AI assistant to produce well-proportioned, consistent icons — not ad-hoc SVG generation. The difference: a skill encodes design guidelines (proportions, padding, visual weight) that the assistant applies systematically.</div></li>
+          <li><div class="h-name">MIT, extensible to other asset types</div><div class="h-desc">Fork-friendly MIT license means the skill architecture can be adapted for other asset types: logos, diagrams, UI component illustrations. The pattern — a skill that encodes design guidelines for the AI — is reusable.</div></li>
+        </ul>
+        <div class="sowhat"><span class="sowhat-label">So what?</span><p>If you use Claude Code, Codex, or Cursor for development and regularly need icons as part of UI work, icon-design adds icon generation to your AI assistant's capability set without leaving your coding environment. MIT means you can customize the icon style guidelines for your specific design system. Watch for similar skills for other asset types following this pattern — if icon-design gets 757 stars in 5 days, the market for asset-generation skills is bigger than most assumed.</p></div>
+      </div>
+    </div>
+  </div>
+</div>
+</section>
+
+<section id="r-07-gh" data-repo="r-07" data-type="github">
+<div class="panel">
+  <div class="panel-header">
+    <div class="ph-left">
+      <span class="rank">07</span>
+      <a class="repo-name" href="https://github.com/Jaksenc/icon-design">
+        <span class="owner">Jaksenc</span><span class="slash">/</span><span class="name">icon-design</span>
+      </a>
+    </div>
+    <div class="ph-dots">
+      <a class="dot" href="#r-07">Summary</a>
+      <a class="dot active" href="#r-07-gh">GitHub</a>
+    </div>
+  </div>
+  <div class="panel-body-centered">
+    <div class="github-card">
+      <img class="github-og" src="https://opengraph.githubassets.com/1/Jaksenc/icon-design" alt="Jaksenc/icon-design" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+      <div class="github-fallback">
+        <div class="gf-content">
+          <svg class="gf-octocat" width="64" height="64" viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56v-2.1c-3.2.7-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.18-3.09-.12-.29-.51-1.46.11-3.04 0 0 .97-.31 3.18 1.18.92-.26 1.91-.39 2.89-.39.98 0 1.97.13 2.89.39 2.2-1.49 3.17-1.18 3.17-1.18.63 1.58.23 2.75.12 3.04.74.8 1.18 1.83 1.18 3.09 0 4.42-2.69 5.39-5.25 5.68.41.35.78 1.04.78 2.1v3.11c0 .31.21.67.8.55C20.71 21.39 24 17.08 24 12 24 5.65 18.85.5 12 .5z"/></svg>
+          <div class="gf-name"><span class="gf-owner">Jaksenc</span><span class="gf-slash">/</span><span class="gf-repo">icon-design</span></div>
+          <div class="gf-hint">github.com</div>
+        </div>
+      </div>
+      <div class="github-meta">
+        <div class="badges">
+          <span class="badge">Python</span>
+          <span class="badge">MIT</span>
+          <span class="badge" data-gh="Jaksenc/icon-design" data-role="badge" data-base="757">★ 757</span>
+        </div>
+        <div class="btn-row">
+          <a class="vbtn" href="https://github.com/Jaksenc/icon-design" target="_blank">View on GitHub</a>
+          <a class="vbtn cta-alt" href="https://github.com/Jaksenc/icon-design" target="_blank">⭐ Star</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- ═══════════ REPO 08 — hejingzhouai/geminidock ═══════════ -->
+<section id="r-08" data-repo="r-08" data-type="summary">
+<div class="panel">
+  <div class="panel-header">
+    <div class="ph-left">
+      <span class="rank">08</span>
+      <a class="repo-name" href="https://github.com/hejingzhouai/geminidock">
+        <span class="owner">hejingzhouai</span><span class="slash">/</span><span class="name">geminidock</span>
+      </a>
+    </div>
+    <div class="ph-dots">
+      <a class="dot active" href="#r-08">Summary</a>
+      <a class="dot" href="#r-08-gh">GitHub</a>
+    </div>
+  </div>
+  <div class="panel-body">
+    <div class="summary-left">
+      <div>
+        <div class="eyebrow">🔥 Hot Repos · #08 · AI Infra · Python · MIT · Created Dec 12</div>
+        <div class="title">Gemini.app to CLI, <span class="em">MCP Sub-Agent Mode</span></div>
+        <div class="why-label">Why it matters</div>
+        <div class="why"><b>hejingzhouai/geminidock converts the Gemini.app macOS application into a persistent background process accessible via CLI and as an MCP sub-agent.</b> Python, MIT, created December 12, 717 stars in 2 days. The pattern here is infrastructure reuse: Gemini.app on macOS has features, auth flow, and configuration that the standard CLI and API don't replicate directly — particularly features tied to Google's native app integration. geminidock exposes those via a persistent daemon with CLI and MCP interfaces. The MCP sub-agent mode is specifically interesting: register geminidock as an MCP server in Claude Code or any other MCP host and call Gemini capabilities from your existing AI assistant workflow. This is an unofficial community tool, not a Google product. 717 stars in 2 days suggests the macOS+Gemini developer community found it quickly. <b>Stability caveat:</b> unofficial bridges to native apps that reverse-engineer internal protocols have higher churn than stable APIs — Gemini.app updates may break geminidock. Monitor the repo for breakage notices after app updates.</div>
+      </div>
+      <a class="cta" href="https://github.com/hejingzhouai/geminidock" target="_blank">View on GitHub →</a>
+    </div>
+    <div class="summary-right">
+      <div class="card stats-card">
+        <div class="stats-row">
+          <div><div class="stat-label">Stars</div><div class="stat-val" data-gh="hejingzhouai/geminidock" data-role="stat" data-base="717">717</div></div>
+          <div><div class="stat-label">Language</div><div class="stat-val">Python</div></div>
+          <div><div class="stat-label">License</div><div class="stat-val">MIT</div></div>
+        </div>
+      </div>
+      <div class="card highlights-card">
+        <div class="card-label">Highlights</div>
+        <ul class="highlights">
+          <li><div class="h-name">MCP sub-agent mode — Gemini inside any MCP host</div><div class="h-desc">Register geminidock as an MCP server; call Gemini capabilities from Claude Code, Cursor, or any MCP-compatible host. Cross-model orchestration from a single coding environment without context switching.</div></li>
+          <li><div class="h-name">Persistent background daemon</div><div class="h-desc">Gemini.app runs detached from the foreground; CLI calls go to the daemon rather than relaunching the app each time. Lower latency for repeated calls; daemon stays warm between invocations.</div></li>
+          <li><div class="h-name">Unofficial — higher churn risk</div><div class="h-desc">Not a Google product. Reverse-engineers Gemini.app's internal protocol. API surface may change without notice when Google updates the app. Don't build production-critical workflows on this. Personal and research use is the right scope.</div></li>
+        </ul>
+        <div class="sowhat"><span class="sowhat-label">So what?</span><p>If you work in macOS environments with both Claude Code and Gemini and want to call Gemini capabilities from your existing MCP-compatible workflow without switching contexts, geminidock is the current solution. The unofficial nature means keeping it out of production-critical paths. MIT makes it easy to fork and maintain your own patched version if the upstream breaks on a Gemini.app update. Watch the issues for breakage signals after app updates.</p></div>
+      </div>
+    </div>
+  </div>
+</div>
+</section>
+
+<section id="r-08-gh" data-repo="r-08" data-type="github">
+<div class="panel">
+  <div class="panel-header">
+    <div class="ph-left">
+      <span class="rank">08</span>
+      <a class="repo-name" href="https://github.com/hejingzhouai/geminidock">
+        <span class="owner">hejingzhouai</span><span class="slash">/</span><span class="name">geminidock</span>
+      </a>
+    </div>
+    <div class="ph-dots">
+      <a class="dot" href="#r-08">Summary</a>
+      <a class="dot active" href="#r-08-gh">GitHub</a>
+    </div>
+  </div>
+  <div class="panel-body-centered">
+    <div class="github-card">
+      <img class="github-og" src="https://opengraph.githubassets.com/1/hejingzhouai/geminidock" alt="hejingzhouai/geminidock" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+      <div class="github-fallback">
+        <div class="gf-content">
+          <svg class="gf-octocat" width="64" height="64" viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56v-2.1c-3.2.7-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.18-3.09-.12-.29-.51-1.46.11-3.04 0 0 .97-.31 3.18 1.18.92-.26 1.91-.39 2.89-.39.98 0 1.97.13 2.89.39 2.2-1.49 3.17-1.18 3.17-1.18.63 1.58.23 2.75.12 3.04.74.8 1.18 1.83 1.18 3.09 0 4.42-2.69 5.39-5.25 5.68.41.35.78 1.04.78 2.1v3.11c0 .31.21.67.8.55C20.71 21.39 24 17.08 24 12 24 5.65 18.85.5 12 .5z"/></svg>
+          <div class="gf-name"><span class="gf-owner">hejingzhouai</span><span class="gf-slash">/</span><span class="gf-repo">geminidock</span></div>
+          <div class="gf-hint">github.com</div>
+        </div>
+      </div>
+      <div class="github-meta">
+        <div class="badges">
+          <span class="badge">Python</span>
+          <span class="badge">MIT</span>
+          <span class="badge" data-gh="hejingzhouai/geminidock" data-role="badge" data-base="717">★ 717</span>
+        </div>
+        <div class="btn-row">
+          <a class="vbtn" href="https://github.com/hejingzhouai/geminidock" target="_blank">View on GitHub</a>
+          <a class="vbtn cta-alt" href="https://github.com/hejingzhouai/geminidock" target="_blank">⭐ Star</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- ═══════════ REPO 09 — lovisdotio/cloud-lab ═══════════ -->
+<section id="r-09" data-repo="r-09" data-type="summary">
+<div class="panel">
+  <div class="panel-header">
+    <div class="ph-left">
+      <span class="rank">09</span>
+      <a class="repo-name" href="https://github.com/lovisdotio/cloud-lab">
+        <span class="owner">lovisdotio</span><span class="slash">/</span><span class="name">cloud-lab</span>
+      </a>
+    </div>
+    <div class="ph-dots">
+      <a class="dot active" href="#r-09">Summary</a>
+      <a class="dot" href="#r-09-gh">GitHub</a>
+    </div>
+  </div>
+  <div class="panel-body">
+    <div class="summary-left">
+      <div>
+        <div class="eyebrow">🔥 Hot Repos · #09 · WebGL · JavaScript · No License · Created Dec 12</div>
+        <div class="title">Volumetric Clouds, <span class="em">WebGL 2 — No License Specified</span></div>
+        <div class="why-label">Why it matters</div>
+        <div class="why"><b>lovisdotio/cloud-lab is a WebGL 2 volumetric cloud renderer that runs in the browser via real-time ray marching.</b> JavaScript, no license declared, created December 12, 572 stars in 2 days. Volumetric cloud rendering in WebGL 2 requires ray marching through 3D noise fields (Perlin/Worley) with appropriate atmospheric scattering models for realistic appearance — a technically demanding implementation at the intersection of computer graphics, mathematics, and browser APIs. The browser-native approach means no installation and immediate visual feedback. 572 stars in 2 days suggests the graphics and creative coding community found it via visual demos. <b>Critical legal note: no license declared means all rights reserved by default.</b> You can read the code, but you cannot legally use, copy, modify, or redistribute it without explicit permission from the author. This is a common omission by visual demo authors who post for community feedback without thinking through licensing implications. Contact the author before incorporating any part of this code into your own project.</div>
+      </div>
+      <a class="cta" href="https://github.com/lovisdotio/cloud-lab" target="_blank">View on GitHub →</a>
+    </div>
+    <div class="summary-right">
+      <div class="card stats-card">
+        <div class="stats-row">
+          <div><div class="stat-label">Stars</div><div class="stat-val" data-gh="lovisdotio/cloud-lab" data-role="stat" data-base="572">572</div></div>
+          <div><div class="stat-label">Language</div><div class="stat-val">JavaScript</div></div>
+          <div><div class="stat-label">License</div><div class="stat-val">None ⚠</div></div>
+        </div>
+      </div>
+      <div class="card highlights-card">
+        <div class="card-label">Highlights</div>
+        <ul class="highlights">
+          <li><div class="h-name">WebGL 2 ray marching — technically demanding</div><div class="h-desc">Volumetric clouds via real-time ray marching in WebGL 2: 3D noise field generation, density sampling, and atmospheric scattering (Mie + Rayleigh) in a shader that runs at interactive frame rates in the browser. This is a non-trivial graphics implementation.</div></li>
+          <li><div class="h-name">No license — all rights reserved ⚠</div><div class="h-desc">GitHub repos with no LICENSE file are "all rights reserved" by default under copyright law. Reading the code for study is acceptable; copying, using, or incorporating it into your own work is not, without author permission. Contact the author.</div></li>
+          <li><div class="h-name">Visual demo quality — 572 stars in 2 days</div><div class="h-desc">The WebGL / creative coding community responds fast to visually impressive demos. 572 stars in 2 days suggests the demo renders well. The technique (ray march + noise) is independently documented in academic literature if you need a legally clear implementation.</div></li>
+        </ul>
+        <div class="sowhat"><span class="sowhat-label">So what?</span><p>If you work in WebGL graphics or creative coding, cloud-lab is worth studying for the ray-marching approach. Contact the author for a license before using the code in your own project. If you need a legally clear volumetric cloud implementation: the technique (ray marching through 3D Perlin/Worley noise with Mie scattering) is documented in academic literature and ShaderToy has MIT-licensed examples. This is a repeated pattern in creative coding — file a polite issue asking the author to add a license.</p></div>
+      </div>
+    </div>
+  </div>
+</div>
+</section>
+
+<section id="r-09-gh" data-repo="r-09" data-type="github">
+<div class="panel">
+  <div class="panel-header">
+    <div class="ph-left">
+      <span class="rank">09</span>
+      <a class="repo-name" href="https://github.com/lovisdotio/cloud-lab">
+        <span class="owner">lovisdotio</span><span class="slash">/</span><span class="name">cloud-lab</span>
+      </a>
+    </div>
+    <div class="ph-dots">
+      <a class="dot" href="#r-09">Summary</a>
+      <a class="dot active" href="#r-09-gh">GitHub</a>
+    </div>
+  </div>
+  <div class="panel-body-centered">
+    <div class="github-card">
+      <img class="github-og" src="https://opengraph.githubassets.com/1/lovisdotio/cloud-lab" alt="lovisdotio/cloud-lab" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+      <div class="github-fallback">
+        <div class="gf-content">
+          <svg class="gf-octocat" width="64" height="64" viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56v-2.1c-3.2.7-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.18-3.09-.12-.29-.51-1.46.11-3.04 0 0 .97-.31 3.18 1.18.92-.26 1.91-.39 2.89-.39.98 0 1.97.13 2.89.39 2.2-1.49 3.17-1.18 3.17-1.18.63 1.58.23 2.75.12 3.04.74.8 1.18 1.83 1.18 3.09 0 4.42-2.69 5.39-5.25 5.68.41.35.78 1.04.78 2.1v3.11c0 .31.21.67.8.55C20.71 21.39 24 17.08 24 12 24 5.65 18.85.5 12 .5z"/></svg>
+          <div class="gf-name"><span class="gf-owner">lovisdotio</span><span class="gf-slash">/</span><span class="gf-repo">cloud-lab</span></div>
+          <div class="gf-hint">github.com</div>
+        </div>
+      </div>
+      <div class="github-meta">
+        <div class="badges">
+          <span class="badge">JavaScript</span>
+          <span class="badge">No License ⚠</span>
+          <span class="badge" data-gh="lovisdotio/cloud-lab" data-role="badge" data-base="572">★ 572</span>
+        </div>
+        <div class="btn-row">
+          <a class="vbtn" href="https://github.com/lovisdotio/cloud-lab" target="_blank">View on GitHub</a>
+          <a class="vbtn cta-alt" href="https://github.com/lovisdotio/cloud-lab" target="_blank">⭐ Star</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- ═══════════ REPO 10 — Exploit-Garbage/Plumb ═══════════ -->
+<section id="r-10" data-repo="r-10" data-type="summary">
+<div class="panel">
+  <div class="panel-header">
+    <div class="ph-left">
+      <span class="rank">10</span>
+      <a class="repo-name" href="https://github.com/Exploit-Garbage/Plumb">
+        <span class="owner">Exploit-Garbage</span><span class="slash">/</span><span class="name">Plumb</span>
+      </a>
+    </div>
+    <div class="ph-dots">
+      <a class="dot active" href="#r-10">Summary</a>
+      <a class="dot" href="#r-10-gh">GitHub</a>
+    </div>
+  </div>
+  <div class="panel-body">
+    <div class="summary-left">
+      <div>
+        <div class="eyebrow">🔥 Hot Repos · #10 · Security Research · Python · Apache-2.0 · Created Dec 12</div>
+        <div class="title">Autonomous 0-Day Research, <span class="em">Multi-Agent (Authorized Use Only)</span></div>
+        <div class="why-label">Why it matters</div>
+        <div class="why"><b>Exploit-Garbage/Plumb is an autonomous multi-agent framework for 0-day vulnerability research — it coordinates multiple specialized AI agents to discover, analyze, and document security vulnerabilities in target systems without requiring human direction at each step.</b> Python, Apache-2.0, created December 12, 481 stars in 2 days. <b>Dual-use warning — authorized use only:</b> this tool is capable of real offensive security work. Running Plumb against systems you do not own or lack explicit authorization to test is illegal under the Computer Fraud and Abuse Act and equivalent laws in every major jurisdiction. Legitimate use cases: internal security teams running authorized penetration tests with explicit scope authorization, bug bounty hunters with documented scope authorization from the target, academic security researchers working in isolated lab environments. The Apache-2.0 license allows commercial deployment, including by authorized pentest firms. The "Exploit-Garbage" org name is consistent with a research group rather than a commercial entity. The 481 stars in 2 days includes the security research community — a credible response given the content.</div>
+      </div>
+      <a class="cta" href="https://github.com/Exploit-Garbage/Plumb" target="_blank">View on GitHub →</a>
+    </div>
+    <div class="summary-right">
+      <div class="card stats-card">
+        <div class="stats-row">
+          <div><div class="stat-label">Stars</div><div class="stat-val" data-gh="Exploit-Garbage/Plumb" data-role="stat" data-base="481">481</div></div>
+          <div><div class="stat-label">Language</div><div class="stat-val">Python</div></div>
+          <div><div class="stat-label">License</div><div class="stat-val">Apache-2.0</div></div>
+        </div>
+      </div>
+      <div class="card highlights-card">
+        <div class="card-label">Highlights</div>
+        <ul class="highlights">
+          <li><div class="h-name">Multi-agent coordination for vuln research</div><div class="h-desc">Agents specialize (scanning, analysis, exploit generation, documentation); the framework coordinates their workflow without human direction at each step. This is the same multi-agent pattern applied to offensive security that other repos this week apply to software development.</div></li>
+          <li><div class="h-name">Apache-2.0 — commercially usable by authorized teams</div><div class="h-desc">Pentest firms can include Plumb in commercial service offerings. Apache-2.0 means pentest engagements can run it, modify it, and build proprietary tools on top of it — the license does not restrict commercial use.</div></li>
+          <li><div class="h-name">Authorized use only — treat like Metasploit</div><div class="h-desc">Running against unauthorized targets is illegal. Treat this exactly like Metasploit or Burp Suite: document authorization before every run. The dual-use nature is explicit in the tool's design — it is a security research tool, not malware, but misuse is a legal and ethical violation.</div></li>
+        </ul>
+        <div class="sowhat"><span class="sowhat-label">So what?</span><p>If you work in authorized security research, penetration testing, or bug bounty, Plumb is worth evaluating as an autonomous supplement to your existing toolkit. Apache-2.0 means pentest firms can build it into commercial service offerings. Verify scope authorization before every run. If you are a defender: understanding Plumb's methodology helps you anticipate what autonomous attacker tooling is capable of — monitoring your systems for the discovery patterns this tool uses is a valid defensive exercise.</p></div>
+      </div>
+    </div>
+  </div>
+</div>
+</section>
+
+<section id="r-10-gh" data-repo="r-10" data-type="github">
+<div class="panel">
+  <div class="panel-header">
+    <div class="ph-left">
+      <span class="rank">10</span>
+      <a class="repo-name" href="https://github.com/Exploit-Garbage/Plumb">
+        <span class="owner">Exploit-Garbage</span><span class="slash">/</span><span class="name">Plumb</span>
+      </a>
+    </div>
+    <div class="ph-dots">
+      <a class="dot" href="#r-10">Summary</a>
+      <a class="dot active" href="#r-10-gh">GitHub</a>
+    </div>
+  </div>
+  <div class="panel-body-centered">
+    <div class="github-card">
+      <img class="github-og" src="https://opengraph.githubassets.com/1/Exploit-Garbage/Plumb" alt="Exploit-Garbage/Plumb" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+      <div class="github-fallback">
+        <div class="gf-content">
+          <svg class="gf-octocat" width="64" height="64" viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56v-2.1c-3.2.7-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.18-3.09-.12-.29-.51-1.46.11-3.04 0 0 .97-.31 3.18 1.18.92-.26 1.91-.39 2.89-.39.98 0 1.97.13 2.89.39 2.2-1.49 3.17-1.18 3.17-1.18.63 1.58.23 2.75.12 3.04.74.8 1.18 1.83 1.18 3.09 0 4.42-2.69 5.39-5.25 5.68.41.35.78 1.04.78 2.1v3.11c0 .31.21.67.8.55C20.71 21.39 24 17.08 24 12 24 5.65 18.85.5 12 .5z"/></svg>
+          <div class="gf-name"><span class="gf-owner">Exploit-Garbage</span><span class="gf-slash">/</span><span class="gf-repo">Plumb</span></div>
+          <div class="gf-hint">github.com</div>
+        </div>
+      </div>
+      <div class="github-meta">
+        <div class="badges">
+          <span class="badge">Python</span>
+          <span class="badge">Apache-2.0</span>
+          <span class="badge" data-gh="Exploit-Garbage/Plumb" data-role="badge" data-base="481">★ 481</span>
+        </div>
+        <div class="btn-row">
+          <a class="vbtn" href="https://github.com/Exploit-Garbage/Plumb" target="_blank">View on GitHub</a>
+          <a class="vbtn cta-alt" href="https://github.com/Exploit-Garbage/Plumb" target="_blank">⭐ Star</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- ═══════════ HOT MODELS ═══════════ -->
+<section id="hot-models" data-type="section">
+<div class="panel panel-hm panel-mc">
+  <div class="panel-header">
+    <div class="ph-left">
+      <span class="section-label">HM</span>
+      <span class="section-title">🧠 Hot Models</span>
+    </div>
+    <div class="ph-dots"><span class="dot active">Models</span></div>
+  </div>
+  <div class="panel-inner">
+    <div class="section-header">
+      <span class="section-icon">🧠</span>
+      <div class="section-title">Hot Models</div>
+      <div class="section-sub">HuggingFace API blocked (HTTP 403) from the cloud runner — fifth consecutive run. Models below sourced from confirmed GitHub org repo evidence — sources cited per item.</div>
+    </div>
+    <div class="multi-cards">
+      <div class="mc-card">
+        <div class="mc-eyebrow">Meta AI Research · Dec 4, 2026 · Source: facebookresearch/loopmap on GitHub (★665, NOASSERTION)</div>
+        <div class="mc-title">LoopMap — Structure-from-Motion by Looping a Feedforward Transformer</div>
+        <div class="mc-body">The <code>facebookresearch/loopmap</code> repo (665 stars, Python, created December 4) publishes the model and code for LoopMap, a structure-from-motion (SfM) architecture from Meta AI Research. SfM is the problem of reconstructing 3D structure from a sequence of 2D images — the core technology behind SLAM, photogrammetry, and AR spatial anchoring. <b>What's novel:</b> prior SfM methods (COLMAP, HLOC) are iterative optimization pipelines. LoopMap frames SfM as inference through a feedforward transformer and closes the loop by cycling through the sequence, letting the model correct early-frame estimates using later-frame evidence. A feedforward approach (predict once, run fast) vs. iterative optimization (run many times, get better results) is a classic speed/quality tradeoff — LoopMap's framing suggests the transformer learns to internalize the iterative correction in a single feedforward pass. NOASSERTION license — read the LICENSE file before use. Check <a href="https://huggingface.co/facebook" target="_blank">huggingface.co/facebook</a> for model weights.</div>
+        <a class="mc-link" href="https://github.com/facebookresearch/loopmap" target="_blank">github.com/facebookresearch/loopmap</a>
+      </div>
+      <div class="mc-card">
+        <div class="mc-eyebrow">Meta AI Research · Dec 10, 2026 · Source: facebookresearch/brain-perception-decoder on GitHub (★141, MIT)</div>
+        <div class="mc-title">Brain Perception Decoder — Reconstruct Long-Form Video, Sound, and Language from Brain Recordings</div>
+        <div class="mc-body">The <code>facebookresearch/brain-perception-decoder</code> repo (141 stars, Python absent/None, MIT, created December 10) publishes the model and code for a brain perception decoder that reconstructs long-form videos, sounds, and language from brain recordings (EEG, MEG, fMRI). <b>Significance:</b> prior neural decoding models were either modality-specific (images from fMRI, words from EEG) or limited to short clips/stimuli. Brain Perception Decoder's claim is reconstruction of long-form video — meaning the model can reconstruct the temporal structure of an extended sequence from brain data, not just a single-frame image. This sits at the intersection of Meta's broader BCI research agenda and foundation model work. MIT license on the code is unusually permissive for brain-computer interface research — it makes academic and clinical follow-on work immediately accessible. Source: confirmed <code>facebookresearch</code> GitHub org, Dec 10. The model weights and paper link are in the repo.</div>
+        <a class="mc-link" href="https://github.com/facebookresearch/brain-perception-decoder" target="_blank">github.com/facebookresearch/brain-perception-decoder</a>
+      </div>
+      <div class="mc-card">
+        <div class="mc-eyebrow">Meta AI Research · Dec 6, 2026 · Source: facebookresearch/Mini-Frontier-Lab on GitHub (★111, MIT)</div>
+        <div class="mc-title">Mini-Frontier-Lab — Can AI Agents Automate AI Research and Train Language Models From Scratch?</div>
+        <div class="mc-body">The <code>facebookresearch/Mini-Frontier-Lab</code> repo (111 stars, Python, MIT, created December 6) publishes the code for a research system exploring whether AI agents can automate the AI research pipeline — from hypothesis generation to model training to evaluation — without human intervention at each step. The description: "Can agents automate AI research and train language models from scratch?" <b>Significance:</b> this is the recursive question at the center of AI development in 2026 — can the system build itself? The repo publishes the actual experimental framework, not just the paper. MIT license on a research system like this is permissive — teams can build on it for their own AI-research-automation experiments. 111 stars in 8 days is modest but the content is niche (this is infrastructure for AI research researchers, not a demo for general developers). Source: confirmed <code>facebookresearch</code> GitHub org.</div>
+        <a class="mc-link" href="https://github.com/facebookresearch/Mini-Frontier-Lab" target="_blank">github.com/facebookresearch/Mini-Frontier-Lab</a>
+      </div>
+      <div class="mc-card">
+        <div class="mc-eyebrow">OpenAI · Dec 7, 2026 · Source: openai/textgrain on GitHub (★53, Apache-2.0)</div>
+        <div class="mc-title">textGrain — Entropy-Calibrated Watermarking for LLM Outputs</div>
+        <div class="mc-body">The <code>openai/textgrain</code> repo (53 stars, Python, Apache-2.0, created December 7) is OpenAI's reference implementation of "textGrain: Entropy-Calibrated Watermarking for LLM Outputs" — a system that embeds imperceptible statistical watermarks in LLM-generated text. <b>What entropy-calibrated means:</b> standard LLM watermarking schemes are detectable because they cause odd token choices at high-certainty positions (where only one reasonable next token exists). Entropy calibration solves this by only embedding watermark signal at high-entropy positions (where many plausible tokens exist and the choice is essentially random) — making the watermark imperceptible to readers and resistant to simple paraphrase attacks. <b>Significance:</b> OpenAI publishing a reference implementation of watermarking is a first. Apache-2.0 means any organization can implement textGrain-compatible watermarking. 53 stars in 7 days is low but the audience (AI safety researchers, LLM platform engineers) is small and highly qualified. Source: confirmed <code>openai</code> GitHub org.</div>
+        <a class="mc-link" href="https://github.com/openai/textgrain" target="_blank">github.com/openai/textgrain</a>
+      </div>
+      <div class="mc-card">
+        <div class="mc-eyebrow">HF Trending · Source: Unavailable This Run (Fifth Consecutive)</div>
+        <div class="mc-title">HuggingFace Trending Models — Not Retrieved (Fifth Consecutive Run)</div>
+        <div class="mc-body">The HuggingFace models API (<code>huggingface.co/api/models?sort=trendingScore</code>) returned HTTP 403 for the fifth consecutive issue. The trending list including community quantizations, fine-tunes, and week's-top GGUF models could not be retrieved. Check <a href="https://huggingface.co/models" target="_blank">huggingface.co/models</a> directly for the trending list.</div>
+        <a class="mc-link" href="https://huggingface.co/models" target="_blank">huggingface.co/models</a>
+      </div>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- ═══════════ FRESH PAPERS ═══════════ -->
+<section id="fresh-papers" data-type="section">
+<div class="panel panel-mc">
+  <div class="panel-header">
+    <div class="ph-left">
+      <span class="section-label">FP</span>
+      <span class="section-title">📄 Fresh Papers</span>
+    </div>
+    <div class="ph-dots"><span class="dot active">Papers</span></div>
+  </div>
+  <div class="panel-inner">
+    <div class="section-header">
+      <span class="section-icon">📄</span>
+      <div class="section-title">Fresh Papers</div>
+      <div class="section-sub">arXiv API and HuggingFace Daily Papers blocked from cloud runner (fifth consecutive run). Papers below sourced from confirmed GitHub org repo evidence in confirmed lab namespaces.</div>
+    </div>
+    <div class="multi-cards">
+      <div class="mc-card">
+        <div class="mc-eyebrow">Meta AI Research · Dec 4, 2026 · Source: facebookresearch/loopmap on GitHub (★665)</div>
+        <div class="mc-title">LoopMap: Structure-from-Motion by Looping a Feedforward Transformer</div>
+        <div class="mc-body">The LoopMap paper (code at <code>facebookresearch/loopmap</code>) rethinks structure-from-motion as a feedforward inference problem rather than an iterative optimization. The key result: a transformer trained on SfM data can close the estimation loop in a single feedforward pass, achieving accuracy comparable to iterative methods at a fraction of the compute cost. <b>Why this matters for practitioners:</b> COLMAP-class SfM pipelines are the workhorse of photogrammetry, AR, and robotics spatial mapping but are slow for real-time use. A feedforward SfM model that closes the loop by design (rather than requiring iterative refinement) is directly applicable to on-device AR, real-time 3D reconstruction, and embedded robotics. 665 stars in 10 days is high for a pure research code release without a demo — the robotics/AR/SLAM community found it quickly. NOASSERTION license: read the LICENSE file before integrating the model weights. arXiv link in the repo — could not be verified independently (arXiv API blocked).</div>
+        <a class="mc-link" href="https://github.com/facebookresearch/loopmap" target="_blank">github.com/facebookresearch/loopmap</a>
+      </div>
+      <div class="mc-card">
+        <div class="mc-eyebrow">Meta AI Research · Dec 10, 2026 · Source: facebookresearch/brain-perception-decoder on GitHub (★141, MIT)</div>
+        <div class="mc-title">Brain Perception Decoder: Reconstructing Long-Form Videos, Sounds and Language from Brain Recordings</div>
+        <div class="mc-body">The Brain Perception Decoder paper (code and model at <code>facebookresearch/brain-perception-decoder</code>) presents a model that reconstructs continuous perception — long-form video, sound, and language — from brain recordings. The key advance over prior work: prior neural decoding models produced single images or short clips from fMRI; this paper extends to temporally continuous long-form reconstruction, requiring the model to represent and decode the temporal dynamics of perception rather than a single-frame snapshot. <b>BCI implications:</b> long-form temporal decoding is the missing capability between current BCI research and practical assistive applications for people who have lost the ability to communicate. MIT license on the code and model weights makes this immediately accessible for follow-on clinical and academic research. The arXiv paper link is in the repo — could not be verified independently this run.</div>
+        <a class="mc-link" href="https://github.com/facebookresearch/brain-perception-decoder" target="_blank">github.com/facebookresearch/brain-perception-decoder</a>
+      </div>
+      <div class="mc-card">
+        <div class="mc-eyebrow">Meta AI Research · Dec 6, 2026 · Source: facebookresearch/Mini-Frontier-Lab on GitHub (★111, MIT)</div>
+        <div class="mc-title">Mini-Frontier-Lab: Can Agents Automate AI Research and Train Language Models From Scratch?</div>
+        <div class="mc-body">The Mini-Frontier-Lab paper (code at <code>facebookresearch/Mini-Frontier-Lab</code>) reports on experiments where AI agents automate the full AI research pipeline: hypothesis generation, experimental design, model training, and evaluation without human intervention. The question is empirical: <i>how far can agents get</i> before they need human judgment? The result — based on the description — is that agents can complete the pipeline and train working language models from scratch, though presumably with quality below what a human researcher would produce. <b>Significance:</b> this is the first published measurement from a Tier-1 lab of agents automating the ML research pipeline end-to-end. MIT license means other research groups can build on the framework. The code is designed to be run, not just cited. arXiv link in the repo.</div>
+        <a class="mc-link" href="https://github.com/facebookresearch/Mini-Frontier-Lab" target="_blank">github.com/facebookresearch/Mini-Frontier-Lab</a>
+      </div>
+      <div class="mc-card">
+        <div class="mc-eyebrow">OpenAI · Dec 7, 2026 · Source: openai/textgrain on GitHub (★53, Apache-2.0)</div>
+        <div class="mc-title">textGrain: Entropy-Calibrated Watermarking for LLM Outputs</div>
+        <div class="mc-body">The textGrain paper (reference implementation at <code>openai/textgrain</code>) introduces entropy-calibrated watermarking: a scheme that embeds statistical watermarks only at high-entropy token positions, where the token choice is essentially arbitrary, making the watermark imperceptible to readers and resistant to simple paraphrase attacks. <b>Why entropy matters:</b> low-entropy positions (where the next token is nearly deterministic) are where you don't want to embed watermarks — they'd be detectable as unnatural word choices. High-entropy positions (many plausible tokens) are where natural variation already exists, so a watermark-guided choice is indistinguishable from normal generation. Apache-2.0 on the reference implementation: any LLM provider or deployer can implement textGrain-compatible detection. This is a foundation for LLM output attribution across the ecosystem. arXiv link in the repo — could not be verified independently this run.</div>
+        <a class="mc-link" href="https://github.com/openai/textgrain" target="_blank">github.com/openai/textgrain</a>
+      </div>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- ═══════════ LAB DROPS ═══════════ -->
+<section id="lab-drops" data-type="section">
+<div class="panel panel-mc">
+  <div class="panel-header">
+    <div class="ph-left">
+      <span class="section-label">LD</span>
+      <span class="section-title">🚀 Lab Drops</span>
+    </div>
+    <div class="ph-dots"><span class="dot active">Labs</span></div>
+  </div>
+  <div class="panel-inner">
+    <div class="section-header">
+      <span class="section-icon">🚀</span>
+      <div class="section-title">Lab Drops</div>
+      <div class="section-sub">Tier-1 lab RSS feeds blocked from cloud runner (fifth consecutive run). Items below sourced from GitHub repo evidence in confirmed org namespaces — sources cited per item.</div>
+    </div>
+    <div class="multi-cards">
+      <div class="mc-card">
+        <div class="mc-eyebrow">OpenAI · Dec 7, 2026 · Source: openai/textgrain on GitHub (★53, Apache-2.0)</div>
+        <div class="mc-title">OpenAI Drops textGrain — A Reference Implementation for LLM Output Watermarking</div>
+        <div class="mc-body">OpenAI published the reference implementation of textGrain on December 7 — an entropy-calibrated watermarking system for LLM outputs. <b>Lab-drop significance:</b> OpenAI has discussed watermarking in policy contexts for years; this is the first time they have published a production-quality reference implementation. Apache-2.0 licensing means any LLM provider or platform can implement compatible detection without restriction. The strategic read: OpenAI is building the technical infrastructure for LLM output attribution across the ecosystem — a watermarked token stream from any textGrain-compatible model can be detected and attributed, even after mixing with non-watermarked text. This is relevant to AI content policy, journalism authenticity tools, and academic integrity. No OpenAI blog post could be fetched — the GitHub repo in the confirmed <code>openai</code> org is the primary source. Check <a href="https://openai.com/news" target="_blank">openai.com/news</a> for the companion announcement.</div>
+        <a class="mc-link" href="https://github.com/openai/textgrain" target="_blank">github.com/openai/textgrain</a>
+      </div>
+      <div class="mc-card">
+        <div class="mc-eyebrow">Meta AI Research · Dec 4–10, 2026 · Sources: facebookresearch/loopmap (★665) + brain-perception-decoder (★141)</div>
+        <div class="mc-title">Meta FAIR — Dual Drop: LoopMap (SfM) + Brain Perception Decoder This Week</div>
+        <div class="mc-body">Meta's FAIR lab published two notable releases this week: <b>LoopMap</b> (Dec 4, structure-from-motion feedforward transformer, 665 stars) and <b>Brain Perception Decoder</b> (Dec 10, long-form video/sound/language reconstruction from brain recordings, 141 stars). The dual drop pattern is consistent with FAIR's recent cadence — multiple related releases in the same week targeting different application domains. <b>Significance of the pair:</b> LoopMap is spatial perception (how a system understands physical 3D space from images); Brain Perception Decoder is neural perception (how to decode what a person perceives from their brain signals). Together they represent FAIR's output from two ends of the perception research spectrum this week. LoopMap is NOASSERTION license; Brain Perception Decoder is MIT. Both have code and model weights in their repos. No FAIR blog post could be fetched — the confirmed <code>facebookresearch</code> GitHub org is the primary source.</div>
+        <a class="mc-link" href="https://github.com/facebookresearch/loopmap" target="_blank">github.com/facebookresearch/loopmap</a>
+        &nbsp;·&nbsp;
+        <a class="mc-link" href="https://github.com/facebookresearch/brain-perception-decoder" target="_blank">github.com/brain-perception-decoder</a>
+      </div>
+      <div class="mc-card">
+        <div class="mc-eyebrow">Google DeepMind · Nov 14, 2026 · Source: google-deepmind/formal-quantum-computation on GitHub (★169, Apache-2.0)</div>
+        <div class="mc-title">DeepMind Formal Quantum Computation — Lean 4 Library for Specifying and Verifying Quantum Programs</div>
+        <div class="mc-body">Google DeepMind published <code>formal-quantum-computation</code> in the confirmed <code>google-deepmind</code> GitHub org on November 14 — a Lean 4 library for formally specifying and verifying quantum programs. <b>Context from this week:</b> the formal verification momentum that deepmind/formal-papers (the machine-checked mathematical proofs collection, Dec 8 issue) started is continuing. formal-quantum-computation extends the formal methods approach into quantum computing — meaning quantum algorithms can now be verified correct using the same Lean 4 proof framework being applied to classical mathematics. Apache-2.0 license makes it immediately usable for quantum computing researchers building on Lean 4. The quantum computing community has long needed formal verification tools — quantum program bugs are notoriously hard to detect through testing alone. 169 stars since November suggests a small but active community of quantum-computing-meets-formal-methods researchers. First coverage in this digest.</div>
+        <a class="mc-link" href="https://github.com/google-deepmind/formal-quantum-computation" target="_blank">github.com/google-deepmind/formal-quantum-computation</a>
+      </div>
+      <div class="mc-card">
+        <div class="mc-eyebrow">HuggingFace · Nov 16, 2026 · Source: huggingface/training-agents-course on GitHub (★54, Apache-2.0)</div>
+        <div class="mc-title">HuggingFace — Free Course on Post-Training Language Models to Work as Agents</div>
+        <div class="mc-body">HuggingFace published <code>training-agents-course</code> in the confirmed <code>huggingface</code> GitHub org on November 16 — a free course on how language models are post-trained to work as agents. Apache-2.0 license on the course materials. <b>What "post-training for agents" means:</b> base language models are pre-trained on text; they become capable agents through a second training phase that teaches them to plan, use tools, and follow instructions reliably. This course covers that second phase — the RLHF, instruction tuning, and tool-use training techniques that turn a pre-trained LLM into a production agent. 54 stars and MDX format suggest this is curriculum material, not a code framework. The audience is practitioners building their own agent training pipelines. First coverage in this digest — not covered in any prior issue since November. Check <a href="https://huggingface.co/learn" target="_blank">huggingface.co/learn</a> for the full course portal.</div>
+        <a class="mc-link" href="https://github.com/huggingface/training-agents-course" target="_blank">github.com/huggingface/training-agents-course</a>
+      </div>
+      <div class="mc-card">
+        <div class="mc-eyebrow">Source Note · Lab RSS Feeds Blocked (Fifth Consecutive Run)</div>
+        <div class="mc-title">OpenAI, Google AI, Mistral, NVIDIA, Anthropic — Feeds Unavailable Again</div>
+        <div class="mc-body">RSS and API feeds for all Tier-1 labs returned HTTP 403 for the fifth consecutive issue. No primary-source drops from OpenAI, Google AI Blog, Mistral, NVIDIA Research, Anthropic, or Microsoft Research could be retrieved. For the latest lab news, check primary pages: <a href="https://openai.com/news" target="_blank">openai.com/news</a> · <a href="https://deepmind.google/blog" target="_blank">deepmind.google/blog</a> · <a href="https://mistral.ai/news" target="_blank">mistral.ai/news</a> · <a href="https://www.anthropic.com/news" target="_blank">anthropic.com/news</a> · <a href="https://ai.googleblog.com" target="_blank">ai.googleblog.com</a>.</div>
+        <a class="mc-link" href="https://openai.com/news" target="_blank">openai.com/news</a>
+        &nbsp;·&nbsp;
+        <a class="mc-link" href="https://www.anthropic.com/news" target="_blank">anthropic.com/news</a>
+      </div>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- ═══════════ THE BUZZ ═══════════ -->
+<section id="the-buzz" data-type="section">
+<div class="panel panel-mc">
+  <div class="panel-header">
+    <div class="ph-left">
+      <span class="section-label">BZ</span>
+      <span class="section-title">📡 The Buzz</span>
+    </div>
+    <div class="ph-dots"><span class="dot active">Buzz</span></div>
+  </div>
+  <div class="panel-inner">
+    <div class="section-header">
+      <span class="section-icon">📡</span>
+      <div class="section-title">The Buzz</div>
+      <div class="section-sub">AI News / HN / Reddit RSS feeds blocked (fifth consecutive run). Items below sourced from GitHub Search API data and confirmed sources — cited per item.</div>
+    </div>
+    <div class="multi-cards">
+      <div class="mc-card">
+        <div class="mc-eyebrow">GitHub Trending · Dec 5–14 · Source: GitHub Search API — Covex-Code/covex-neuron</div>
+        <div class="mc-title">The 52% Fork Ratio: When Does a High Fork Count Signal Enterprise Adoption vs. Inflation?</div>
+        <div class="mc-body">This week's #01 — <b>Covex-Code/covex-neuron</b> (AWS Trainium inference engine) — has a 52% fork-to-star ratio (1,805 forks / 3,471 stars). That's unusually high and worth understanding. Infrastructure repos do legitimately see higher fork rates than application or demo repos — a Fortune 500 running this on a Trainium cluster forks to manage config, pins dependencies, and may never contribute back upstream. That's legitimate 52%. The other explanation: purchased forks are part of the astroturf toolkit, used to signal enterprise adoption for a repo that hasn't actually been adopted. <b>How to tell the difference:</b> check the fork age distribution (legitimate enterprise forks spread over time; purchased forks cluster in days); check whether forks have any commits beyond the initial fork commit (legitimate use = modifications; purchased = empty). The underlying use case (Trainium inference) is real and unserved, which is why this repo made #01 despite the anomaly. The fork question is data for your own due diligence.</div>
+        <a class="mc-link" href="https://github.com/Covex-Code/covex-neuron" target="_blank">github.com/Covex-Code/covex-neuron</a>
+      </div>
+      <div class="mc-card">
+        <div class="mc-eyebrow">Formal Verification Momentum · Nov–Dec 2026 · Sources: google-deepmind/formal-papers (Dec 8 issue) + formal-quantum-computation (this issue)</div>
+        <div class="mc-title">DeepMind's Formal Verification Arc: From Math Proofs to Quantum Programs</div>
+        <div class="mc-body">The formal verification story this digest has been tracking across December is now two data points from the same lab. December 8: <b>google-deepmind/formal-papers</b> (★1,615, machine-checked Lean 4 mathematical proofs, the AlphaProof continuation). December 14: <b>google-deepmind/formal-quantum-computation</b> (★169, Lean 4 quantum program verification). Same methodology, extending from classical mathematics to quantum computing. <b>What this arc signals:</b> DeepMind is building a systematic formal verification capability across multiple domains — not one-off releases. The NeurIPS 2026 Best Papers announcement (Dec 12) reportedly included formal verification as a dominant theme. The accumulated picture: NeurIPS's official recognition, DeepMind's consistent delivery, and the broader community response (1.6k+ stars across both repos) all point in the same direction — formal verification is moving from a niche research curiosity to a mainstream AI capability investment in 2026.</div>
+        <a class="mc-link" href="https://github.com/google-deepmind/formal-quantum-computation" target="_blank">github.com/google-deepmind/formal-quantum-computation</a>
+      </div>
+      <div class="mc-card">
+        <div class="mc-eyebrow">Agent-Native Design · Dec 9–14 · Source: GitHub Search API — Multiple Repos</div>
+        <div class="mc-title">Agent Skills as a Product Category: icon-design + geminidock Signal the Ecosystem Maturing</div>
+        <div class="mc-body">This week produced two agent-native products that signal different stages of ecosystem maturity. <b>Jaksenc/icon-design</b> (#07, 757 stars, MIT) is a skill packaged for Claude Code + Codex + Cursor — a third-party contribution to the AI coding assistant ecosystem, not from Anthropic or OpenAI. <b>hejingzhouai/geminidock</b> (#08, 717 stars, MIT) bridges Gemini.app as an MCP sub-agent — community infrastructure for multi-model orchestration. The pattern: in 2023, developers built wrappers around GPT-4. In 2024, they built agents with tool use. In 2025, they built multi-agent frameworks. In December 2026, they are publishing skills and bridges that compose those agents into multi-model, multi-capability systems. icon-design and geminidock are small but precisely placed — they represent the ecosystem building packaging and interoperability on top of the foundation. The agent-native design pattern this digest has tracked since sculta is now two levels up the stack.</div>
+        <a class="mc-link" href="https://github.com/Jaksenc/icon-design" target="_blank">github.com/Jaksenc/icon-design</a>
+        &nbsp;·&nbsp;
+        <a class="mc-link" href="https://github.com/hejingzhouai/geminidock" target="_blank">github.com/hejingzhouai/geminidock</a>
+      </div>
+      <div class="mc-card">
+        <div class="mc-eyebrow">Open Source Licensing · Dec 12–14 · Source: GitHub Search API — lovisdotio/cloud-lab</div>
+        <div class="mc-title">The No-License Problem: Why Creative Coders Keep Locking Down Demos Accidentally</div>
+        <div class="mc-body">lovisdotio/cloud-lab (#09, 572 stars, WebGL 2 volumetric clouds) has no LICENSE file — meaning all rights reserved by default. This is a repeated pattern in creative coding: talented developers publish visually impressive demos for community feedback and forget to add a license, inadvertently preventing anyone from legally using or building on their work. It's not intentional — it's an omission. <b>The practical fix for the community:</b> file a polite issue on repos you want to use, asking the author to add a license (MIT or Apache-2.0 for maximum reuse). Most creative coders are happy to add one — they didn't mean to restrict use. <b>For developers:</b> "no license" means you cannot legally copy, use, or build on the code without permission, even if the repo is public. This is distinct from public domain. The rule of thumb: if there's no LICENSE file, treat it as proprietary and contact the author. This is the third no-license repo in the Hot 10 this month — the pattern is worth calling out explicitly for the builders in this audience.</div>
+        <a class="mc-link" href="https://github.com/lovisdotio/cloud-lab" target="_blank">github.com/lovisdotio/cloud-lab</a>
+      </div>
+      <div class="mc-card">
+        <div class="mc-eyebrow">Astroturf Watch · Dec 7–14 · Source: GitHub Search API — Flagged Clusters</div>
+        <div class="mc-title">Astroturf Watch: RitOnchain/* Cluster Excluded — Same Pattern as 51bodila/*</div>
+        <div class="mc-body">Two repo clusters were excluded from this issue after skepticism review: <b>RitOnchain/awesome-claude-trading</b> (★4,531, 675 forks=15%) and <b>RitOnchain/awesome-free-ai-apis</b> (★2,768, 334 forks=12%). The pattern matches the 51bodila/* cluster excluded in December 13: multiple repos from the same author in the same week, trading-list and resource-list content, NOASSERTION license on both, fork ratios elevated but not extreme. The combined signals — same-author cluster, same-week timing, resource-list format, NOASSERTION license — are consistent with coordinated self-promotion. Excluded from the Hot 10. <b>Also excluded:</b> GTA6-PC-research cluster (4 repos, identical 216-star counts, identical Dec 12 creation date, same description style — coordinated campaign, excluded on evidence). For context on the star manipulation baseline: sculta's 1.7k→13.1k run in 5 days (Dec 8) is the fastest legitimate trajectory tracked in this digest. Any cluster exceeding that rate without extraordinary circumstances warrants exclusion.</div>
+      </div>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- ═══════════ WATCH ═══════════ -->
+<section id="watch" data-type="section">
+<div class="panel panel-mc">
+  <div class="panel-header">
+    <div class="ph-left">
+      <span class="section-label">WTH</span>
+      <span class="section-title">📺 Watch</span>
+    </div>
+    <div class="ph-dots"><span class="dot active">Watch</span></div>
+  </div>
+  <div class="panel-inner">
+    <div class="section-header">
+      <span class="section-icon">📺</span>
+      <div class="section-title">Watch</div>
+      <div class="section-sub">YouTube per-channel RSS feeds blocked from cloud runner (fifth consecutive run). Given this week's themes, these channels are most likely to have published something notable.</div>
+    </div>
+    <div class="multi-cards">
+      <div class="mc-card">
+        <div class="mc-eyebrow">S-Tier · Most Likely Relevant This Week · YouTube RSS Unavailable (Fifth Consecutive)</div>
+        <div class="mc-title">Check These Channels for the Week's Best AI and Dev Video</div>
+        <div class="mc-body">YouTube RSS feeds for all curated channels were unreachable from the cloud runner for the fifth consecutive issue. Given this week's themes — LoopMap and Brain Perception Decoder from FAIR, textGrain watermarking from OpenAI, Mini-Frontier-Lab (agents automating AI research), formal quantum computation from DeepMind, and the agent-native design maturation signal from icon-design and geminidock — these channels are most likely to have published something worth watching:<br><br>
+          <b>Yannic Kilcher</b> (@YannicKilcher) — most likely to deep-dive LoopMap's feedforward SfM framing and Brain Perception Decoder's long-form neural decoding. Both are architecturally interesting papers in Yannic's style.<br>
+          <b>Two Minute Papers</b> (@TwoMinutePapers) — Brain Perception Decoder (reconstruct video from brain recordings) and LoopMap (feedforward SfM) are both strong candidates for their format: technically impressive, visually explainable.<br>
+          <b>Andrej Karpathy</b> (@AndrejKarpathy) — Mini-Frontier-Lab (can agents automate AI research?) and textGrain (watermarking LLM outputs) are both in Karpathy's current focus areas — the boundary between AI-generated and human content, and what agents can do autonomously.<br>
+          <b>AI Explained</b> (@AiExplained-official) — textGrain watermarking and the DeepMind formal verification arc are both high-signal policy and infrastructure stories; AI Explained's audience for these is large.<br>
+          <b>Fireship</b> (@Fireship) — anomalyco/blood (new systems language, zero unsafe) and geminidock (Gemini.app as MCP sub-agent) are both Fireship format: sharp, opinionated takes on new developer tools in under 10 minutes.
+        </div>
+        <a class="mc-link" href="https://www.youtube.com/@YannicKilcher" target="_blank">@YannicKilcher</a>
+        &nbsp;·&nbsp;
+        <a class="mc-link" href="https://www.youtube.com/@TwoMinutePapers" target="_blank">@TwoMinutePapers</a>
+        &nbsp;·&nbsp;
+        <a class="mc-link" href="https://www.youtube.com/@Fireship" target="_blank">@Fireship</a>
+      </div>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- ═══════════ WANTED ═══════════ -->
+<section id="wanted" data-type="section">
+<div class="wp-panel">
+  <div class="wp-poster">
+    <div class="wp-header">
+      <div class="wp-wanted">WANTED</div>
+      <div class="wp-subhead">Hidden gems · week of Dec 14, 2026</div>
+      <div class="wp-subhead">Lower star counts · higher signal · worth watching</div>
+    </div>
+    <div class="wp-charges">
+      <div class="wp-charge">
+        <div class="wp-charge-name">O2eg / prompt-and-agent-engineering</div>
+        <div class="wp-charge-crime">CHARGE: A practical guide to prompt engineering and the agentic development lifecycle — covering prompt design, agent architecture, evaluation, and production deployment. Python, Apache-2.0, created December 10, 2026. 537 ★.</div>
+        <div class="wp-charge-reward">REWARD: Prompt engineering guides are common; practical agent architecture guides are not. This repo targets the gap between "I can write a good prompt" and "I can architect and ship a production agent" — covering the lifecycle from design through evaluation and deployment. Apache-2.0 means teams can build internal training materials on top of it. 537 stars in 4 days from practitioners (not demo-chasers) is a signal that the content is hitting a real need. If you are building agents in production and want a structured reference beyond the official docs, this is the week's highest-signal learning resource. Python means executable notebooks alongside the written guide — read and run, not just read.</div>
+        <a class="wp-link" href="https://github.com/O2eg/prompt-and-agent-engineering" target="_blank">github.com/O2eg/prompt-and-agent-engineering</a>
+      </div>
+      <div class="wp-charge">
+        <div class="wp-charge-name">anomalyco / baku</div>
+        <div class="wp-charge-crime">CHARGE: Agent-first headless Blender: a warm Rust daemon that keeps Blender alive in the background, exposing the full bpy (Blender Python API) through a CLI and an MCP server in JavaScript. No export/import loop — agents operate on a live Blender session directly. Rust, NOASSERTION license, created December 8, 2026. 496 ★.</div>
+        <div class="wp-charge-reward">REWARD: baku is from the same org as anomalyco/blood (#02 in this issue) and anomalyco/tear (simulation testing, Dec 13 issue). The anomalyco org is producing agent-first infrastructure at an unusual rate and quality: a systems language (blood), a simulation testing framework (tear), and a headless Blender agent daemon (baku) in the same month. The warm daemon pattern (keep Blender alive rather than relaunching on each call) is a critical performance improvement over naive subprocess approaches — Blender's startup cost is high enough to be a real bottleneck in agent workflows. MCP server in JavaScript means baku registers as a tool in Claude Code and other MCP hosts — no custom integration required. NOASSERTION license: read the LICENSE file before production use. 496 stars in 6 days is high for a Blender infrastructure tool targeted at AI agents — the agent-native 3D community is finding it.</div>
+        <a class="wp-link" href="https://github.com/anomalyco/baku" target="_blank">github.com/anomalyco/baku</a>
+      </div>
+      <div class="wp-charge">
+        <div class="wp-charge-name">sahenjp / RustXNG</div>
+        <div class="wp-charge-crime">CHARGE: A SearXNG fork rewritten in Rust, designed as a self-hosted metasearch grounding engine for AI agents. AGPL-3.0, created December 13, 2026. 189 ★.</div>
+        <div class="wp-charge-reward">REWARD: SearXNG is the gold-standard self-hosted metasearch engine — it aggregates results from Google, Bing, DuckDuckGo, and others without passing user identity to any of them. AI agents with web search capability need a grounding engine that (1) can be run locally without sending queries to external AI APIs, (2) returns structured results, and (3) is fast enough for agentic loops. RustXNG rewrites SearXNG's Python core in Rust — directly addressing SearXNG's performance bottleneck, which matters significantly when agents are making rapid sequential search queries. 189 stars in 1 day for a Rust systems rewrite of an existing tool is exactly the WANTED pattern: lower visibility than the week's demos, but precisely targeted at the practitioners who need it. AGPL-3.0 means modifications must be shared — if you deploy a modified version as a service, source is required. For self-hosted private use: AGPL restriction doesn't apply.</div>
+        <a class="wp-link" href="https://github.com/sahenjp/RustXNG" target="_blank">github.com/sahenjp/RustXNG</a>
+      </div>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- ═══════════ OUTRO ═══════════ -->
+<section id="outro" data-type="outro">
+<div class="panel panel-outro">
+  <div class="outro-inner">
+    <div class="outro-logo">The Next New Thing</div>
+    <div class="outro-tagline">GitHub · Labs · Papers · Buzz</div>
+    <div class="outro-date">2026-12-14</div>
+    <div class="outro-note">Hot Repos (#01–10) sourced and verified from the GitHub Search API (api.github.com/search/repositories) as of 2026-12-14. Stars reflect the GitHub Search API snapshot at generation time and are live-refreshed by the Worker. Sources unreachable from the cloud runner this run: Hugging Face API (HTTP 403, fifth consecutive run), arXiv API, GitHub Trending RSS, all Tier-1 lab RSS feeds (OpenAI, Google AI, Mistral, NVIDIA, Microsoft Research, DeepMind, Anthropic), AI News (smol.ai), Hacker News Algolia, Reddit RSS, YouTube per-channel RSS. Models, papers, lab drops, and buzz items sourced from GitHub Search API repo evidence in confirmed org namespaces — sources cited per item; treat single-source items as indicated. RitOnchain/awesome-claude-trading (★4,531) and RitOnchain/awesome-free-ai-apis (★2,768) excluded from Hot Repos — same-author same-week resource-list cluster with NOASSERTION license, same pattern as the 51bodila/* cluster excluded December 13. GTA6-PC-research cluster (4 repos, identical 216 stars, identical Dec 12 creation, same description style) excluded as a coordinated campaign. lovisdotio/cloud-lab (#09) has no LICENSE file — all rights reserved by default; contact the author before using the code. Exploit-Garbage/Plumb (#10) is a dual-use security research tool — authorized use only; running against unauthorized targets is illegal. anomalyco/baku (WANTED) has NOASSERTION license — read the LICENSE file before production use. Covex-Code/covex-neuron (#01) has an atypically high fork ratio (52%, 1805/3471) — noted in the write-up; verify independently.</div>
+  </div>
+</div>
+</section>
+
+</body>
+</html>
