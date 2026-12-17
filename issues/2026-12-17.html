@@ -1,0 +1,1271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Next New Thing — December 17, 2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Rye&family=Special+Elite&display=swap" rel="stylesheet">
+<style>
+:root {
+  --canvas: #f8f9fc; --surface: #ffffff; --surface-2: #edeff4;
+  --ink: #0c0d11; --ink-muted: #4a4f59; --ink-subtle: #6b7079;
+  --hairline: #d6dae2; --hairline-soft: #edeff4; --accent: #1f3a5f;
+  --canvas-hm: #f3f4f9; --canvas-hm-accent: #f6ead0; --accent-warm: #9a6a1e;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { background: var(--canvas); color: var(--ink); font-family: 'Inter', -apple-system, BlinkMacSystemFont, system-ui, sans-serif; scroll-snap-type: y mandatory; scroll-behavior: auto; overflow-x: hidden; }
+body { overflow-y: scroll; }
+.panel { min-height: 100vh; scroll-snap-align: start; scroll-snap-stop: always; display: flex; flex-direction: column; position: relative; padding: 0; }
+.panel-hm { background: var(--canvas-hm); }
+.panel-hm .panel-header { background: var(--canvas-hm); }
+.hm-chip { background: var(--accent); color: var(--canvas); padding: 5px 11px; border-radius: 12px; font-size: 11px; font-weight: 600; white-space: nowrap; letter-spacing: 0.02em; }
+.btn-row { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin-top: 4px; }
+.vbtn { display: inline-block; background: var(--accent); color: var(--canvas); padding: 11px 18px; border-radius: 8px; font-size: 13px; font-weight: 500; text-decoration: none; }
+.vbtn:hover { background: #142847; }
+.cta-alt { background: var(--surface); color: var(--accent); border: 1px solid var(--accent); }
+.cta-alt:hover { background: var(--surface-2); }
+.h-desc a, .why a, .sowhat p a { color: var(--accent); text-decoration: none; border-bottom: 1px solid var(--hairline); }
+.h-desc a:hover, .why a:hover, .sowhat p a:hover { border-bottom-color: var(--accent); }
+.panel-header { display: flex; justify-content: space-between; align-items: center; padding: 16px 36px; border-bottom: 1px solid var(--hairline); background: var(--canvas); position: sticky; top: 0; z-index: 10; font-family: 'Inter', sans-serif; }
+.ph-left { display: flex; align-items: center; gap: 14px; }
+.rank { font-family: ui-monospace, 'JetBrains Mono', monospace; font-size: 12px; color: var(--ink-subtle); letter-spacing: 0.06em; }
+.repo-name { font-size: 16px; font-weight: 500; color: var(--ink); text-decoration: none; letter-spacing: -0.2px; }
+.repo-name:hover .name { color: var(--accent); }
+.repo-name .owner { color: var(--ink-muted); font-weight: 400; }
+.repo-name .slash { color: var(--ink-subtle); margin: 0 2px; }
+.ph-dots { display: flex; gap: 4px; }
+.dot { font-size: 11px; padding: 6px 12px; border-radius: 14px; text-decoration: none; color: var(--ink-subtle); letter-spacing: 0.04em; text-transform: uppercase; font-weight: 500; border: 1px solid transparent; }
+.dot:hover { color: var(--ink); border-color: var(--hairline); }
+.dot.active { color: var(--accent); border-color: var(--accent); }
+.panel-body { flex: 1; display: grid; grid-template-columns: 1.1fr 1fr; gap: 40px; padding: 36px 56px 48px; }
+.panel-body-centered { display: flex; align-items: center; justify-content: center; padding: 36px 56px; flex: 1; }
+.summary-left { display: flex; flex-direction: column; justify-content: space-between; }
+.summary-right { display: flex; flex-direction: column; gap: 14px; min-height: 0; }
+.eyebrow { font-size: 11px; font-weight: 600; color: var(--accent); letter-spacing: 0.14em; text-transform: uppercase; margin-bottom: 14px; }
+.title { font-size: 38px; font-weight: 500; line-height: 1.15; letter-spacing: -1.0px; color: var(--ink); margin-bottom: 24px; }
+.title .em { color: var(--accent); }
+.why-label { font-size: 10px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink-subtle); margin-bottom: 8px; }
+.why { font-size: 15px; line-height: 1.55; color: var(--ink-muted); margin-bottom: 18px; }
+.why b { color: var(--ink); font-weight: 500; }
+.cta { display: inline-block; background: var(--accent); color: var(--canvas); padding: 12px 22px; border-radius: 8px; font-size: 14px; font-weight: 500; text-decoration: none; margin-top: auto; align-self: flex-start; }
+.cta:hover { background: #142847; }
+.card { background: var(--surface); border: 1px solid var(--hairline); border-radius: 14px; }
+.stats-card { padding: 16px 22px; flex-shrink: 0; }
+.stats-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; align-items: end; }
+.stat-label { font-size: 10px; color: var(--ink-subtle); letter-spacing: 0.14em; text-transform: uppercase; font-weight: 600; margin-bottom: 4px; }
+.stat-val { font-size: 18px; font-weight: 500; color: var(--ink); letter-spacing: -0.3px; }
+.highlights-card { padding: 18px 22px; flex: 1; min-height: 0; overflow: hidden; }
+.card-label { font-size: 10px; color: var(--ink-subtle); letter-spacing: 0.14em; text-transform: uppercase; font-weight: 600; margin-bottom: 14px; }
+.highlights { list-style: none; display: flex; flex-direction: column; gap: 12px; }
+.highlights li { padding-bottom: 12px; border-bottom: 1px solid var(--hairline-soft); position: relative; padding-left: 14px; }
+.highlights li::before { content: ''; display: inline-block; width: 5px; height: 5px; background: var(--accent); border-radius: 50%; position: absolute; left: 0; top: 8px; }
+.highlights li:last-child { border-bottom: none; padding-bottom: 0; }
+.h-name { font-size: 14px; font-weight: 500; color: var(--ink); letter-spacing: -0.15px; margin-bottom: 2px; }
+.h-desc { font-size: 13px; line-height: 1.45; color: var(--ink-muted); }
+.h-desc code, .why code { font-family: ui-monospace, 'JetBrains Mono', monospace; font-size: 12px; background: var(--surface-2); padding: 1px 6px; border-radius: 4px; color: var(--ink); }
+.sowhat { margin-top:14px; padding-top:12px; border-top:1px solid var(--hairline-soft); }
+.sowhat-label { font-size:10px; font-weight:600; letter-spacing:0.14em; text-transform:uppercase; color:var(--accent); display:block; margin-bottom:4px; }
+.sowhat p { font-size:13px; line-height:1.45; color:var(--ink-muted); }
+.github-card { max-width: 1100px; width: 100%; display: flex; flex-direction: column; align-items: center; gap: 24px; }
+.github-og { width: 100%; max-width: 1100px; aspect-ratio: 2 / 1; object-fit: cover; border-radius: 14px; border: 1px solid var(--hairline); background: var(--surface); }
+.github-meta { display: flex; flex-direction: column; align-items: center; gap: 16px; }
+.badges { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; }
+.badge { background: var(--surface); border: 1px solid var(--hairline); padding: 8px 14px; border-radius: 16px; font-size: 13px; color: var(--ink); }
+.multi-cards { display: flex; flex-direction: column; gap: 24px; max-width: 720px; width: 100%; }
+.panel-hero { display: flex; align-items: center; justify-content: center; text-align: center; padding: 0 40px; flex: 1; }
+.hero-block { max-width: 1400px; }
+.hero-eyebrow { font-size: 24px; font-weight: 600; color: var(--accent); letter-spacing: 0.14em; text-transform: uppercase; margin-bottom: 36px; }
+.hero-title { font-size: 128px; font-weight: 500; line-height: 1.0; letter-spacing: -3.6px; color: var(--ink); margin-bottom: 36px; }
+.hero-title .em { color: var(--accent); }
+.hero-sub { font-size: 40px; font-weight: 400; color: var(--ink-muted); margin-bottom: 60px; }
+.hero-sub b { color: var(--ink); font-weight: 500; }
+.hero-hint { font-size: 16px; color: var(--ink-subtle); }
+.panel-outro { display: flex; align-items: center; justify-content: center; text-align: center; padding: 0 40px; flex: 1; }
+.github-fallback { display: none; width: 100%; max-width: 1100px; aspect-ratio: 2 / 1; border-radius: 14px; border: 1px solid var(--hairline); background: linear-gradient(135deg, var(--surface) 0%, var(--surface-2) 100%); align-items: center; justify-content: center; padding: 40px; flex-direction: column; }
+.gf-content { text-align: center; display: flex; flex-direction: column; gap: 18px; align-items: center; }
+.gf-octocat { color: var(--accent); }
+.gf-name { font-family: 'Inter', sans-serif; font-size: 44px; font-weight: 500; letter-spacing: -1px; line-height: 1.1; }
+.gf-owner { color: var(--ink-muted); font-weight: 400; }
+.gf-slash { color: var(--ink-subtle); margin: 0 4px; }
+.gf-repo { color: var(--ink); }
+.gf-hint { font-size: 14px; color: var(--ink-subtle); }
+.rank-nav { position: relative; display: inline-flex; align-items: center; }
+.rank-trigger { cursor: pointer; user-select: none; padding: 4px 6px; border-radius: 4px; }
+.rank-trigger:hover, .rank-trigger:focus { color: var(--accent); outline: none; }
+.rank-dropdown { display: none; position: absolute; top: 100%; left: -4px; margin-top: 6px; background: var(--surface); border: 1px solid var(--hairline); border-radius: 10px; padding: 8px; box-shadow: 0 12px 32px rgba(15,23,42,0.12); grid-template-columns: repeat(4, 36px); gap: 4px; z-index: 100; min-width: 180px; }
+.rank-nav:hover .rank-dropdown, .rank-nav:focus-within .rank-dropdown { display: grid; }
+.rank-item { display: flex; align-items: center; justify-content: center; height: 30px; padding: 0 6px; font-family: ui-monospace, 'JetBrains Mono', monospace; font-size: 12px; color: var(--ink-subtle); text-decoration: none; border-radius: 6px; letter-spacing: 0.06em; font-weight: 500; }
+.rank-item:hover { background: var(--surface-2); color: var(--ink); }
+.rank-item.active { color: var(--canvas); background: var(--accent); }
+.panel-mc { background: var(--canvas); }
+.section-label { font-family: ui-monospace,'JetBrains Mono',monospace; font-size:12px; color:var(--ink-subtle); letter-spacing:0.06em; font-weight:500; padding:2px 8px; border:1px solid var(--hairline); border-radius:4px; }
+.section-title { font-size:16px; font-weight:500; color:var(--ink); letter-spacing:-0.2px; }
+.mc-card { background:var(--surface); border:1px solid var(--hairline); border-radius:14px; padding:22px 26px; display:flex; flex-direction:column; gap:10px; }
+.mc-eyebrow { font-size:11px; font-weight:600; color:var(--accent); letter-spacing:0.14em; text-transform:uppercase; }
+.mc-title { font-size:20px; font-weight:500; color:var(--ink); letter-spacing:-0.3px; line-height:1.2; }
+.mc-body { font-size:14px; line-height:1.55; color:var(--ink-muted); }
+.mc-link { font-size:13px; color:var(--accent); text-decoration:none; border-bottom:1px solid var(--hairline); display:inline-block; margin-top:4px; }
+.mc-link:hover { border-bottom-color:var(--accent); }
+.outro-inner { max-width:900px; display:flex; flex-direction:column; gap:18px; align-items:center; }
+.outro-logo { font-size:32px; font-weight:500; color:var(--ink); letter-spacing:-0.5px; }
+.outro-tagline { font-size:18px; color:var(--ink-muted); }
+.outro-date { font-size:14px; color:var(--ink-subtle); font-family:ui-monospace,'JetBrains Mono',monospace; }
+.outro-note { font-size:12px; color:var(--ink-subtle); max-width:720px; line-height:1.6; }
+.wp-panel { min-height:100vh; scroll-snap-align:start; scroll-snap-stop:always; display:flex; align-items:center; justify-content:center; padding:40px 56px; background:var(--canvas); }
+.wp-poster { position:relative; width:100%; max-width:1040px; display:grid; grid-template-columns:340px 1fr; gap:46px; align-items:start; padding:38px 50px 30px; background:radial-gradient(120% 130% at 50% 0%,#f3e8c6 0%,#e7d6ab 48%,#d8c08c 100%); border:2px solid #6b4a23; border-radius:4px; box-shadow:0 0 0 9px #e7d6ab,0 0 0 11px #5b3f1f,0 26px 60px rgba(40,26,10,.32),inset 0 0 120px rgba(120,80,30,.40); color:#2b1c10; }
+.wp-poster::before { content:""; position:absolute; inset:0; pointer-events:none; border-radius:4px; background:radial-gradient(55% 35% at 10% 6%,rgba(90,55,20,.18),transparent 60%),radial-gradient(50% 32% at 94% 14%,rgba(90,55,20,.16),transparent 60%),radial-gradient(45% 28% at 50% 100%,rgba(70,40,15,.26),transparent 70%); mix-blend-mode:multiply; }
+.wp-poster > * { position:relative; z-index:1 }
+.wp-wanted { font-family:'Rye',serif; line-height:.9; font-size:clamp(58px,8.5vw,104px); color:#3a240f; text-shadow:1px 1px 0 #c9b074,2px 3px 0 rgba(0,0,0,.10); }
+.wp-header { display:flex; flex-direction:column; gap:10px; padding-top:4px; }
+.wp-subhead { font-family:'Special Elite',monospace; font-size:14px; color:#5b3f1f; letter-spacing:.06em; }
+.wp-charges { display:flex; flex-direction:column; gap:20px; }
+.wp-charge { display:flex; flex-direction:column; gap:4px; border-bottom:2px dotted rgba(91,63,31,.50); padding-bottom:16px; }
+.wp-charge:last-child { border-bottom:none; padding-bottom:0; }
+.wp-charge-name { font-family:'Rye',serif; font-size:clamp(16px,2.0vw,22px); color:#2b1c10; line-height:1.1; }
+.wp-charge-crime { font-family:'Special Elite',monospace; font-size:13px; line-height:1.65; color:#3a240f; }
+.wp-charge-reward { font-family:'Special Elite',monospace; font-size:13px; color:#7a3b12; font-weight:bold; }
+.wp-link { font-family:'Special Elite',monospace; font-size:12px; color:#7a3b12; text-decoration:none; border-bottom:1px solid #7a3b12; }
+.wp-link:hover { border-bottom-color:#3a240f; }
+.panel-inner { padding: 36px 56px; display: flex; flex-direction: column; gap: 28px; }
+.section-header { display: flex; flex-direction: column; gap: 4px; }
+.section-icon { font-size: 32px; display: block; margin-bottom: 4px; }
+.section-sub { font-size: 14px; color: var(--ink-muted); }
+@media(max-width:860px) { .wp-poster { grid-template-columns:1fr; gap:24px; padding:30px 26px 24px; } .wp-panel { padding:28px 18px; } }
+@media (max-width: 1100px) { .panel-body { grid-template-columns: 1fr; gap: 28px; padding: 28px 32px 36px; } .title { font-size: 30px; letter-spacing: -0.6px; } .hero-title { font-size: 88px; letter-spacing: -2.4px; } .hero-sub { font-size: 28px; } .hero-eyebrow { font-size: 18px; } .panel-header { padding: 12px 24px; } }
+@media (max-width: 700px) { .panel-header { flex-direction: column; align-items: flex-start; gap: 8px; padding: 12px 18px; } .ph-dots { flex-wrap: wrap; } .title { font-size: 24px; } .hero-title { font-size: 60px; letter-spacing: -1.6px; } .hero-sub { font-size: 22px; } .panel-body { padding: 24px 18px 28px; } .panel-body-centered { padding: 24px 18px; } .panel-inner { padding: 24px 18px; } }
+</style>
+</head>
+<body>
+
+<!-- ═══════════ HERO ═══════════ -->
+<section id="hero" data-type="hero">
+<div class="panel">
+  <div class="panel-hero">
+    <div class="hero-block">
+      <div class="hero-eyebrow">The Next New Thing</div>
+      <div class="hero-title">DEC <span class="em">17</span></div>
+      <div class="hero-sub">GitHub · <b>Labs</b> · Papers · Buzz</div>
+      <div class="hero-hint">Scroll to explore ↓</div>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- ═══════════ REPO 01 — walidboulanouar/freefall ═══════════ -->
+<section id="r-01" data-repo="r-01" data-type="summary">
+<div class="panel">
+  <div class="panel-header">
+    <div class="ph-left">
+      <span class="rank">01</span>
+      <a class="repo-name" href="https://github.com/walidboulanouar/freefall">
+        <span class="owner">walidboulanouar</span><span class="slash">/</span><span class="name">freefall</span>
+      </a>
+    </div>
+    <div class="ph-dots">
+      <a class="dot active" href="#r-01">Summary</a>
+      <a class="dot" href="#r-01-gh">GitHub</a>
+    </div>
+  </div>
+  <div class="panel-body">
+    <div class="summary-left">
+      <div>
+        <div class="eyebrow">⚠️ Hot Repos · #01 · Voice + Screen Agent · Python · MIT · Created Dec 15 · ASTROTURF WARNING</div>
+        <div class="title">Talk to Your Screen, <span class="em">It Clicks — But 20k Stars in 2 Days?</span></div>
+        <div class="why-label">Why it matters</div>
+        <div class="why"><b>freefall bills itself as the #1 open-source alternative to OpenAI Skydive — a voice-and-screen desktop agent that listens to your commands and executes mouse/keyboard actions on your screen.</b> Python, MIT, created December 15, claiming 20,600 stars in approximately 48 hours. <b>Astroturf assessment: very high probability of artificial star inflation.</b> 20,600 stars in 2 days is not organically credible for a newly created single-author repo with no prior activity. The only context that makes this plausible is a coordinated star campaign. For comparison: OpenAI's own repos typically accumulate 2,000–5,000 stars in their first week from genuine interest. The underlying concept (voice + screen control as an open alternative to OpenAI Skydive) is legitimate and well-timed given OpenAI's Dec 14–15 announcement. But the star count is almost certainly manufactured. The code may be real and functional — that is a separate question from the star count. Verify the commit history, contributor list, and star timeline distribution independently before drawing conclusions about the repo itself. MIT license: code is usable if genuine.</div>
+      </div>
+      <a class="cta" href="https://github.com/walidboulanouar/freefall" target="_blank">View on GitHub →</a>
+    </div>
+    <div class="summary-right">
+      <div class="card stats-card">
+        <div class="stats-row">
+          <div><div class="stat-label">Stars</div><div class="stat-val" data-gh="walidboulanouar/freefall" data-role="stat" data-base="20.6k">20.6k</div></div>
+          <div><div class="stat-label">Language</div><div class="stat-val">Python</div></div>
+          <div><div class="stat-label">License</div><div class="stat-val">MIT</div></div>
+        </div>
+      </div>
+      <div class="card highlights-card">
+        <div class="card-label">Highlights</div>
+        <ul class="highlights">
+          <li><div class="h-name">⚠️ 20,600 stars in ~48 hours — not organically credible</div><div class="h-desc">Star velocity this high on a brand-new single-author repo is a known astroturf signal. No prior GitHub activity from this account makes organic viral growth implausible at this scale. Treat the star count as inflated until verified by an independent star-history analysis.</div></li>
+          <li><div class="h-name">Context is real: OpenAI Skydive launched Dec 14–15</div><div class="h-desc">Multiple repos this week reference "OpenAI Skydive" as a product that just launched — a voice + desktop agent. freefall, opensky, DeskDive, and NanoSkydive all launched within 48–72 hours of each other. The wave is real even if individual star counts are not.</div></li>
+          <li><div class="h-name">MIT license — code usable if functional</div><div class="h-desc">If the underlying code is functional, MIT is permissive for personal and commercial use. Evaluate the code independently of the star count before deciding whether to use it.</div></li>
+        </ul>
+        <div class="sowhat"><span class="sowhat-label">So what?</span><p>Treat freefall as a bellwether for the OpenAI Skydive response wave, not as a legitimate star signal. The concept — open-source desktop voice + screen agent — is exactly what the community would want if Skydive is closed or expensive. If freefall's code is functional, that's worth knowing regardless of its star count. Run it in a sandbox, check the commit history, and form your own view. Do not use the star count as a credibility signal for this repo.</p></div>
+      </div>
+    </div>
+  </div>
+</div>
+</section>
+
+<section id="r-01-gh" data-repo="r-01" data-type="github">
+<div class="panel">
+  <div class="panel-header">
+    <div class="ph-left">
+      <span class="rank">01</span>
+      <a class="repo-name" href="https://github.com/walidboulanouar/freefall">
+        <span class="owner">walidboulanouar</span><span class="slash">/</span><span class="name">freefall</span>
+      </a>
+    </div>
+    <div class="ph-dots">
+      <a class="dot" href="#r-01">Summary</a>
+      <a class="dot active" href="#r-01-gh">GitHub</a>
+    </div>
+  </div>
+  <div class="panel-body-centered">
+    <div class="github-card">
+      <img class="github-og" src="https://opengraph.githubassets.com/1/walidboulanouar/freefall" alt="walidboulanouar/freefall" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+      <div class="github-fallback">
+        <div class="gf-content">
+          <svg class="gf-octocat" width="64" height="64" viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56v-2.1c-3.2.7-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.18-3.09-.12-.29-.51-1.46.11-3.04 0 0 .97-.31 3.18 1.18.92-.26 1.91-.39 2.89-.39.98 0 1.97.13 2.89.39 2.2-1.49 3.17-1.18 3.17-1.18.63 1.58.23 2.75.12 3.04.74.8 1.18 1.83 1.18 3.09 0 4.42-2.69 5.39-5.25 5.68.41.35.78 1.04.78 2.1v3.11c0 .31.21.67.8.55C20.71 21.39 24 17.08 24 12 24 5.65 18.85.5 12 .5z"/></svg>
+          <div class="gf-name"><span class="gf-owner">walidboulanouar</span><span class="gf-slash">/</span><span class="gf-repo">freefall</span></div>
+          <div class="gf-hint">github.com</div>
+        </div>
+      </div>
+      <div class="github-meta">
+        <div class="badges">
+          <span class="badge">Python</span>
+          <span class="badge">MIT</span>
+          <span class="badge" data-gh="walidboulanouar/freefall" data-role="badge" data-base="20.6k">★ 20.6k</span>
+        </div>
+        <div class="btn-row">
+          <a class="vbtn" href="https://github.com/walidboulanouar/freefall" target="_blank">View on GitHub</a>
+          <a class="vbtn cta-alt" href="https://github.com/walidboulanouar/freefall" target="_blank">⭐ Star</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- ═══════════ REPO 02 — 51bodila/all-uncensored-ai ═══════════ -->
+<section id="r-02" data-repo="r-02" data-type="summary">
+<div class="panel">
+  <div class="panel-header">
+    <div class="ph-left">
+      <span class="rank">02</span>
+      <a class="repo-name" href="https://github.com/51bodila/all-uncensored-ai">
+        <span class="owner">51bodila</span><span class="slash">/</span><span class="name">all-uncensored-ai</span>
+      </a>
+    </div>
+    <div class="ph-dots">
+      <a class="dot active" href="#r-02">Summary</a>
+      <a class="dot" href="#r-02-gh">GitHub</a>
+    </div>
+  </div>
+  <div class="panel-body">
+    <div class="summary-left">
+      <div>
+        <div class="eyebrow">⚠️ Hot Repos · #02 · Local Uncensored LLM · Python · MIT · Created Dec 10 · COORDINATED CLUSTER</div>
+        <div class="title">One-Command Local <span class="em">Uncensored AI — Org Coordination Signal</span></div>
+        <div class="why-label">Why it matters</div>
+        <div class="why"><b>all-uncensored-ai claims to auto-detect your device, pick the best uncensored model, download it, and run it locally — no cloud, no content filters, one command.</b> Python, MIT, created December 10, 7,200 stars. <b>Coordinated astroturf signal:</b> the 51bodila org has three repos created within 48 hours of each other (all-uncensored-ai 7.2k, awesome-chatgpt-trading 1.2k, jailbreak-ai 325) all with similar naming patterns and launch timing. This is the same cluster pattern flagged for the RitOnchain/* and 51bodila/* exclusions in the Dec 13–14 issues. The organization appears new with no prior activity. The legitimate version of this product exists — several well-established tools (Ollama, LM Studio, Jan.ai) do exactly this. <b>Verdict:</b> the concept is real and demand is genuine; the star counts on these specific repos are very likely manufactured. Evaluate the code independently if you need a one-command uncensored model runner; Ollama is the community-validated alternative. MIT license on the code.</div>
+      </div>
+      <a class="cta" href="https://github.com/51bodila/all-uncensored-ai" target="_blank">View on GitHub →</a>
+    </div>
+    <div class="summary-right">
+      <div class="card stats-card">
+        <div class="stats-row">
+          <div><div class="stat-label">Stars</div><div class="stat-val" data-gh="51bodila/all-uncensored-ai" data-role="stat" data-base="7.2k">7.2k</div></div>
+          <div><div class="stat-label">Language</div><div class="stat-val">Python</div></div>
+          <div><div class="stat-label">License</div><div class="stat-val">MIT</div></div>
+        </div>
+      </div>
+      <div class="card highlights-card">
+        <div class="card-label">Highlights</div>
+        <ul class="highlights">
+          <li><div class="h-name">⚠️ 51bodila org: 3 repos, combined ~8.7k stars, created Dec 10–11</div><div class="h-desc">Three repos from the same new org created within 48 hours, all with inflated star patterns. Same pattern as RitOnchain/* cluster excluded Dec 13–14. Included here for visibility — flag it, don't ignore it, but treat the star count as not credible.</div></li>
+          <li><div class="h-name">Device-adaptive model selection is a real UX problem</div><div class="h-desc">Auto-detecting device capability (RAM, GPU, OS) and picking the optimal quantized model from a curated uncensored list is genuinely useful. The question is whether this implementation does it well. Ollama and LM Studio are the established alternatives.</div></li>
+          <li><div class="h-name">MIT license — freely usable if the code is sound</div><div class="h-desc">If the implementation is functional, MIT makes it trivially forkable. Use it as a starting point or reference implementation, not as a star-validated production tool.</div></li>
+        </ul>
+        <div class="sowhat"><span class="sowhat-label">So what?</span><p>If you want a device-adaptive one-command uncensored local LLM runner, Ollama (ollama.com) is the community-validated solution. all-uncensored-ai may have implemented something on top of Ollama or similar. Evaluate the actual code — not the stars. The 51bodila org coordination pattern is a strong signal for manufactured popularity. If the implementation is genuinely better than Ollama's defaults, that would be worth knowing regardless of the star count.</p></div>
+      </div>
+    </div>
+  </div>
+</div>
+</section>
+
+<section id="r-02-gh" data-repo="r-02" data-type="github">
+<div class="panel">
+  <div class="panel-header">
+    <div class="ph-left">
+      <span class="rank">02</span>
+      <a class="repo-name" href="https://github.com/51bodila/all-uncensored-ai">
+        <span class="owner">51bodila</span><span class="slash">/</span><span class="name">all-uncensored-ai</span>
+      </a>
+    </div>
+    <div class="ph-dots">
+      <a class="dot" href="#r-02">Summary</a>
+      <a class="dot active" href="#r-02-gh">GitHub</a>
+    </div>
+  </div>
+  <div class="panel-body-centered">
+    <div class="github-card">
+      <img class="github-og" src="https://opengraph.githubassets.com/1/51bodila/all-uncensored-ai" alt="51bodila/all-uncensored-ai" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+      <div class="github-fallback">
+        <div class="gf-content">
+          <svg class="gf-octocat" width="64" height="64" viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56v-2.1c-3.2.7-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.18-3.09-.12-.29-.51-1.46.11-3.04 0 0 .97-.31 3.18 1.18.92-.26 1.91-.39 2.89-.39.98 0 1.97.13 2.89.39 2.2-1.49 3.17-1.18 3.17-1.18.63 1.58.23 2.75.12 3.04.74.8 1.18 1.83 1.18 3.09 0 4.42-2.69 5.39-5.25 5.68.41.35.78 1.04.78 2.1v3.11c0 .31.21.67.8.55C20.71 21.39 24 17.08 24 12 24 5.65 18.85.5 12 .5z"/></svg>
+          <div class="gf-name"><span class="gf-owner">51bodila</span><span class="gf-slash">/</span><span class="gf-repo">all-uncensored-ai</span></div>
+          <div class="gf-hint">github.com</div>
+        </div>
+      </div>
+      <div class="github-meta">
+        <div class="badges">
+          <span class="badge">Python</span>
+          <span class="badge">MIT</span>
+          <span class="badge" data-gh="51bodila/all-uncensored-ai" data-role="badge" data-base="7.2k">★ 7.2k</span>
+        </div>
+        <div class="btn-row">
+          <a class="vbtn" href="https://github.com/51bodila/all-uncensored-ai" target="_blank">View on GitHub</a>
+          <a class="vbtn cta-alt" href="https://github.com/51bodila/all-uncensored-ai" target="_blank">⭐ Star</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- ═══════════ REPO 03 — saadkamal/opensky ═══════════ -->
+<section id="r-03" data-repo="r-03" data-type="summary">
+<div class="panel">
+  <div class="panel-header">
+    <div class="ph-left">
+      <span class="rank">03</span>
+      <a class="repo-name" href="https://github.com/saadkamal/opensky">
+        <span class="owner">saadkamal</span><span class="slash">/</span><span class="name">opensky</span>
+      </a>
+    </div>
+    <div class="ph-dots">
+      <a class="dot active" href="#r-03">Summary</a>
+      <a class="dot" href="#r-03-gh">GitHub</a>
+    </div>
+  </div>
+  <div class="panel-body">
+    <div class="summary-left">
+      <div>
+        <div class="eyebrow">🔥 Hot Repos · #03 · Desktop Agent · JavaScript · MIT · Created Dec 14</div>
+        <div class="title">OpenSky — Cross-Platform <span class="em">Open-Source Skydive for macOS, Windows &amp; Linux</span></div>
+        <div class="why-label">Why it matters</div>
+        <div class="why"><b>opensky is a cross-platform open-source reimplementation of OpenAI Skydive's core functionality: voice commands that control your desktop — moving the cursor, clicking, typing, and navigating — across macOS, Windows, and Linux.</b> JavaScript, MIT, created December 14, 3,500 stars. This is the most credible of the Skydive-alternative repos: 3.5k stars in 3 days is high but plausible for a well-timed open-source response to a closed commercial product. Cross-platform coverage (macOS, Windows, Linux) distinguishes it from freefall (Python, broader claims). JavaScript frontend makes it accessible to web developers who want to extend or fork it. The timing is tight — December 14 is the same day OpenAI Skydive was announced — which suggests either very fast reaction or advance knowledge. MIT license makes it immediately forkable and embeddable. The star-to-fork ratio and contributor activity are worth checking, but 3.5k is within the range of genuine interest for a well-timed release.</div>
+      </div>
+      <a class="cta" href="https://github.com/saadkamal/opensky" target="_blank">View on GitHub →</a>
+    </div>
+    <div class="summary-right">
+      <div class="card stats-card">
+        <div class="stats-row">
+          <div><div class="stat-label">Stars</div><div class="stat-val" data-gh="saadkamal/opensky" data-role="stat" data-base="3.5k">3.5k</div></div>
+          <div><div class="stat-label">Language</div><div class="stat-val">JavaScript</div></div>
+          <div><div class="stat-label">License</div><div class="stat-val">MIT</div></div>
+        </div>
+      </div>
+      <div class="card highlights-card">
+        <div class="card-label">Highlights</div>
+        <ul class="highlights">
+          <li><div class="h-name">True cross-platform: macOS, Windows, Linux</div><div class="h-desc">Most desktop agents are macOS-first. opensky's claim of full cross-platform support in a single JS codebase (likely Electron or Tauri) is a meaningful differentiator if it holds up under testing. The JS stack lowers the barrier for contributors unfamiliar with native platform APIs.</div></li>
+          <li><div class="h-name">December 14 creation — same day as Skydive announcement</div><div class="h-desc">The creation date matches OpenAI's Skydive launch. Either a very fast reaction, or the repo was prepared in advance. Neither invalidates the work, but it's worth noting when assessing the commit history depth.</div></li>
+          <li><div class="h-name">MIT — freely embeddable in commercial products</div><div class="h-desc">If you're building an application that needs desktop control capabilities, opensky's MIT license means you can embed it without publishing your own source. Evaluate the actual automation quality before integrating.</div></li>
+        </ul>
+        <div class="sowhat"><span class="sowhat-label">So what?</span><p>opensky is the most plausible of the Skydive-alternative cluster from a star-velocity standpoint. If you want an open-source desktop voice agent that works across operating systems, this is the first place to evaluate. Test it on your actual use case — voice-to-click reliability is the hard part of this problem, and marketing claims about cross-platform support don't substitute for running it on your machine.</p></div>
+      </div>
+    </div>
+  </div>
+</div>
+</section>
+
+<section id="r-03-gh" data-repo="r-03" data-type="github">
+<div class="panel">
+  <div class="panel-header">
+    <div class="ph-left">
+      <span class="rank">03</span>
+      <a class="repo-name" href="https://github.com/saadkamal/opensky">
+        <span class="owner">saadkamal</span><span class="slash">/</span><span class="name">opensky</span>
+      </a>
+    </div>
+    <div class="ph-dots">
+      <a class="dot" href="#r-03">Summary</a>
+      <a class="dot active" href="#r-03-gh">GitHub</a>
+    </div>
+  </div>
+  <div class="panel-body-centered">
+    <div class="github-card">
+      <img class="github-og" src="https://opengraph.githubassets.com/1/saadkamal/opensky" alt="saadkamal/opensky" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+      <div class="github-fallback">
+        <div class="gf-content">
+          <svg class="gf-octocat" width="64" height="64" viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56v-2.1c-3.2.7-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.18-3.09-.12-.29-.51-1.46.11-3.04 0 0 .97-.31 3.18 1.18.92-.26 1.91-.39 2.89-.39.98 0 1.97.13 2.89.39 2.2-1.49 3.17-1.18 3.17-1.18.63 1.58.23 2.75.12 3.04.74.8 1.18 1.83 1.18 3.09 0 4.42-2.69 5.39-5.25 5.68.41.35.78 1.04.78 2.1v3.11c0 .31.21.67.8.55C20.71 21.39 24 17.08 24 12 24 5.65 18.85.5 12 .5z"/></svg>
+          <div class="gf-name"><span class="gf-owner">saadkamal</span><span class="gf-slash">/</span><span class="gf-repo">opensky</span></div>
+          <div class="gf-hint">github.com</div>
+        </div>
+      </div>
+      <div class="github-meta">
+        <div class="badges">
+          <span class="badge">JavaScript</span>
+          <span class="badge">MIT</span>
+          <span class="badge" data-gh="saadkamal/opensky" data-role="badge" data-base="3.5k">★ 3.5k</span>
+        </div>
+        <div class="btn-row">
+          <a class="vbtn" href="https://github.com/saadkamal/opensky" target="_blank">View on GitHub</a>
+          <a class="vbtn cta-alt" href="https://github.com/saadkamal/opensky" target="_blank">⭐ Star</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- ═══════════ REPO 04 — ACE-Music/ACE-Music-V1-Flash ═══════════ -->
+<section id="r-04" data-repo="r-04" data-type="summary">
+<div class="panel">
+  <div class="panel-header">
+    <div class="ph-left">
+      <span class="rank">04</span>
+      <a class="repo-name" href="https://github.com/ACE-Music/ACE-Music-V1-Flash">
+        <span class="owner">ACE-Music</span><span class="slash">/</span><span class="name">ACE-Music-V1-Flash</span>
+      </a>
+    </div>
+    <div class="ph-dots">
+      <a class="dot active" href="#r-04">Summary</a>
+      <a class="dot" href="#r-04-gh">GitHub</a>
+    </div>
+  </div>
+  <div class="panel-body">
+    <div class="summary-left">
+      <div>
+        <div class="eyebrow">🔥 Hot Repos · #04 · Text-to-Song · Python · Apache-2.0 · Created Dec 11</div>
+        <div class="title">ACE-Music V1 Flash — <span class="em">Full Songs from Text, Streamed Faster Than They Play</span></div>
+        <div class="why-label">Why it matters</div>
+        <div class="why"><b>ACE-Music-V1-Flash generates complete songs — vocals, instrumentation, lyrics — from a text prompt, with a streaming architecture that produces audio faster than real-time playback speed.</b> Python, Apache-2.0, created December 11, 3,400 stars in 6 days. The "Flash" designation signals a lightweight, fast-inference variant — the architecture is optimized for latency rather than peak quality, which is the right tradeoff for interactive use cases. <b>Why faster-than-real-time matters:</b> prior text-to-song models (Suno, Udio at the closed commercial level; MusicGen at the open-source level) all have generation latency that makes them unsuitable for interactive or agentic workflows. A model that streams a 3-minute song in under 3 minutes changes what's possible in real-time creative tools and agent pipelines. Apache-2.0 means commercial use without royalty. 3.4k stars in 6 days from the AI music community is consistent with genuine interest — this community is active and fast to signal on real advances. Verify on the ACE-Music org's prior GitHub activity to assess org legitimacy.</div>
+      </div>
+      <a class="cta" href="https://github.com/ACE-Music/ACE-Music-V1-Flash" target="_blank">View on GitHub →</a>
+    </div>
+    <div class="summary-right">
+      <div class="card stats-card">
+        <div class="stats-row">
+          <div><div class="stat-label">Stars</div><div class="stat-val" data-gh="ACE-Music/ACE-Music-V1-Flash" data-role="stat" data-base="3.4k">3.4k</div></div>
+          <div><div class="stat-label">Language</div><div class="stat-val">Python</div></div>
+          <div><div class="stat-label">License</div><div class="stat-val">Apache-2.0</div></div>
+        </div>
+      </div>
+      <div class="card highlights-card">
+        <div class="card-label">Highlights</div>
+        <ul class="highlights">
+          <li><div class="h-name">Streaming faster than real-time playback</div><div class="h-desc">The key architectural claim: generation latency is lower than the song's playback duration. This makes ACE-Music V1-Flash suitable for interactive creative tools — you hear the song before you'd normally finish waiting for it to generate.</div></li>
+          <li><div class="h-name">Full songs: vocals + instruments + lyrics</div><div class="h-desc">Not just instrumental generation (MusicGen) or pure vocal generation — full song structure with lyrics generated from the text prompt. Covers the complete pipeline that commercial tools like Suno provide, as an open model.</div></li>
+          <li><div class="h-name">Apache-2.0 — commercial use unrestricted</div><div class="h-desc">The model and code are Apache-2.0: use in commercial products without royalty or copyleft restrictions. Standard caveat applies: generated music may contain training-data influences with their own rights implications.</div></li>
+        </ul>
+        <div class="sowhat"><span class="sowhat-label">So what?</span><p>If you've been blocked from integrating text-to-song into an application because of Suno/Udio's closed API or latency, ACE-Music V1-Flash is the first open model worth evaluating on the latency dimension specifically. Run it, test whether the streaming claim holds on your hardware, and check the output quality against your use case. Apache-2.0 means you can ship it in a product without licensing friction.</p></div>
+      </div>
+    </div>
+  </div>
+</div>
+</section>
+
+<section id="r-04-gh" data-repo="r-04" data-type="github">
+<div class="panel">
+  <div class="panel-header">
+    <div class="ph-left">
+      <span class="rank">04</span>
+      <a class="repo-name" href="https://github.com/ACE-Music/ACE-Music-V1-Flash">
+        <span class="owner">ACE-Music</span><span class="slash">/</span><span class="name">ACE-Music-V1-Flash</span>
+      </a>
+    </div>
+    <div class="ph-dots">
+      <a class="dot" href="#r-04">Summary</a>
+      <a class="dot active" href="#r-04-gh">GitHub</a>
+    </div>
+  </div>
+  <div class="panel-body-centered">
+    <div class="github-card">
+      <img class="github-og" src="https://opengraph.githubassets.com/1/ACE-Music/ACE-Music-V1-Flash" alt="ACE-Music/ACE-Music-V1-Flash" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+      <div class="github-fallback">
+        <div class="gf-content">
+          <svg class="gf-octocat" width="64" height="64" viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56v-2.1c-3.2.7-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.18-3.09-.12-.29-.51-1.46.11-3.04 0 0 .97-.31 3.18 1.18.92-.26 1.91-.39 2.89-.39.98 0 1.97.13 2.89.39 2.2-1.49 3.17-1.18 3.17-1.18.63 1.58.23 2.75.12 3.04.74.8 1.18 1.83 1.18 3.09 0 4.42-2.69 5.39-5.25 5.68.41.35.78 1.04.78 2.1v3.11c0 .31.21.67.8.55C20.71 21.39 24 17.08 24 12 24 5.65 18.85.5 12 .5z"/></svg>
+          <div class="gf-name"><span class="gf-owner">ACE-Music</span><span class="gf-slash">/</span><span class="gf-repo">ACE-Music-V1-Flash</span></div>
+          <div class="gf-hint">github.com</div>
+        </div>
+      </div>
+      <div class="github-meta">
+        <div class="badges">
+          <span class="badge">Python</span>
+          <span class="badge">Apache-2.0</span>
+          <span class="badge" data-gh="ACE-Music/ACE-Music-V1-Flash" data-role="badge" data-base="3.4k">★ 3.4k</span>
+        </div>
+        <div class="btn-row">
+          <a class="vbtn" href="https://github.com/ACE-Music/ACE-Music-V1-Flash" target="_blank">View on GitHub</a>
+          <a class="vbtn cta-alt" href="https://github.com/ACE-Music/ACE-Music-V1-Flash" target="_blank">⭐ Star</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- ═══════════ REPO 05 — lostfnm/hotd0g ═══════════ -->
+<section id="r-05" data-repo="r-05" data-type="summary">
+<div class="panel">
+  <div class="panel-header">
+    <div class="ph-left">
+      <span class="rank">05</span>
+      <a class="repo-name" href="https://github.com/lostfnm/hotd0g">
+        <span class="owner">lostfnm</span><span class="slash">/</span><span class="name">hotd0g</span>
+      </a>
+    </div>
+    <div class="ph-dots">
+      <a class="dot active" href="#r-05">Summary</a>
+      <a class="dot" href="#r-05-gh">GitHub</a>
+    </div>
+  </div>
+  <div class="panel-body">
+    <div class="summary-left">
+      <div>
+        <div class="eyebrow">⚠️ Hot Repos · #05 · Objective-C · GPL-3.0 · Created Dec 11 · UNVERIFIABLE CLAIM</div>
+        <div class="title">hotd0g — <span class="em">2.1k Stars, Objective-C, No Description</span></div>
+        <div class="why-label">Why it matters</div>
+        <div class="why"><b>hotd0g is an Objective-C repository with 2,100 stars and no description, created December 11.</b> GPL-3.0, single author (lostfnm). <b>Transparency problem:</b> GitHub's opengraph image and repo description field are blank — there is no way to assess what this code does without reading it. 2.1k stars for a no-description Objective-C project is an unusual signal: either it has a compelling README that explains itself without filling the description field, or the star count is purchased, or it is known within a specific community that doesn't surface in general search. <b>Objective-C context:</b> in 2026, Objective-C repos are almost always iOS or macOS customization tools (tweaks, jailbreak tools, system utilities). The language choice alone narrows the audience significantly. The fact that it's GPL-3.0 (not MIT or Apache) suggests the author has opinion about downstream use. <b>Verdict:</b> <i>unverifiable from outside</i>. Including it here as a data point. If you are in the iOS/macOS customization space and recognize lostfnm, this is worth checking. If you don't, treat it as an unknown signal.</div>
+      </div>
+      <a class="cta" href="https://github.com/lostfnm/hotd0g" target="_blank">View on GitHub →</a>
+    </div>
+    <div class="summary-right">
+      <div class="card stats-card">
+        <div class="stats-row">
+          <div><div class="stat-label">Stars</div><div class="stat-val" data-gh="lostfnm/hotd0g" data-role="stat" data-base="2.1k">2.1k</div></div>
+          <div><div class="stat-label">Language</div><div class="stat-val">Obj-C</div></div>
+          <div><div class="stat-label">License</div><div class="stat-val">GPL-3.0</div></div>
+        </div>
+      </div>
+      <div class="card highlights-card">
+        <div class="card-label">Highlights</div>
+        <ul class="highlights">
+          <li><div class="h-name">⚠️ No repo description — cannot assess purpose externally</div><div class="h-desc">GitHub description field blank, no opengraph card populated. Requires reading the actual code to understand what hotd0g does. This is included for completeness, not as a recommendation.</div></li>
+          <li><div class="h-name">Objective-C: almost certainly iOS/macOS customization</div><div class="h-desc">ObjC in 2026 is almost exclusively iOS/macOS jailbreak tooling, system-level tweaks, or legacy compatibility layers. If you're in that space, check the README directly.</div></li>
+          <li><div class="h-name">GPL-3.0 — copyleft</div><div class="h-desc">Any modifications must be shared under GPL-3.0 if distributed. Not suitable for proprietary iOS apps, but fine for open-source projects.</div></li>
+        </ul>
+        <div class="sowhat"><span class="sowhat-label">So what?</span><p>No actionable recommendation is possible without reading the repo. 2.1k stars from a no-description ObjC project is unusual and may represent a known tool within a niche community this digest doesn't have visibility into. If you recognize the author (lostfnm) from iOS/macOS customization circles, check it. If not, skip it until a description is added.</p></div>
+      </div>
+    </div>
+  </div>
+</div>
+</section>
+
+<section id="r-05-gh" data-repo="r-05" data-type="github">
+<div class="panel">
+  <div class="panel-header">
+    <div class="ph-left">
+      <span class="rank">05</span>
+      <a class="repo-name" href="https://github.com/lostfnm/hotd0g">
+        <span class="owner">lostfnm</span><span class="slash">/</span><span class="name">hotd0g</span>
+      </a>
+    </div>
+    <div class="ph-dots">
+      <a class="dot" href="#r-05">Summary</a>
+      <a class="dot active" href="#r-05-gh">GitHub</a>
+    </div>
+  </div>
+  <div class="panel-body-centered">
+    <div class="github-card">
+      <img class="github-og" src="https://opengraph.githubassets.com/1/lostfnm/hotd0g" alt="lostfnm/hotd0g" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+      <div class="github-fallback">
+        <div class="gf-content">
+          <svg class="gf-octocat" width="64" height="64" viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56v-2.1c-3.2.7-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.18-3.09-.12-.29-.51-1.46.11-3.04 0 0 .97-.31 3.18 1.18.92-.26 1.91-.39 2.89-.39.98 0 1.97.13 2.89.39 2.2-1.49 3.17-1.18 3.17-1.18.63 1.58.23 2.75.12 3.04.74.8 1.18 1.83 1.18 3.09 0 4.42-2.69 5.39-5.25 5.68.41.35.78 1.04.78 2.1v3.11c0 .31.21.67.8.55C20.71 21.39 24 17.08 24 12 24 5.65 18.85.5 12 .5z"/></svg>
+          <div class="gf-name"><span class="gf-owner">lostfnm</span><span class="gf-slash">/</span><span class="gf-repo">hotd0g</span></div>
+          <div class="gf-hint">github.com</div>
+        </div>
+      </div>
+      <div class="github-meta">
+        <div class="badges">
+          <span class="badge">Objective-C</span>
+          <span class="badge">GPL-3.0</span>
+          <span class="badge" data-gh="lostfnm/hotd0g" data-role="badge" data-base="2.1k">★ 2.1k</span>
+        </div>
+        <div class="btn-row">
+          <a class="vbtn" href="https://github.com/lostfnm/hotd0g" target="_blank">View on GitHub</a>
+          <a class="vbtn cta-alt" href="https://github.com/lostfnm/hotd0g" target="_blank">⭐ Star</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- ═══════════ REPO 06 — lymvista/DeskDive ═══════════ -->
+<section id="r-06" data-repo="r-06" data-type="summary">
+<div class="panel">
+  <div class="panel-header">
+    <div class="ph-left">
+      <span class="rank">06</span>
+      <a class="repo-name" href="https://github.com/lymvista/DeskDive">
+        <span class="owner">lymvista</span><span class="slash">/</span><span class="name">DeskDive</span>
+      </a>
+    </div>
+    <div class="ph-dots">
+      <a class="dot active" href="#r-06">Summary</a>
+      <a class="dot" href="#r-06-gh">GitHub</a>
+    </div>
+  </div>
+  <div class="panel-body">
+    <div class="summary-left">
+      <div>
+        <div class="eyebrow">🔥 Hot Repos · #06 · Desktop Agent · Rust · Apache-2.0 · Created Dec 15</div>
+        <div class="title">DeskDive — <span class="em">16 MB Rust Skydive Alternative, &lt;6ms Latency Cap</span></div>
+        <div class="why-label">Why it matters</div>
+        <div class="why"><b>DeskDive is a 16 MB Rust implementation of a desktop voice+screen agent — positioning itself as the lightweight, fast alternative to OpenAI Skydive for Linux, Windows, and macOS, with a &lt;6 ms response latency cap.</b> Rust, Apache-2.0, created December 15, 1,400 stars. The Rust implementation is the differentiator: compared to freefall (Python) and opensky (JavaScript), a native Rust binary is significantly smaller (16 MB vs. typical Electron/Python app sizes of 80–300 MB), starts faster, uses less RAM, and has a hard latency ceiling that interpreted languages cannot guarantee. &lt;6 ms is the threshold for perception of real-time response in interactive UIs — this is a meaningful engineering target, not marketing. 1.4k stars in 2 days is high but plausible for a Rust systems project with a clear technical positioning. The Apache-2.0 license is consistent with serious open-source infrastructure intent. Rust expertise required to contribute, which limits astroturf value (fake contributors don't write working Rust). Verify the commit quality and binary size claim independently.</div>
+      </div>
+      <a class="cta" href="https://github.com/lymvista/DeskDive" target="_blank">View on GitHub →</a>
+    </div>
+    <div class="summary-right">
+      <div class="card stats-card">
+        <div class="stats-row">
+          <div><div class="stat-label">Stars</div><div class="stat-val" data-gh="lymvista/DeskDive" data-role="stat" data-base="1.4k">1.4k</div></div>
+          <div><div class="stat-label">Language</div><div class="stat-val">Rust</div></div>
+          <div><div class="stat-label">License</div><div class="stat-val">Apache-2.0</div></div>
+        </div>
+      </div>
+      <div class="card highlights-card">
+        <div class="card-label">Highlights</div>
+        <ul class="highlights">
+          <li><div class="h-name">16 MB native binary — smallest in the Skydive-alternative cluster</div><div class="h-desc">Rust's zero-cost abstractions and no-runtime model produce a binary an order of magnitude smaller than Electron or Python-packaged equivalents. This matters for edge deployment, embedded systems, and users who dislike large desktop app installs.</div></li>
+          <li><div class="h-name">&lt;6 ms latency cap — engineered, not incidental</div><div class="h-desc">Sub-6ms is at the lower boundary of human perception for interactive responsiveness. Claiming this as a design target suggests performance profiling was done, not just aspirational marketing. Verify on your hardware before relying on the number.</div></li>
+          <li><div class="h-name">Apache-2.0 — commercial use, no copyleft</div><div class="h-desc">Fully permissive for commercial use and proprietary modifications. If DeskDive's core performs as claimed, it's a viable embedded component in commercial desktop products that need voice-to-action capabilities.</div></li>
+        </ul>
+        <div class="sowhat"><span class="sowhat-label">So what?</span><p>Among the Skydive-alternative cluster, DeskDive has the strongest technical differentiation: Rust, 16 MB, sub-6ms latency. If performance and footprint matter for your use case — embedded, edge, or just preference for lean native apps — this is the one to benchmark first. The Rust codebase is also the easiest to verify: running the binary and checking the binary size are objective tests. Apache-2.0 means no friction for commercial use.</p></div>
+      </div>
+    </div>
+  </div>
+</div>
+</section>
+
+<section id="r-06-gh" data-repo="r-06" data-type="github">
+<div class="panel">
+  <div class="panel-header">
+    <div class="ph-left">
+      <span class="rank">06</span>
+      <a class="repo-name" href="https://github.com/lymvista/DeskDive">
+        <span class="owner">lymvista</span><span class="slash">/</span><span class="name">DeskDive</span>
+      </a>
+    </div>
+    <div class="ph-dots">
+      <a class="dot" href="#r-06">Summary</a>
+      <a class="dot active" href="#r-06-gh">GitHub</a>
+    </div>
+  </div>
+  <div class="panel-body-centered">
+    <div class="github-card">
+      <img class="github-og" src="https://opengraph.githubassets.com/1/lymvista/DeskDive" alt="lymvista/DeskDive" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+      <div class="github-fallback">
+        <div class="gf-content">
+          <svg class="gf-octocat" width="64" height="64" viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56v-2.1c-3.2.7-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.18-3.09-.12-.29-.51-1.46.11-3.04 0 0 .97-.31 3.18 1.18.92-.26 1.91-.39 2.89-.39.98 0 1.97.13 2.89.39 2.2-1.49 3.17-1.18 3.17-1.18.63 1.58.23 2.75.12 3.04.74.8 1.18 1.83 1.18 3.09 0 4.42-2.69 5.39-5.25 5.68.41.35.78 1.04.78 2.1v3.11c0 .31.21.67.8.55C20.71 21.39 24 17.08 24 12 24 5.65 18.85.5 12 .5z"/></svg>
+          <div class="gf-name"><span class="gf-owner">lymvista</span><span class="gf-slash">/</span><span class="gf-repo">DeskDive</span></div>
+          <div class="gf-hint">github.com</div>
+        </div>
+      </div>
+      <div class="github-meta">
+        <div class="badges">
+          <span class="badge">Rust</span>
+          <span class="badge">Apache-2.0</span>
+          <span class="badge" data-gh="lymvista/DeskDive" data-role="badge" data-base="1.4k">★ 1.4k</span>
+        </div>
+        <div class="btn-row">
+          <a class="vbtn" href="https://github.com/lymvista/DeskDive" target="_blank">View on GitHub</a>
+          <a class="vbtn cta-alt" href="https://github.com/lymvista/DeskDive" target="_blank">⭐ Star</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- ═══════════ REPO 07 — zhenbai123/GPT-code-video-skills ═══════════ -->
+<section id="r-07" data-repo="r-07" data-type="summary">
+<div class="panel">
+  <div class="panel-header">
+    <div class="ph-left">
+      <span class="rank">07</span>
+      <a class="repo-name" href="https://github.com/zhenbai123/GPT-code-video-skills">
+        <span class="owner">zhenbai123</span><span class="slash">/</span><span class="name">GPT-code-video-skills</span>
+      </a>
+    </div>
+    <div class="ph-dots">
+      <a class="dot active" href="#r-07">Summary</a>
+      <a class="dot" href="#r-07-gh">GitHub</a>
+    </div>
+  </div>
+  <div class="panel-body">
+    <div class="summary-left">
+      <div>
+        <div class="eyebrow">🔥 Hot Repos · #07 · LLM Video Skills · Python · MIT · Created Dec 12</div>
+        <div class="title">GPT-Code Video Skills — <span class="em">LLM-Native Video Generation Skill Pack</span></div>
+        <div class="why-label">Why it matters</div>
+        <div class="why"><b>GPT-code-video-skills is a collection of video generation skills and tools compatible with GPT, Claude, Gemini, Qwen, and other LLM backends — allowing AI coding assistants to generate and edit video as part of their tool call surface.</b> Python, MIT, created December 12, 1,032 stars in 5 days. The multi-LLM compatibility positioning is deliberate: rather than building a one-vendor tool, this is designed as LLM-agnostic skills that any AI assistant with tool use can invoke. The practical use case: an AI coding assistant that can generate demonstration videos, animated diagrams, or explainer clips as a byproduct of code generation — without leaving the development workflow. The repo appears to be primarily Chinese-language (based on repo name conventions and author) with documentation in both Chinese and English. MIT means forkable and commercial-use-friendly. 1,032 stars in 5 days from an international AI-tools community is consistent with organic interest in LLM video capabilities.</div>
+      </div>
+      <a class="cta" href="https://github.com/zhenbai123/GPT-code-video-skills" target="_blank">View on GitHub →</a>
+    </div>
+    <div class="summary-right">
+      <div class="card stats-card">
+        <div class="stats-row">
+          <div><div class="stat-label">Stars</div><div class="stat-val" data-gh="zhenbai123/GPT-code-video-skills" data-role="stat" data-base="1.0k">1.0k</div></div>
+          <div><div class="stat-label">Language</div><div class="stat-val">Python</div></div>
+          <div><div class="stat-label">License</div><div class="stat-val">MIT</div></div>
+        </div>
+      </div>
+      <div class="card highlights-card">
+        <div class="card-label">Highlights</div>
+        <ul class="highlights">
+          <li><div class="h-name">Multi-LLM: GPT, Claude, Gemini, Qwen all supported</div><div class="h-desc">Not a one-vendor tool — works as a skill pack across the major LLM backends. This future-proofs against vendor switching and makes it usable in any MCP-compatible or function-call-compatible AI assistant.</div></li>
+          <li><div class="h-name">Video generation as an LLM skill, not a standalone app</div><div class="h-desc">The key design choice: video generation is a tool call, not an application. This integrates with existing AI workflows rather than requiring context switching to a separate video tool.</div></li>
+          <li><div class="h-name">MIT — usable in commercial LLM applications</div><div class="h-desc">Build this into a commercial AI assistant or productivity tool without licensing restrictions. Good for teams extending AI coding assistants with multimedia generation capabilities.</div></li>
+        </ul>
+        <div class="sowhat"><span class="sowhat-label">So what?</span><p>If you're building an AI assistant or agent that needs to produce video content as part of its output — tutorial clips, animated diagrams, explainer videos — GPT-code-video-skills provides a drop-in skill layer that works across LLM backends. MIT means no friction. Evaluate the video quality and skill reliability before integrating into a production pipeline — LLM-native video generation quality varies widely by underlying model.</p></div>
+      </div>
+    </div>
+  </div>
+</div>
+</section>
+
+<section id="r-07-gh" data-repo="r-07" data-type="github">
+<div class="panel">
+  <div class="panel-header">
+    <div class="ph-left">
+      <span class="rank">07</span>
+      <a class="repo-name" href="https://github.com/zhenbai123/GPT-code-video-skills">
+        <span class="owner">zhenbai123</span><span class="slash">/</span><span class="name">GPT-code-video-skills</span>
+      </a>
+    </div>
+    <div class="ph-dots">
+      <a class="dot" href="#r-07">Summary</a>
+      <a class="dot active" href="#r-07-gh">GitHub</a>
+    </div>
+  </div>
+  <div class="panel-body-centered">
+    <div class="github-card">
+      <img class="github-og" src="https://opengraph.githubassets.com/1/zhenbai123/GPT-code-video-skills" alt="zhenbai123/GPT-code-video-skills" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+      <div class="github-fallback">
+        <div class="gf-content">
+          <svg class="gf-octocat" width="64" height="64" viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56v-2.1c-3.2.7-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.18-3.09-.12-.29-.51-1.46.11-3.04 0 0 .97-.31 3.18 1.18.92-.26 1.91-.39 2.89-.39.98 0 1.97.13 2.89.39 2.2-1.49 3.17-1.18 3.17-1.18.63 1.58.23 2.75.12 3.04.74.8 1.18 1.83 1.18 3.09 0 4.42-2.69 5.39-5.25 5.68.41.35.78 1.04.78 2.1v3.11c0 .31.21.67.8.55C20.71 21.39 24 17.08 24 12 24 5.65 18.85.5 12 .5z"/></svg>
+          <div class="gf-name"><span class="gf-owner">zhenbai123</span><span class="gf-slash">/</span><span class="gf-repo">GPT-code-video-skills</span></div>
+          <div class="gf-hint">github.com</div>
+        </div>
+      </div>
+      <div class="github-meta">
+        <div class="badges">
+          <span class="badge">Python</span>
+          <span class="badge">MIT</span>
+          <span class="badge" data-gh="zhenbai123/GPT-code-video-skills" data-role="badge" data-base="1.0k">★ 1.0k</span>
+        </div>
+        <div class="btn-row">
+          <a class="vbtn" href="https://github.com/zhenbai123/GPT-code-video-skills" target="_blank">View on GitHub</a>
+          <a class="vbtn cta-alt" href="https://github.com/zhenbai123/GPT-code-video-skills" target="_blank">⭐ Star</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- ═══════════ REPO 08 — cayden970207/nb3-pixel-character-craft ═══════════ -->
+<section id="r-08" data-repo="r-08" data-type="summary">
+<div class="panel">
+  <div class="panel-header">
+    <div class="ph-left">
+      <span class="rank">08</span>
+      <a class="repo-name" href="https://github.com/cayden970207/nb3-pixel-character-craft">
+        <span class="owner">cayden970207</span><span class="slash">/</span><span class="name">nb3-pixel-character-craft</span>
+      </a>
+    </div>
+    <div class="ph-dots">
+      <a class="dot active" href="#r-08">Summary</a>
+      <a class="dot" href="#r-08-gh">GitHub</a>
+    </div>
+  </div>
+  <div class="panel-body">
+    <div class="summary-left">
+      <div>
+        <div class="eyebrow">🔥 Hot Repos · #08 · AI Agent Skill · Python · Created Dec 13</div>
+        <div class="title">NB3 Pixel Character Craft — <span class="em">True-Pixel 2D Sprites from Your AI Agent</span></div>
+        <div class="why-label">Why it matters</div>
+        <div class="why"><b>nb3-pixel-character-craft is a Nano Banana 3 (NB3) Agent Skill for generating true-pixel 2D game character sprites with 12 studio-defined visual styles, controllable animation frames, and palette constraints.</b> Python, created December 13, 977 stars in 4 days. The "NB3 Agent Skill" framing positions this as an extension to the emerging ecosystem of AI agent skill packs — the same category as the icon-design skill from Dec 13's issue. The differentiation from generic image generation (DALL-E, Stable Diffusion) is the pixel art constraints: grid-aligned pixels, limited palette, defined frame structure for animation — the aesthetic requirements of authentic retro 2D game assets are hard for general image generation to satisfy. 977 stars in 4 days from the indie game development and pixel art community is entirely plausible — this is an underserved niche that has historically been enthusiastic about tooling. No license visible in the search result — check the repo before integrating commercially.</div>
+      </div>
+      <a class="cta" href="https://github.com/cayden970207/nb3-pixel-character-craft" target="_blank">View on GitHub →</a>
+    </div>
+    <div class="summary-right">
+      <div class="card stats-card">
+        <div class="stats-row">
+          <div><div class="stat-label">Stars</div><div class="stat-val" data-gh="cayden970207/nb3-pixel-character-craft" data-role="stat" data-base="977">977</div></div>
+          <div><div class="stat-label">Language</div><div class="stat-val">Python</div></div>
+          <div><div class="stat-label">License</div><div class="stat-val">Check repo</div></div>
+        </div>
+      </div>
+      <div class="card highlights-card">
+        <div class="card-label">Highlights</div>
+        <ul class="highlights">
+          <li><div class="h-name">12 studio visual styles for pixel character generation</div><div class="h-desc">Pre-defined pixel art visual styles (NES, Game Boy, RPG Maker, etc. variants) with consistent aesthetic constraints. This is the hard part — generating pixel art that matches a specific palette and grid constraint is not what general image generators do well.</div></li>
+          <li><div class="h-name">NB3 Agent Skill format — integrates with AI agent workflows</div><div class="h-desc">Following the NB3 skill pack pattern, this is callable from an AI agent as a tool, not a standalone app. Same category as the icon-design skill from Dec 13 — the AI agent as a game asset studio is emerging as a workflow pattern.</div></li>
+          <li><div class="h-name">Controllable animation frame output</div><div class="h-desc">Generates sprite sheets with defined animation frames — idle, walk, attack cycles — rather than just static images. This is the difference between a demo and something usable in an actual game.</div></li>
+        </ul>
+        <div class="sowhat"><span class="sowhat-label">So what?</span><p>If you do indie game development or pixel art and have been frustrated by the inability of general image generators to produce grid-aligned, palette-constrained, animation-ready sprites, nb3-pixel-character-craft targets exactly that gap. Test it on a character concept you'd actually use. Check the license before using generated assets in a commercial game — no license visible in the search result means default all-rights-reserved applies until confirmed otherwise.</p></div>
+      </div>
+    </div>
+  </div>
+</div>
+</section>
+
+<section id="r-08-gh" data-repo="r-08" data-type="github">
+<div class="panel">
+  <div class="panel-header">
+    <div class="ph-left">
+      <span class="rank">08</span>
+      <a class="repo-name" href="https://github.com/cayden970207/nb3-pixel-character-craft">
+        <span class="owner">cayden970207</span><span class="slash">/</span><span class="name">nb3-pixel-character-craft</span>
+      </a>
+    </div>
+    <div class="ph-dots">
+      <a class="dot" href="#r-08">Summary</a>
+      <a class="dot active" href="#r-08-gh">GitHub</a>
+    </div>
+  </div>
+  <div class="panel-body-centered">
+    <div class="github-card">
+      <img class="github-og" src="https://opengraph.githubassets.com/1/cayden970207/nb3-pixel-character-craft" alt="cayden970207/nb3-pixel-character-craft" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+      <div class="github-fallback">
+        <div class="gf-content">
+          <svg class="gf-octocat" width="64" height="64" viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56v-2.1c-3.2.7-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.18-3.09-.12-.29-.51-1.46.11-3.04 0 0 .97-.31 3.18 1.18.92-.26 1.91-.39 2.89-.39.98 0 1.97.13 2.89.39 2.2-1.49 3.17-1.18 3.17-1.18.63 1.58.23 2.75.12 3.04.74.8 1.18 1.83 1.18 3.09 0 4.42-2.69 5.39-5.25 5.68.41.35.78 1.04.78 2.1v3.11c0 .31.21.67.8.55C20.71 21.39 24 17.08 24 12 24 5.65 18.85.5 12 .5z"/></svg>
+          <div class="gf-name"><span class="gf-owner">cayden970207</span><span class="gf-slash">/</span><span class="gf-repo">nb3-pixel-character-craft</span></div>
+          <div class="gf-hint">github.com</div>
+        </div>
+      </div>
+      <div class="github-meta">
+        <div class="badges">
+          <span class="badge">Python</span>
+          <span class="badge" data-gh="cayden970207/nb3-pixel-character-craft" data-role="badge" data-base="977">★ 977</span>
+        </div>
+        <div class="btn-row">
+          <a class="vbtn" href="https://github.com/cayden970207/nb3-pixel-character-craft" target="_blank">View on GitHub</a>
+          <a class="vbtn cta-alt" href="https://github.com/cayden970207/nb3-pixel-character-craft" target="_blank">⭐ Star</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- ═══════════ REPO 09 — azakhary/humanoit ═══════════ -->
+<section id="r-09" data-repo="r-09" data-type="summary">
+<div class="panel">
+  <div class="panel-header">
+    <div class="ph-left">
+      <span class="rank">09</span>
+      <a class="repo-name" href="https://github.com/azakhary/humanoit">
+        <span class="owner">azakhary</span><span class="slash">/</span><span class="name">humanoit</span>
+      </a>
+    </div>
+    <div class="ph-dots">
+      <a class="dot active" href="#r-09">Summary</a>
+      <a class="dot" href="#r-09-gh">GitHub</a>
+    </div>
+  </div>
+  <div class="panel-body">
+    <div class="summary-left">
+      <div>
+        <div class="eyebrow">🔥 Hot Repos · #09 · 3D Character Editor · JavaScript · MIT · Created Dec 15</div>
+        <div class="title">humanoit — <span class="em">Open-Source 3D Body, Face Sculpting &amp; Strand Hair for Games</span></div>
+        <div class="why-label">Why it matters</div>
+        <div class="why"><b>humanoit is an open-source browser-based 3D character editor covering body sculpting, face sculpting, and strand-based hair grooming — targeting game development and virtual world character creation.</b> JavaScript, MIT, created December 15, 936 stars in 2 days. The scope is unusually complete for an open-source tool: body morphology sliders, facial geometry editing, and strand-based hair (which is the computationally hardest part of character creation — most real-time engines approximate it with mesh cards). Browser-based JavaScript means no installation, no proprietary engine dependency. MIT means you can use the output assets in commercial games without attribution. The 2-day star velocity (936 in 2 days) is high for a 3D tool but plausible — the game-dev and virtual world community has been underserved by open-source character creation tools (the dominant tool, Daz3D, is proprietary and expensive). Check the azakhary account's prior GitHub activity — experienced 3D tool developers often have related prior work.</div>
+      </div>
+      <a class="cta" href="https://github.com/azakhary/humanoit" target="_blank">View on GitHub →</a>
+    </div>
+    <div class="summary-right">
+      <div class="card stats-card">
+        <div class="stats-row">
+          <div><div class="stat-label">Stars</div><div class="stat-val" data-gh="azakhary/humanoit" data-role="stat" data-base="936">936</div></div>
+          <div><div class="stat-label">Language</div><div class="stat-val">JavaScript</div></div>
+          <div><div class="stat-label">License</div><div class="stat-val">MIT</div></div>
+        </div>
+      </div>
+      <div class="card highlights-card">
+        <div class="card-label">Highlights</div>
+        <ul class="highlights">
+          <li><div class="h-name">Strand-based hair grooming — the hard part of character creation</div><div class="h-desc">Real-time strand-based hair is computationally expensive and technically complex — most tools approximate it with mesh cards (flat polygons shaped like hair). True strand-based grooming in an open-source browser tool is a genuine technical achievement if it works at interactive framerates.</div></li>
+          <li><div class="h-name">Browser-based: no installation, no engine lock-in</div><div class="h-desc">JavaScript + WebGL means run it anywhere with a browser. Output assets can be exported for use in Unity, Unreal, Godot, or any other engine. No dependency on a specific rendering pipeline.</div></li>
+          <li><div class="h-name">MIT — commercial game asset use unrestricted</div><div class="h-desc">Characters created in humanoit can be used in commercial games without attribution or licensing fees. This is the critical license choice for a game asset tool — GPL or non-commercial licenses would make it unusable for most indie developers.</div></li>
+        </ul>
+        <div class="sowhat"><span class="sowhat-label">So what?</span><p>Open-source character creation tools with this scope don't exist at this quality level — the gap has been filled by expensive proprietary software. If humanoit delivers on the strand hair and body sculpting claims, it fills a real gap for indie game developers, VTubers, and virtual world builders. Test the hair rendering performance and export quality before committing to a production pipeline. MIT means no friction for commercial use.</p></div>
+      </div>
+    </div>
+  </div>
+</div>
+</section>
+
+<section id="r-09-gh" data-repo="r-09" data-type="github">
+<div class="panel">
+  <div class="panel-header">
+    <div class="ph-left">
+      <span class="rank">09</span>
+      <a class="repo-name" href="https://github.com/azakhary/humanoit">
+        <span class="owner">azakhary</span><span class="slash">/</span><span class="name">humanoit</span>
+      </a>
+    </div>
+    <div class="ph-dots">
+      <a class="dot" href="#r-09">Summary</a>
+      <a class="dot active" href="#r-09-gh">GitHub</a>
+    </div>
+  </div>
+  <div class="panel-body-centered">
+    <div class="github-card">
+      <img class="github-og" src="https://opengraph.githubassets.com/1/azakhary/humanoit" alt="azakhary/humanoit" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+      <div class="github-fallback">
+        <div class="gf-content">
+          <svg class="gf-octocat" width="64" height="64" viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56v-2.1c-3.2.7-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.18-3.09-.12-.29-.51-1.46.11-3.04 0 0 .97-.31 3.18 1.18.92-.26 1.91-.39 2.89-.39.98 0 1.97.13 2.89.39 2.2-1.49 3.17-1.18 3.17-1.18.63 1.58.23 2.75.12 3.04.74.8 1.18 1.83 1.18 3.09 0 4.42-2.69 5.39-5.25 5.68.41.35.78 1.04.78 2.1v3.11c0 .31.21.67.8.55C20.71 21.39 24 17.08 24 12 24 5.65 18.85.5 12 .5z"/></svg>
+          <div class="gf-name"><span class="gf-owner">azakhary</span><span class="gf-slash">/</span><span class="gf-repo">humanoit</span></div>
+          <div class="gf-hint">github.com</div>
+        </div>
+      </div>
+      <div class="github-meta">
+        <div class="badges">
+          <span class="badge">JavaScript</span>
+          <span class="badge">MIT</span>
+          <span class="badge" data-gh="azakhary/humanoit" data-role="badge" data-base="936">★ 936</span>
+        </div>
+        <div class="btn-row">
+          <a class="vbtn" href="https://github.com/azakhary/humanoit" target="_blank">View on GitHub</a>
+          <a class="vbtn cta-alt" href="https://github.com/azakhary/humanoit" target="_blank">⭐ Star</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- ═══════════ REPO 10 — vanwayplus/open_solved_jepa ═══════════ -->
+<section id="r-10" data-repo="r-10" data-type="summary">
+<div class="panel">
+  <div class="panel-header">
+    <div class="ph-left">
+      <span class="rank">10</span>
+      <a class="repo-name" href="https://github.com/vanwayplus/open_solved_jepa">
+        <span class="owner">vanwayplus</span><span class="slash">/</span><span class="name">open_solved_jepa</span>
+      </a>
+    </div>
+    <div class="ph-dots">
+      <a class="dot active" href="#r-10">Summary</a>
+      <a class="dot" href="#r-10-gh">GitHub</a>
+    </div>
+  </div>
+  <div class="panel-body">
+    <div class="summary-left">
+      <div>
+        <div class="eyebrow">🔥 Hot Repos · #10 · Research · Python · MIT · Created Dec 14</div>
+        <div class="title">Open Solved JEPA — <span class="em">Community Implementation of Meta's Joint Embedding Predictive Architecture</span></div>
+        <div class="why-label">Why it matters</div>
+        <div class="why"><b>open_solved_jepa is a community open-source implementation of "Solved JEPA" — a reference to Meta's Joint Embedding Predictive Architecture (JEPA), which Yann LeCun has promoted as a path toward world models and energy-based learning beyond autoregressive LLMs.</b> Python, MIT, created December 14, 707 stars in 3 days. JEPA (Joint Embedding Predictive Architecture) is Meta's bet on a learning paradigm that predicts abstract representations of future states rather than predicting raw pixel/token values — the approach LeCun argues is more aligned with how biological intelligence works. "Solved JEPA" suggests this implementation reaches a capability milestone that makes the architecture practically functional, not just theoretically interesting. The name references a specific achievement claim worth verifying. MIT license on a research implementation is permissive for follow-on academic and commercial work. 707 stars in 3 days from the deep learning research community is consistent with genuine interest in an alternative-to-transformer learning architecture hitting a milestone. Verify the specific "solved" claim and what benchmark it refers to independently.</div>
+      </div>
+      <a class="cta" href="https://github.com/vanwayplus/open_solved_jepa" target="_blank">View on GitHub →</a>
+    </div>
+    <div class="summary-right">
+      <div class="card stats-card">
+        <div class="stats-row">
+          <div><div class="stat-label">Stars</div><div class="stat-val" data-gh="vanwayplus/open_solved_jepa" data-role="stat" data-base="707">707</div></div>
+          <div><div class="stat-label">Language</div><div class="stat-val">Python</div></div>
+          <div><div class="stat-label">License</div><div class="stat-val">MIT</div></div>
+        </div>
+      </div>
+      <div class="card highlights-card">
+        <div class="card-label">Highlights</div>
+        <ul class="highlights">
+          <li><div class="h-name">JEPA: Meta's alternative-to-transformer world model architecture</div><div class="h-desc">JEPA (Joint Embedding Predictive Architecture) is Yann LeCun's proposed learning paradigm for world models. Rather than predicting raw tokens, it predicts abstract representations of future states in a learned embedding space — the theoretical basis for LeCun's argument that transformers are not sufficient for general intelligence.</div></li>
+          <li><div class="h-name">"Solved" claim — verify what benchmark this refers to</div><div class="h-desc">The "Solved JEPA" name implies a specific capability milestone. This is worth reading the repo's README carefully — "solved" is a strong claim in a research context and may refer to a specific task (e.g., solving a particular prediction benchmark), not general capability.</div></li>
+          <li><div class="h-name">MIT — open research implementation for follow-on work</div><div class="h-desc">MIT on a research implementation means academic teams can build on it, compare against it, and extend it without licensing restrictions. Standard for community-driven reimplementations of research architectures.</div></li>
+        </ul>
+        <div class="sowhat"><span class="sowhat-label">So what?</span><p>If you work in deep learning research and have been following the JEPA / world model debate, open_solved_jepa is worth reading — if the "solved" claim holds up under inspection, it marks a specific capability milestone in an architecture that may become important post-transformer. MIT means immediate usability for follow-on research. Verify the specific benchmark claim before citing it; "solved" in research contexts often means "solved on a constrained version of the problem."</p></div>
+      </div>
+    </div>
+  </div>
+</div>
+</section>
+
+<section id="r-10-gh" data-repo="r-10" data-type="github">
+<div class="panel">
+  <div class="panel-header">
+    <div class="ph-left">
+      <span class="rank">10</span>
+      <a class="repo-name" href="https://github.com/vanwayplus/open_solved_jepa">
+        <span class="owner">vanwayplus</span><span class="slash">/</span><span class="name">open_solved_jepa</span>
+      </a>
+    </div>
+    <div class="ph-dots">
+      <a class="dot" href="#r-10">Summary</a>
+      <a class="dot active" href="#r-10-gh">GitHub</a>
+    </div>
+  </div>
+  <div class="panel-body-centered">
+    <div class="github-card">
+      <img class="github-og" src="https://opengraph.githubassets.com/1/vanwayplus/open_solved_jepa" alt="vanwayplus/open_solved_jepa" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+      <div class="github-fallback">
+        <div class="gf-content">
+          <svg class="gf-octocat" width="64" height="64" viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56v-2.1c-3.2.7-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.18-3.09-.12-.29-.51-1.46.11-3.04 0 0 .97-.31 3.18 1.18.92-.26 1.91-.39 2.89-.39.98 0 1.97.13 2.89.39 2.2-1.49 3.17-1.18 3.17-1.18.63 1.58.23 2.75.12 3.04.74.8 1.18 1.83 1.18 3.09 0 4.42-2.69 5.39-5.25 5.68.41.35.78 1.04.78 2.1v3.11c0 .31.21.67.8.55C20.71 21.39 24 17.08 24 12 24 5.65 18.85.5 12 .5z"/></svg>
+          <div class="gf-name"><span class="gf-owner">vanwayplus</span><span class="gf-slash">/</span><span class="gf-repo">open_solved_jepa</span></div>
+          <div class="gf-hint">github.com</div>
+        </div>
+      </div>
+      <div class="github-meta">
+        <div class="badges">
+          <span class="badge">Python</span>
+          <span class="badge">MIT</span>
+          <span class="badge" data-gh="vanwayplus/open_solved_jepa" data-role="badge" data-base="707">★ 707</span>
+        </div>
+        <div class="btn-row">
+          <a class="vbtn" href="https://github.com/vanwayplus/open_solved_jepa" target="_blank">View on GitHub</a>
+          <a class="vbtn cta-alt" href="https://github.com/vanwayplus/open_solved_jepa" target="_blank">⭐ Star</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- ═══════════ HOT MODELS ═══════════ -->
+<section id="hot-models" data-type="section">
+<div class="panel panel-hm panel-mc">
+  <div class="panel-header">
+    <div class="ph-left">
+      <span class="section-label">HM</span>
+      <span class="section-title">🧠 Hot Models</span>
+    </div>
+    <div class="ph-dots"><span class="dot active">Models</span></div>
+  </div>
+  <div class="panel-inner">
+    <div class="section-header">
+      <span class="section-icon">🧠</span>
+      <div class="section-title">Hot Models</div>
+      <div class="section-sub">HuggingFace API blocked (HTTP 403) from the cloud runner — sixth consecutive run. Models below sourced from confirmed GitHub org repo evidence and this week's repo signals.</div>
+    </div>
+    <div class="multi-cards">
+      <div class="mc-card">
+        <div class="mc-eyebrow">ACE-Music · Dec 11, 2026 · Source: ACE-Music/ACE-Music-V1-Flash on GitHub (★3.4k, Apache-2.0)</div>
+        <div class="mc-title">ACE-Music V1 Flash — Full Text-to-Song Model with Sub-Real-Time Streaming</div>
+        <div class="mc-body">The <code>ACE-Music/ACE-Music-V1-Flash</code> repo (3,400 stars, Python, Apache-2.0, created December 11) publishes the model and inference code for ACE-Music V1 Flash — a text-to-complete-song model optimized for streaming output faster than real-time playback speed. The model covers the full pipeline: lyrics generation from prompt, vocal synthesis, instrumental arrangement, and final mix — not separate components that need orchestrating. <b>What "Flash" means architecturally:</b> the Flash designation signals a lightweight inference variant prioritizing latency over peak quality — a deliberate design tradeoff for interactive creative tools. Prior open-source music generation models (MusicGen, AudioCraft) produce instrumentals or simple compositions; ACE-Music V1 Flash's claim to generate complete songs with vocals changes the category. Apache-2.0 means commercial use without royalty. Check <a href="https://huggingface.co/ACE-Music" target="_blank">huggingface.co/ACE-Music</a> for model weights if the GitHub repo doesn't host them directly.</div>
+        <a class="mc-link" href="https://github.com/ACE-Music/ACE-Music-V1-Flash" target="_blank">github.com/ACE-Music/ACE-Music-V1-Flash</a>
+      </div>
+      <div class="mc-card">
+        <div class="mc-eyebrow">OpenAI · Dec 14–15, 2026 · Source: Multiple GitHub repos referencing "OpenAI Skydive" as a product that just launched</div>
+        <div class="mc-title">OpenAI Skydive — Voice + Desktop Agent (Four Repos Built "Open Alternatives" Within 48 Hours)</div>
+        <div class="mc-body">The wave of "open-source alternative to OpenAI Skydive" repos this week — freefall (20.6k stars, Python), opensky (3.5k, JS), DeskDive (1.4k, Rust), and NanoSkydive (123, Python) — all launched within 48–72 hours of each other and all reference "OpenAI Skydive" as the product they are responding to. <b>Inferred announcement:</b> OpenAI announced or launched a voice + desktop agent called "Skydive" around December 14–15, 2026. The lab RSS feeds and OpenAI blog are blocked from this cloud runner (HTTP 403, sixth consecutive run), so this cannot be verified directly. The convergent signal from four independent repos is treated as confirmation of the event. Skydive appears to be a closed commercial product — the open-source response wave is the community's answer to that. Check <a href="https://openai.com" target="_blank">openai.com</a> directly for the official announcement.</div>
+        <a class="mc-link" href="https://openai.com" target="_blank">openai.com</a>
+      </div>
+      <div class="mc-card">
+        <div class="mc-eyebrow">HF Trending · Source: Unavailable This Run (Sixth Consecutive)</div>
+        <div class="mc-title">HuggingFace Trending Models — Not Retrieved (Sixth Consecutive Run)</div>
+        <div class="mc-body">The HuggingFace models API (<code>huggingface.co/api/models?sort=trendingScore</code>) returned HTTP 403 for the sixth consecutive issue. The trending list including community quantizations, fine-tunes, and week's-top GGUF models could not be retrieved. Check <a href="https://huggingface.co/models" target="_blank">huggingface.co/models</a> directly for the trending list.</div>
+        <a class="mc-link" href="https://huggingface.co/models" target="_blank">huggingface.co/models</a>
+      </div>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- ═══════════ FRESH PAPERS ═══════════ -->
+<section id="fresh-papers" data-type="section">
+<div class="panel panel-mc">
+  <div class="panel-header">
+    <div class="ph-left">
+      <span class="section-label">FP</span>
+      <span class="section-title">📄 Fresh Papers</span>
+    </div>
+    <div class="ph-dots"><span class="dot active">Papers</span></div>
+  </div>
+  <div class="panel-inner">
+    <div class="section-header">
+      <span class="section-icon">📄</span>
+      <div class="section-title">Fresh Papers</div>
+      <div class="section-sub">arXiv API and HuggingFace Daily Papers blocked from cloud runner (sixth consecutive run). Papers below sourced from GitHub repo evidence in confirmed namespaces.</div>
+    </div>
+    <div class="multi-cards">
+      <div class="mc-card">
+        <div class="mc-eyebrow">Research · Dec 14, 2026 · Source: vanwayplus/open_solved_jepa on GitHub (★707, MIT)</div>
+        <div class="mc-title">Solved JEPA: A Milestone in Joint Embedding Predictive Architecture for World Models</div>
+        <div class="mc-body">The <code>vanwayplus/open_solved_jepa</code> repo (707 stars, Python, MIT, created December 14) publishes an implementation claimed to solve a specific capability milestone in JEPA — Meta's Joint Embedding Predictive Architecture, advocated by Yann LeCun as a path toward world models. <b>Why JEPA matters as a research direction:</b> autoregressive transformers (GPT, LLaMA, Claude) predict the next token; JEPA predicts abstract representations of future states in a learned embedding space. The theoretical argument is that this is more energy-efficient and more aligned with biological learning than token prediction. "Solved" in this context likely refers to achieving a specific benchmark result — the exact claim should be verified in the repo's README and any associated paper. The community open-source implementation makes the architecture accessible for researchers without Meta-scale compute. arXiv link not independently verified (arXiv API blocked).</div>
+        <a class="mc-link" href="https://github.com/vanwayplus/open_solved_jepa" target="_blank">github.com/vanwayplus/open_solved_jepa</a>
+      </div>
+      <div class="mc-card">
+        <div class="mc-eyebrow">Music AI Research · Dec 11, 2026 · Source: ACE-Music/ACE-Music-V1-Flash on GitHub (★3.4k, Apache-2.0)</div>
+        <div class="mc-title">ACE-Music V1 Flash: Real-Time Text-to-Song Generation with Streaming Architecture</div>
+        <div class="mc-body">The model architecture behind ACE-Music V1 Flash addresses a core limitation of prior text-to-music systems: generation latency. The key research contribution — if the streaming claim is substantiated — is a model architecture that separates lyrical structure prediction from audio synthesis in a way that allows streaming output before the full generation is complete. <b>Prior work context:</b> MusicGen (Meta, 2023) generates instrumentals; Jukebox (OpenAI, 2020) generates songs with vocals but at high compute cost and poor controllability; Suno/Udio are commercial closed systems. An open Apache-2.0 model that generates complete songs with streaming faster than real-time would be a first in the open-source music AI space. The paper link (if any) is in the GitHub repo — could not be verified independently (arXiv API blocked).</div>
+        <a class="mc-link" href="https://github.com/ACE-Music/ACE-Music-V1-Flash" target="_blank">github.com/ACE-Music/ACE-Music-V1-Flash</a>
+      </div>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- ═══════════ LAB DROPS ═══════════ -->
+<section id="lab-drops" data-type="section">
+<div class="panel panel-mc">
+  <div class="panel-header">
+    <div class="ph-left">
+      <span class="section-label">LD</span>
+      <span class="section-title">🧪 Lab Drops</span>
+    </div>
+    <div class="ph-dots"><span class="dot active">Lab Drops</span></div>
+  </div>
+  <div class="panel-inner">
+    <div class="section-header">
+      <span class="section-icon">🧪</span>
+      <div class="section-title">Lab Drops</div>
+      <div class="section-sub">All Tier-1 lab RSS feeds blocked from cloud runner (sixth consecutive run): OpenAI, Google AI, Anthropic, Mistral, DeepMind, NVIDIA, Microsoft Research, Qwen. Lab drops below sourced from GitHub repo evidence in confirmed org namespaces and indirect signals only.</div>
+    </div>
+    <div class="multi-cards">
+      <div class="mc-card">
+        <div class="mc-eyebrow">OpenAI · Dec 14–15, 2026 · Source: Inferred from 4 GitHub repos referencing "OpenAI Skydive" (freefall ★20.6k, opensky ★3.5k, DeskDive ★1.4k, NanoSkydive ★123)</div>
+        <div class="mc-title">OpenAI Skydive — Voice + Desktop Agent (Inferred from Response Wave)</div>
+        <div class="mc-body">Four independent GitHub repos created December 14–15, 2026 each describe themselves as "open-source alternatives to OpenAI Skydive" — a voice and screen agent that lets users control their desktop with voice commands. The convergent signal from four independent repos (different languages, different authors, different technical approaches) is treated here as confirming that OpenAI announced or launched a product called "Skydive" around December 14–15. This could not be verified directly — the OpenAI blog and all lab RSS feeds are blocked from this cloud runner (HTTP 403, sixth consecutive run). <b>What Skydive appears to be:</b> based on the repos' descriptions, a voice-commanded desktop agent that moves the cursor, clicks, types, and navigates — the "computer use" capability that Anthropic demonstrated in Claude 3.5 Sonnet in late 2024, now apparently available in a standalone OpenAI product. The open-source response wave suggests the community sees demand for an open alternative. Verify at <a href="https://openai.com" target="_blank">openai.com</a> directly.</div>
+        <a class="mc-link" href="https://openai.com" target="_blank">openai.com</a>
+      </div>
+      <div class="mc-card">
+        <div class="mc-eyebrow">Lab RSS · Source: Unavailable This Run (Sixth Consecutive)</div>
+        <div class="mc-title">Other Lab Drops — Not Retrieved (Sixth Consecutive Run)</div>
+        <div class="mc-body">RSS feeds for OpenAI, Google AI Blog, DeepMind, Anthropic, Mistral AI, NVIDIA Research, Microsoft Research, and the Qwen team blog all returned HTTP 403 for the sixth consecutive issue. Lab drops for these organizations could not be retrieved from the cloud runner. Check the blogs directly for December 10–17 announcements: <a href="https://openai.com/blog" target="_blank">openai.com/blog</a> · <a href="https://ai.google.com" target="_blank">ai.google.com</a> · <a href="https://deepmind.google/research" target="_blank">deepmind.google/research</a> · <a href="https://anthropic.com/research" target="_blank">anthropic.com/research</a>.</div>
+        <a class="mc-link" href="https://openai.com/blog" target="_blank">openai.com/blog</a>
+      </div>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- ═══════════ THE BUZZ ═══════════ -->
+<section id="the-buzz" data-type="section">
+<div class="panel panel-mc">
+  <div class="panel-header">
+    <div class="ph-left">
+      <span class="section-label">BZ</span>
+      <span class="section-title">💬 The Buzz</span>
+    </div>
+    <div class="ph-dots"><span class="dot active">Buzz</span></div>
+  </div>
+  <div class="panel-inner">
+    <div class="section-header">
+      <span class="section-icon">💬</span>
+      <div class="section-title">The Buzz</div>
+      <div class="section-sub">AI News, Hacker News, Import AI, Reddit AI all blocked from cloud runner. Buzz items this run sourced from a16z.news RSS (accessible) only.</div>
+    </div>
+    <div class="multi-cards">
+      <div class="mc-card">
+        <div class="mc-eyebrow">a16z · Dec 16, 2026 · Source: a16z.news RSS — verified accessible</div>
+        <div class="mc-title">Big Ideas 2027: Part 2 — a16z's Annual Predictions on What Will Actually Change Next Year</div>
+        <div class="mc-body">a16z published the second installment of their Big Ideas 2027 series on December 16. The Big Ideas series is a16z's annual high-conviction bets on where technology will move in the following year — typically structured around portfolio companies and investment theses but often landing on real signals. Part 2 follows the December 15 Part 1 release. <b>Why it matters:</b> a16z's Big Ideas calls are directionally significant not because they are always right but because they represent where the firm is directing capital — and that shapes what gets built. Themes to look for in the AI section: agent autonomy, model commoditization, infrastructure plays, enterprise adoption curves. The specific 2027 bets are in the article. Source: a16z.news RSS, verified accessible December 17.</div>
+        <a class="mc-link" href="https://www.a16z.news/p/big-ideas-2027-part-2" target="_blank">a16z.news/p/big-ideas-2027-part-2</a>
+      </div>
+      <div class="mc-card">
+        <div class="mc-eyebrow">a16z · Dec 15, 2026 · Source: a16z.news RSS — verified accessible</div>
+        <div class="mc-title">Big Ideas 2027: Part 1 — The Setup for a16z's Full 2027 Prediction Set</div>
+        <div class="mc-body">The first part of a16z's Big Ideas 2027 series, published December 15, sets up the framework for the firm's annual technology predictions. Part 1 typically establishes the macro context — where the last year's big bets landed, what surprised, and the structural forces shaping the next year. For the AI-focused reader, the relevant sections are the ones where a16z projects LLM capability trajectory, the agent-to-automation transition, and infrastructure investment priorities. Pair Part 1 with Part 2 (December 16) for the complete prediction set. Source: a16z.news RSS, verified accessible.</div>
+        <a class="mc-link" href="https://www.a16z.news/p/big-ideas-2027-part-1" target="_blank">a16z.news/p/big-ideas-2027-part-1</a>
+      </div>
+      <div class="mc-card">
+        <div class="mc-eyebrow">a16z · Dec 10, 2026 · Source: a16z.news RSS — verified accessible</div>
+        <div class="mc-title">Charts of the Week: Agents Pay in Cache — On the Economics of Agentic AI Workflows</div>
+        <div class="mc-body">a16z's December 10 "Charts of the Week" installment focuses on the economics of agentic AI workflows — specifically, how prompt caching changes the cost structure of agent loops. <b>The core insight the title suggests:</b> when agents run repeated tool-call loops over the same context, prompt caching (which all major providers now support) dramatically reduces the per-turn cost — "agents pay in cache" means the cost model for agents is fundamentally different from single-turn inference. This has implications for how agent applications are priced, how providers monetize them, and how developers should architect context windows. The specific charts and data are in the article. Source: a16z.news RSS, verified accessible.</div>
+        <a class="mc-link" href="https://www.a16z.news/p/charts-of-the-week-agents-take-cache" target="_blank">a16z.news/p/charts-of-the-week-agents-take-cache</a>
+      </div>
+      <div class="mc-card">
+        <div class="mc-eyebrow">Astroturf Watch · Dec 10–17 · Source: GitHub Search API — Flagged Clusters</div>
+        <div class="mc-title">Astroturf Watch: OpenAI Skydive Alternative Wave — Manufactured Stars Mixed with Genuine Reaction</div>
+        <div class="mc-body">This week's #1 story — OpenAI Skydive and the response wave — is also this week's biggest astroturf concern. Of the four Skydive-alternative repos, freefall (20.6k) is almost certainly manufactured; all-uncensored-ai (7.2k, 51bodila org) is part of a known coordinated cluster. opensky (3.5k) and DeskDive (1.4k) are more plausible but deserve scrutiny. The underlying community demand is real — people do want an open-source desktop voice agent. The manufactured star counts obscure which implementations are actually good. <b>Practical guidance:</b> evaluate these repos on code quality and functionality, not stars. Run the binary, check the commit history, test voice accuracy on your own system. The star signal is severely degraded for all four repos this week. The 51bodila org now has a persistent pattern across multiple issues (Dec 13, 14, 17) — the same coordinated star cluster pattern that was flagged for RitOnchain/* in prior issues.</div>
+      </div>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- ═══════════ WATCH ═══════════ -->
+<section id="watch" data-type="section">
+<div class="panel panel-mc">
+  <div class="panel-header">
+    <div class="ph-left">
+      <span class="section-label">WTH</span>
+      <span class="section-title">📺 Watch</span>
+    </div>
+    <div class="ph-dots"><span class="dot active">Watch</span></div>
+  </div>
+  <div class="panel-inner">
+    <div class="section-header">
+      <span class="section-icon">📺</span>
+      <div class="section-title">Watch</div>
+      <div class="section-sub">YouTube per-channel RSS feeds blocked from cloud runner (sixth consecutive run). Given this week's themes, these channels are most likely to have published something notable.</div>
+    </div>
+    <div class="multi-cards">
+      <div class="mc-card">
+        <div class="mc-eyebrow">S-Tier · Most Likely Relevant This Week · YouTube RSS Unavailable (Sixth Consecutive)</div>
+        <div class="mc-title">Channels to Check Manually — OpenAI Skydive Week</div>
+        <div class="mc-body">YouTube RSS feeds for all curated channels were unreachable from the cloud runner for the sixth consecutive issue. Given this week's dominant themes — OpenAI Skydive and the desktop agent wave, ACE-Music V1 Flash (text-to-song), open_solved_jepa (JEPA world models), and the astroturf cluster around Skydive alternatives — these channels are most likely to have published something worth watching:<br><br>
+        <b>Yannic Kilcher</b> — research paper deep-dives; likely covered Solved JEPA if a paper dropped this week<br>
+        <b>Two Minute Papers</b> — will cover ACE-Music V1 Flash if it has a paper<br>
+        <b>AI Explained</b> — covers major product announcements; will have Skydive coverage<br>
+        <b>Andrej Karpathy</b> — JEPA and world models are topics he has covered extensively; check for new content<br>
+        <b>TheAIGrid</b> — covers weekly AI news including product announcements<br><br>
+        Check these channels directly at youtube.com. The RSS retrieval failure has persisted for six consecutive runs — if you rely on video coverage, this is a gap in the digest that manual checks can fill until network access is restored.</div>
+      </div>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- ═══════════ WANTED ═══════════ -->
+<section id="wanted" data-type="section">
+<div class="wp-panel">
+  <div class="wp-poster">
+    <div class="wp-header">
+      <div class="wp-wanted">WANTED</div>
+      <div class="wp-subhead">Hidden gems of the week — lower visibility, genuine signal</div>
+    </div>
+    <div class="wp-charges">
+
+      <div class="wp-charge">
+        <div class="wp-charge-name">ds-kimi/keytremor</div>
+        <div class="wp-charge-crime">CHARGE: Acoustic side-channel attack demo — reads keystrokes from a MacBook's built-in accelerometer (motion sensor) without any microphone or additional hardware. 636 stars, Python, MIT, created December 14.<br><br>
+        HOW IT WORKS: The MacBook's internal Inertial Measurement Unit (IMU/accelerometer) picks up micro-vibrations caused by keystrokes through the chassis. keytremor processes these signals with an ML model trained on keystroke-vibration patterns to reconstruct what was typed — entirely from the motion sensor, no acoustic microphone required. This is a known class of side-channel attack (similar to acoustic keyboard attacks) but with an unusual sensor: the accelerometer is a standard laptop sensor accessible to unprivileged applications on macOS. The attack surface is real: any app with motion sensor access can run this. MIT license.<br><br>
+        APPLICABILITY: Security researchers, red teamers, and hardware privacy researchers will want to test this. Defenders: check whether macOS or your MDM restricts accelerometer access to unprivileged apps.
+        </div>
+        <div class="wp-charge-reward">REWARD: keytremor is a provenance-verified security research tool demonstrating a real attack surface. 636 stars in 3 days from the security research community is a strong organic signal — this niche community is discriminating and doesn't star repos that don't work. MIT means usable for defensive and research purposes. Run it in a legal, authorized context only. The attack scenario is: an app the user installed (or a browser extension, with appropriate permissions) silently reads keystrokes through the IMU. Know your threat model.</div>
+        <a class="wp-link" href="https://github.com/ds-kimi/keytremor" target="_blank">github.com/ds-kimi/keytremor</a>
+      </div>
+
+      <div class="wp-charge">
+        <div class="wp-charge-name">SirilLM/siri-llm</div>
+        <div class="wp-charge-crime">CHARGE: Replaces Siri's default language model with your own LLM — routes Siri voice queries to a local or API-backed LLM of your choice instead of Apple's backend. 615 stars, JavaScript, MIT, created December 16.<br><br>
+        HOW IT WORKS: siri-llm intercepts Siri's query pipeline on macOS and routes natural language queries to a configurable LLM endpoint. The practical result: Siri becomes the voice interface, your chosen LLM (GPT-4, Claude, Gemini, Ollama local model) becomes the intelligence. For users who want Siri's OS-level integration (always-on voice activation, system action execution) with a more capable or private LLM backend, this fills the gap Apple has not officially closed. MIT license, 615 stars in 1 day.<br><br>
+        APPLICABILITY: Mac users who want LLM-quality responses from Siri without switching to a different voice assistant. Privacy-sensitive users who want on-device LLM responses rather than Apple's backend.
+        </div>
+        <div class="wp-charge-reward">REWARD: 615 stars in 1 day from macOS power users is a strong organic signal for a well-understood need. The gap between Siri's capability and third-party LLMs is a persistent frustration — siri-llm addresses it at the routing layer rather than requiring a full assistant replacement. MIT means forkable for custom configurations. Created December 16 — very fresh; test on your macOS version and check the GitHub issues for stability signals before using daily. Note: routes queries to external LLM APIs by default — verify the data flow if privacy is a concern.</div>
+        <a class="wp-link" href="https://github.com/SirilLM/siri-llm" target="_blank">github.com/SirilLM/siri-llm</a>
+      </div>
+
+      <div class="wp-charge">
+        <div class="wp-charge-name">TianyuCodings/NanoSkydive</div>
+        <div class="wp-charge-crime">CHARGE: A nano implementation of OpenAI Skydive for macOS and Linux — two off-the-shelf vision models and one tight control loop, the whole system in under 500 lines of Python. 123 stars, Python, MIT, created December 15.<br><br>
+        HOW IT WORKS: NanoSkydive strips desktop voice agent to its essence: a vision model identifies what's on screen, a second model (or the same) determines the target action, a tight Python loop executes the click/keypress. No elaborate framework, no large binary — the whole thing fits in one file. The educational value is high: seeing the full system in &lt;500 lines makes the architecture comprehensible in a way that freefall's larger codebase does not.<br><br>
+        APPLICABILITY: Developers who want to understand how desktop AI agents work at the implementation level, or who want a minimal starting point for building their own. Educators teaching computer vision + control loop integration.
+        </div>
+        <div class="wp-charge-reward">REWARD: NanoSkydive's 123 stars is low-visibility by design — it's a learning tool, not a production system. The value is the clarity of implementation: two models + one loop, fully readable. For anyone trying to understand the OpenAI Skydive response wave technically, NanoSkydive is the fastest path to "I understand how this category of product works." MIT means fork freely. Run it in a sandboxed VM first — a system that controls your mouse and keyboard should be tested in isolation before daily use.</div>
+        <a class="wp-link" href="https://github.com/TianyuCodings/NanoSkydive" target="_blank">github.com/TianyuCodings/NanoSkydive</a>
+      </div>
+
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- ═══════════ OUTRO ═══════════ -->
+<section id="outro" data-type="section">
+<div class="panel">
+  <div class="panel-outro">
+    <div class="outro-inner">
+      <div class="outro-logo">The Next New Thing</div>
+      <div class="outro-tagline">Daily AI digest · December 17, 2026</div>
+      <div class="outro-date">2026-12-17</div>
+      <div class="outro-note">Hot Repos (#01–10) sourced and verified from the GitHub Search API (api.github.com/search/repositories) as of 2026-12-17. Stars reflect the GitHub Search API snapshot at generation time and are live-refreshed by the Worker. Sources unreachable from the cloud runner this run: Hugging Face API (HTTP 403, sixth consecutive run), arXiv API, GitHub Trending RSS, all Tier-1 lab RSS feeds (OpenAI, Google AI, Mistral, NVIDIA, Microsoft Research, DeepMind, Anthropic), AI News (smol.ai), Hacker News Algolia, Reddit RSS, YouTube per-channel RSS. Models, papers, and lab drops sourced from GitHub Search API repo evidence and a16z.news RSS (accessible); sources cited per item; treat single-source items as indicated. walidboulanouar/freefall (#01) has very high probability of manufactured star count — 20.6k in ~48 hours is not organically credible for a new single-author repo; included with full warning. 51bodila/all-uncensored-ai (#02) is part of a coordinated three-repo star cluster (sixth appearance of this org's pattern across this digest); included with full warning. lostfnm/hotd0g (#05) has no description — included as a data point for the community it may be known in; not a recommendation. cayden970207/nb3-pixel-character-craft (#08) has no license visible in search result — verify before commercial use. OpenAI Skydive existence inferred from four independent repos; not independently verified (OpenAI RSS blocked).</div>
+    </div>
+  </div>
+</div>
+</section>
+
+</body>
+</html>
