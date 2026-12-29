@@ -1,0 +1,815 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Next New Thing — December 29, 2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Rye&family=Special+Elite&display=swap" rel="stylesheet">
+<style>
+:root {
+  --canvas: #f8f9fc; --surface: #ffffff; --surface-2: #edeff4;
+  --ink: #0c0d11; --ink-muted: #4a4f59; --ink-subtle: #6b7079;
+  --hairline: #d6dae2; --hairline-soft: #edeff4; --accent: #1f3a5f;
+  --canvas-hm: #f3f4f9; --canvas-hm-accent: #f6ead0; --accent-warm: #9a6a1e;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { background: var(--canvas); color: var(--ink); font-family: 'Inter', -apple-system, BlinkMacSystemFont, system-ui, sans-serif; scroll-snap-type: y mandatory; scroll-behavior: auto; overflow-x: hidden; }
+body { overflow-y: scroll; }
+.panel { min-height: 100vh; scroll-snap-align: start; scroll-snap-stop: always; display: flex; flex-direction: column; position: relative; padding: 0; }
+.panel-hm { background: var(--canvas-hm); }
+.panel-hm .panel-header { background: var(--canvas-hm); }
+.hm-chip { background: var(--accent); color: var(--canvas); padding: 5px 11px; border-radius: 12px; font-size: 11px; font-weight: 600; white-space: nowrap; letter-spacing: 0.02em; }
+.btn-row { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin-top: 4px; }
+.vbtn { display: inline-block; background: var(--accent); color: var(--canvas); padding: 11px 18px; border-radius: 8px; font-size: 13px; font-weight: 500; text-decoration: none; }
+.vbtn:hover { background: #142847; }
+.cta-alt { background: var(--surface); color: var(--accent); border: 1px solid var(--accent); }
+.cta-alt:hover { background: var(--surface-2); }
+.h-desc a, .why a, .sowhat p a { color: var(--accent); text-decoration: none; border-bottom: 1px solid var(--hairline); }
+.h-desc a:hover, .why a:hover, .sowhat p a:hover { border-bottom-color: var(--accent); }
+.panel-header { display: flex; justify-content: space-between; align-items: center; padding: 16px 36px; border-bottom: 1px solid var(--hairline); background: var(--canvas); position: sticky; top: 0; z-index: 10; font-family: 'Inter', sans-serif; }
+.ph-left { display: flex; align-items: center; gap: 14px; }
+.rank { font-family: ui-monospace, 'JetBrains Mono', monospace; font-size: 12px; color: var(--ink-subtle); letter-spacing: 0.06em; }
+.repo-name { font-size: 16px; font-weight: 500; color: var(--ink); text-decoration: none; letter-spacing: -0.2px; }
+.repo-name:hover .name { color: var(--accent); }
+.repo-name .owner { color: var(--ink-muted); font-weight: 400; }
+.repo-name .slash { color: var(--ink-subtle); margin: 0 2px; }
+.ph-dots { display: flex; gap: 4px; }
+.dot { font-size: 11px; padding: 6px 12px; border-radius: 14px; text-decoration: none; color: var(--ink-subtle); letter-spacing: 0.04em; text-transform: uppercase; font-weight: 500; border: 1px solid transparent; }
+.dot:hover { color: var(--ink); border-color: var(--hairline); }
+.dot.active { color: var(--accent); border-color: var(--accent); }
+.panel-body { flex: 1; display: grid; grid-template-columns: 1.1fr 1fr; gap: 40px; padding: 36px 56px 48px; }
+.panel-body-centered { display: flex; align-items: center; justify-content: center; padding: 36px 56px; flex: 1; }
+.summary-left { display: flex; flex-direction: column; justify-content: space-between; }
+.summary-right { display: flex; flex-direction: column; gap: 14px; min-height: 0; }
+.eyebrow { font-size: 11px; font-weight: 600; color: var(--accent); letter-spacing: 0.14em; text-transform: uppercase; margin-bottom: 14px; }
+.title { font-size: 38px; font-weight: 500; line-height: 1.15; letter-spacing: -1.0px; color: var(--ink); margin-bottom: 24px; }
+.title .em { color: var(--accent); }
+.why-label { font-size: 10px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink-subtle); margin-bottom: 8px; }
+.why { font-size: 15px; line-height: 1.55; color: var(--ink-muted); margin-bottom: 18px; }
+.why b { color: var(--ink); font-weight: 500; }
+.cta { display: inline-block; background: var(--accent); color: var(--canvas); padding: 12px 22px; border-radius: 8px; font-size: 14px; font-weight: 500; text-decoration: none; margin-top: auto; align-self: flex-start; }
+.cta:hover { background: #142847; }
+.card { background: var(--surface); border: 1px solid var(--hairline); border-radius: 14px; }
+.stats-card { padding: 16px 22px; flex-shrink: 0; }
+.stats-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; align-items: end; }
+.stat-label { font-size: 10px; color: var(--ink-subtle); letter-spacing: 0.14em; text-transform: uppercase; font-weight: 600; margin-bottom: 4px; }
+.stat-val { font-size: 18px; font-weight: 500; color: var(--ink); letter-spacing: -0.3px; }
+.highlights-card { padding: 18px 22px; flex: 1; min-height: 0; overflow: hidden; }
+.card-label { font-size: 10px; color: var(--ink-subtle); letter-spacing: 0.14em; text-transform: uppercase; font-weight: 600; margin-bottom: 14px; }
+.highlights { list-style: none; display: flex; flex-direction: column; gap: 12px; }
+.highlights li { padding-bottom: 12px; border-bottom: 1px solid var(--hairline-soft); position: relative; padding-left: 14px; }
+.highlights li::before { content: ''; display: inline-block; width: 5px; height: 5px; background: var(--accent); border-radius: 50%; position: absolute; left: 0; top: 8px; }
+.highlights li:last-child { border-bottom: none; padding-bottom: 0; }
+.h-name { font-size: 14px; font-weight: 500; color: var(--ink); letter-spacing: -0.15px; margin-bottom: 2px; }
+.h-desc { font-size: 13px; line-height: 1.45; color: var(--ink-muted); }
+.h-desc code, .why code { font-family: ui-monospace, 'JetBrains Mono', monospace; font-size: 12px; background: var(--surface-2); padding: 1px 6px; border-radius: 4px; color: var(--ink); }
+.sowhat { margin-top:14px; padding-top:12px; border-top:1px solid var(--hairline-soft); }
+.sowhat-label { font-size:10px; font-weight:600; letter-spacing:0.14em; text-transform:uppercase; color:var(--accent); display:block; margin-bottom:4px; }
+.sowhat p { font-size:13px; line-height:1.45; color:var(--ink-muted); }
+.github-card { max-width: 1100px; width: 100%; display: flex; flex-direction: column; align-items: center; gap: 24px; }
+.github-og { width: 100%; max-width: 1100px; aspect-ratio: 2 / 1; object-fit: cover; border-radius: 14px; border: 1px solid var(--hairline); background: var(--surface); }
+.github-meta { display: flex; flex-direction: column; align-items: center; gap: 16px; }
+.badges { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; }
+.badge { background: var(--surface); border: 1px solid var(--hairline); padding: 8px 14px; border-radius: 16px; font-size: 13px; color: var(--ink); }
+.multi-cards { display: flex; flex-direction: column; gap: 24px; max-width: 720px; width: 100%; }
+.panel-hero { display: flex; align-items: center; justify-content: center; text-align: center; padding: 0 40px; flex: 1; }
+.hero-block { max-width: 1400px; }
+.hero-eyebrow { font-size: 24px; font-weight: 600; color: var(--accent); letter-spacing: 0.14em; text-transform: uppercase; margin-bottom: 36px; }
+.hero-title { font-size: 128px; font-weight: 500; line-height: 1.0; letter-spacing: -3.6px; color: var(--ink); margin-bottom: 36px; }
+.hero-title .em { color: var(--accent); }
+.hero-sub { font-size: 40px; font-weight: 400; color: var(--ink-muted); margin-bottom: 60px; }
+.hero-sub b { color: var(--ink); font-weight: 500; }
+.hero-hint { font-size: 16px; color: var(--ink-subtle); }
+.panel-outro { display: flex; align-items: center; justify-content: center; text-align: center; padding: 0 40px; flex: 1; }
+.github-fallback { display: none; width: 100%; max-width: 1100px; aspect-ratio: 2 / 1; border-radius: 14px; border: 1px solid var(--hairline); background: linear-gradient(135deg, var(--surface) 0%, var(--surface-2) 100%); align-items: center; justify-content: center; padding: 40px; flex-direction: column; }
+.gf-content { text-align: center; display: flex; flex-direction: column; gap: 18px; align-items: center; }
+.gf-octocat { color: var(--accent); }
+.gf-name { font-family: 'Inter', sans-serif; font-size: 44px; font-weight: 500; letter-spacing: -1px; line-height: 1.1; }
+.gf-owner { color: var(--ink-muted); font-weight: 400; }
+.gf-slash { color: var(--ink-subtle); margin: 0 4px; }
+.gf-repo { color: var(--ink); }
+.gf-hint { font-size: 14px; color: var(--ink-subtle); }
+.rank-nav { position: relative; display: inline-flex; align-items: center; }
+.rank-trigger { cursor: pointer; user-select: none; padding: 4px 6px; border-radius: 4px; }
+.rank-trigger:hover, .rank-trigger:focus { color: var(--accent); outline: none; }
+.rank-dropdown { display: none; position: absolute; top: 100%; left: -4px; margin-top: 6px; background: var(--surface); border: 1px solid var(--hairline); border-radius: 10px; padding: 8px; box-shadow: 0 12px 32px rgba(15,23,42,0.12); grid-template-columns: repeat(4, 36px); gap: 4px; z-index: 100; min-width: 180px; }
+.rank-nav:hover .rank-dropdown, .rank-nav:focus-within .rank-dropdown { display: grid; }
+.rank-item { display: flex; align-items: center; justify-content: center; height: 30px; padding: 0 6px; font-family: ui-monospace, 'JetBrains Mono', monospace; font-size: 12px; color: var(--ink-subtle); text-decoration: none; border-radius: 6px; letter-spacing: 0.06em; font-weight: 500; }
+.rank-item:hover { background: var(--surface-2); color: var(--ink); }
+.rank-item.active { color: var(--canvas); background: var(--accent); }
+.panel-mc { background: var(--canvas); }
+.section-label { font-family: ui-monospace,'JetBrains Mono',monospace; font-size:12px; color:var(--ink-subtle); letter-spacing:0.06em; font-weight:500; padding:2px 8px; border:1px solid var(--hairline); border-radius:4px; }
+.section-title { font-size:16px; font-weight:500; color:var(--ink); letter-spacing:-0.2px; }
+.mc-card { background:var(--surface); border:1px solid var(--hairline); border-radius:14px; padding:22px 26px; display:flex; flex-direction:column; gap:10px; }
+.mc-eyebrow { font-size:11px; font-weight:600; color:var(--accent); letter-spacing:0.14em; text-transform:uppercase; }
+.mc-title { font-size:20px; font-weight:500; color:var(--ink); letter-spacing:-0.3px; line-height:1.2; }
+.mc-body { font-size:14px; line-height:1.55; color:var(--ink-muted); }
+.mc-link { font-size:13px; color:var(--accent); text-decoration:none; border-bottom:1px solid var(--hairline); display:inline-block; margin-top:4px; }
+.mc-link:hover { border-bottom-color:var(--accent); }
+.outro-inner { max-width:900px; display:flex; flex-direction:column; gap:18px; align-items:center; }
+.outro-logo { font-size:32px; font-weight:500; color:var(--ink); letter-spacing:-0.5px; }
+.outro-tagline { font-size:18px; color:var(--ink-muted); }
+.outro-date { font-size:14px; color:var(--ink-subtle); font-family:ui-monospace,'JetBrains Mono',monospace; }
+.outro-note { font-size:12px; color:var(--ink-subtle); max-width:720px; line-height:1.6; }
+.wp-panel { min-height:100vh; scroll-snap-align:start; scroll-snap-stop:always; display:flex; align-items:center; justify-content:center; padding:40px 56px; background:var(--canvas); }
+.wp-poster { position:relative; width:100%; max-width:1040px; display:grid; grid-template-columns:340px 1fr; gap:46px; align-items:start; padding:38px 50px 30px; background:radial-gradient(120% 130% at 50% 0%,#f3e8c6 0%,#e7d6ab 48%,#d8c08c 100%); border:2px solid #6b4a23; border-radius:4px; box-shadow:0 0 0 9px #e7d6ab,0 0 0 11px #5b3f1f,0 26px 60px rgba(40,26,10,.32),inset 0 0 120px rgba(120,80,30,.40); color:#2b1c10; }
+.wp-poster::before { content:""; position:absolute; inset:0; pointer-events:none; border-radius:4px; background:radial-gradient(55% 35% at 10% 6%,rgba(90,55,20,.18),transparent 60%),radial-gradient(50% 32% at 94% 14%,rgba(90,55,20,.16),transparent 60%),radial-gradient(45% 28% at 50% 100%,rgba(70,40,15,.26),transparent 70%); mix-blend-mode:multiply; }
+.wp-poster > * { position:relative; z-index:1 }
+.wp-wanted { font-family:'Rye',serif; line-height:.9; font-size:clamp(58px,8.5vw,104px); color:#3a240f; text-shadow:1px 1px 0 #c9b074,2px 3px 0 rgba(0,0,0,.10); }
+.wp-header { display:flex; flex-direction:column; gap:10px; padding-top:4px; }
+.wp-subhead { font-family:'Special Elite',monospace; font-size:14px; color:#5b3f1f; letter-spacing:.06em; }
+.wp-charges { display:flex; flex-direction:column; gap:20px; }
+.wp-charge { display:flex; flex-direction:column; gap:4px; border-bottom:2px dotted rgba(91,63,31,.50); padding-bottom:16px; }
+.wp-charge:last-child { border-bottom:none; padding-bottom:0; }
+.wp-charge-name { font-family:'Rye',serif; font-size:clamp(16px,2.0vw,22px); color:#2b1c10; line-height:1.1; }
+.wp-charge-crime { font-family:'Special Elite',monospace; font-size:13px; line-height:1.65; color:#3a240f; }
+.wp-charge-reward { font-family:'Special Elite',monospace; font-size:13px; color:#7a3b12; font-weight:bold; }
+.wp-link { font-family:'Special Elite',monospace; font-size:12px; color:#7a3b12; text-decoration:none; border-bottom:1px solid #7a3b12; }
+.wp-link:hover { border-bottom-color:#3a240f; }
+.panel-inner { padding: 36px 56px; display: flex; flex-direction: column; gap: 28px; }
+.section-header { display: flex; flex-direction: column; gap: 4px; }
+.section-icon { font-size: 32px; display: block; margin-bottom: 4px; }
+.section-sub { font-size: 14px; color: var(--ink-muted); }
+@media(max-width:860px) { .wp-poster { grid-template-columns:1fr; gap:24px; padding:30px 26px 24px; } .wp-panel { padding:28px 18px; } }
+@media (max-width: 1100px) { .panel-body { grid-template-columns: 1fr; gap: 28px; padding: 28px 32px 36px; } .title { font-size: 30px; letter-spacing: -0.6px; } .hero-title { font-size: 88px; letter-spacing: -2.4px; } .hero-sub { font-size: 28px; } .hero-eyebrow { font-size: 18px; } .panel-header { padding: 12px 24px; } }
+@media (max-width: 700px) { .panel-header { flex-direction: column; align-items: flex-start; gap: 8px; padding: 12px 18px; } .ph-dots { flex-wrap: wrap; } .title { font-size: 24px; } .hero-title { font-size: 60px; letter-spacing: -1.6px; } .hero-sub { font-size: 22px; } .panel-body { padding: 24px 18px 28px; } .panel-body-centered { padding: 24px 18px; } .panel-inner { padding: 24px 18px; } }
+</style>
+</head>
+
+<body>
+<section id="hero" data-type="hero">
+<div class="panel">
+  <div class="panel-hero">
+    <div class="hero-block">
+      <div class="hero-eyebrow">The Next New Thing</div>
+      <div class="hero-title">DEC <span class="em">29</span></div>
+      <div class="hero-sub">GitHub · <b>Labs</b> · Buzz</div>
+      <div class="hero-hint">Scroll to explore ↓</div>
+    </div>
+  </div>
+</div>
+</section>
+<!-- ═══════════ REPO 01 — AgentlyLabs/OpenFactory ═══════════ -->
+<section id="r-01" data-repo="r-01" data-type="summary">
+<div class="panel">
+  <div class="panel-header">
+    <div class="ph-left">
+      <span class="rank">01</span>
+      <a class="repo-name" href="https://github.com/AgentlyLabs/OpenFactory">
+        <span class="owner">AgentlyLabs</span><span class="slash">/</span><span class="name">OpenFactory</span>
+      </a>
+    </div>
+    <div class="ph-dots">
+      <a class="dot active" href="#r-01">Summary</a>
+      <a class="dot" href="#r-01-gh">GitHub</a>
+    </div>
+  </div>
+  <div class="panel-body">
+    <div class="summary-left">
+      <div>
+        <div class="eyebrow">Hot Repos · #01 · JavaScript · MIT · Created Dec 24 · New · Coding-agent orchestration</div>
+        <div class="title">OpenFactory: One Terminal for Your Claude Code, Codex and Grok Plans</div>
+        <div class="why-label">Why it matters</div>
+        <div class="why"><b>973 stars, 122 forks (~13%), JavaScript, MIT, created Dec 24, owned by the Agently organization.</b> The README (read) pitches “the open standard for AI factories”: one terminal that connects Claude Code, Codex, Grok and other agent CLIs you already pay for, shows each plan’s five-hour and weekly limits, lets one agent build and another review, and keeps roles, workflows, checks and limits as plain files you own. It installs from npm (<code>@agentlylabs/openfactory</code>) and says it has zero dependencies. The README links to its maker’s site with campaign tracking parameters, so this is a company launch, not a hobby repo. Nothing was run.</div>
+      </div>
+      <a class="cta" href="https://github.com/AgentlyLabs/OpenFactory" target="_blank">View on GitHub →</a>
+    </div>
+    <div class="summary-right">
+      <div class="card stats-card">
+        <div class="stats-row">
+          <div><div class="stat-label">Stars</div><div class="stat-val" data-gh="AgentlyLabs/OpenFactory" data-role="stat" data-base="973">973</div></div>
+          <div><div class="stat-label">Language</div><div class="stat-val">JavaScript</div></div>
+          <div><div class="stat-label">License</div><div class="stat-val">MIT</div></div>
+        </div>
+      </div>
+      <div class="card highlights-card">
+        <div class="card-label">Highlights</div>
+        <ul class="highlights"><li><div class="h-name">What it is</div><div class="h-desc">Per the README: a terminal tool that lists your connected AI accounts and their usage limits, routes work between agents, and stores “six building blocks” (roles, workflows, checks, limits, a standard, numbers) as files in your repo.</div></li><li><div class="h-name">Caution</div><div class="h-desc">A 13% fork rate on a days-old repo, plus first-party promotion, is a reason to wait for independent write-ups. The “open standard” wording is the vendor’s own; no other project is named as adopting it.</div></li></ul>
+        <div class="sowhat"><span class="sowhat-label">So what?</span><p>It targets a real chore, juggling several agent subscriptions and their quotas. Try it on a throwaway project; treat the “standard” claim as marketing until others adopt it.</p></div>
+      </div>
+    </div>
+  </div>
+</div>
+</section>
+
+<section id="r-01-gh" data-repo="r-01" data-type="github">
+<div class="panel">
+  <div class="panel-header">
+    <div class="ph-left">
+      <span class="rank">01</span>
+      <a class="repo-name" href="https://github.com/AgentlyLabs/OpenFactory">
+        <span class="owner">AgentlyLabs</span><span class="slash">/</span><span class="name">OpenFactory</span>
+      </a>
+    </div>
+    <div class="ph-dots">
+      <a class="dot" href="#r-01">Summary</a>
+      <a class="dot active" href="#r-01-gh">GitHub</a>
+    </div>
+  </div>
+  <div class="panel-body-centered">
+    <div class="github-card">
+      <img class="github-og" src="https://opengraph.githubassets.com/1/AgentlyLabs/OpenFactory" alt="AgentlyLabs/OpenFactory" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+      <div class="github-fallback">
+        <div class="gf-content">
+          <svg class="gf-octocat" width="64" height="64" viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56v-2.1c-3.2.7-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.18-3.09-.12-.29-.51-1.46.11-3.04 0 0 .97-.31 3.18 1.18.92-.26 1.91-.39 2.89-.39.98 0 1.97.13 2.89.39 2.2-1.49 3.17-1.18 3.17-1.18.63 1.58.23 2.75.12 3.04.74.8 1.18 1.83 1.18 3.09 0 4.42-2.69 5.39-5.25 5.68.41.35.78 1.04.78 2.1v3.11c0 .31.21.67.8.55C20.71 21.39 24 17.08 24 12 24 5.65 18.85.5 12 .5z"/></svg>
+          <div class="gf-name"><span class="gf-owner">AgentlyLabs</span><span class="gf-slash">/</span><span class="gf-repo">OpenFactory</span></div>
+          <div class="gf-hint">github.com</div>
+        </div>
+      </div>
+      <div class="github-meta">
+        <div class="badges">
+          <span class="badge">JavaScript</span>
+          <span class="badge">MIT</span>
+          <span class="badge" data-gh="AgentlyLabs/OpenFactory" data-role="badge" data-base="973">★ 973</span>
+        </div>
+        <div class="btn-row">
+          <a class="vbtn" href="https://github.com/AgentlyLabs/OpenFactory" target="_blank">View on GitHub</a>
+          <a class="vbtn cta-alt" href="https://github.com/AgentlyLabs/OpenFactory" target="_blank">⭐ Star</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+</section>
+
+
+<!-- ═══════════ REPO 02 — devzeroo/PacketTriage ═══════════ -->
+<section id="r-02" data-repo="r-02" data-type="summary">
+<div class="panel">
+  <div class="panel-header">
+    <div class="ph-left">
+      <span class="rank">02</span>
+      <a class="repo-name" href="https://github.com/devzeroo/PacketTriage">
+        <span class="owner">devzeroo</span><span class="slash">/</span><span class="name">PacketTriage</span>
+      </a>
+    </div>
+    <div class="ph-dots">
+      <a class="dot active" href="#r-02">Summary</a>
+      <a class="dot" href="#r-02-gh">GitHub</a>
+    </div>
+  </div>
+  <div class="panel-body">
+    <div class="summary-left">
+      <div>
+        <div class="eyebrow">Hot Repos · #02 · JavaScript · AGPL-3.0 · Created Dec 23 · New · Network forensics (DFIR)</div>
+        <div class="title">PacketTriage: Open a PCAP in Your Browser, Get Plain-Language Diagnoses</div>
+        <div class="why-label">Why it matters</div>
+        <div class="why"><b>957 stars, only 20 forks (~2%), JavaScript, AGPL-3.0, created Dec 23.</b> Per the README (read), you open a packet capture in the browser (or one downloaded <code>.html</code> file that works offline), and it names what is broken, explains it in plain words, shows the packets as evidence and gives the Wireshark filter to check it. It advertises 330 detection signatures, four built-in example captures and a UI in English, Portuguese and Spanish, and says the capture is never uploaded. It is labelled <b>beta</b>, and the README admits most tests use synthetic traffic with only 62 public real captures. The low fork rate looks more like a normal tool than the others on this page; we did not verify the star history.</div>
+      </div>
+      <a class="cta" href="https://github.com/devzeroo/PacketTriage" target="_blank">View on GitHub →</a>
+    </div>
+    <div class="summary-right">
+      <div class="card stats-card">
+        <div class="stats-row">
+          <div><div class="stat-label">Stars</div><div class="stat-val" data-gh="devzeroo/PacketTriage" data-role="stat" data-base="957">957</div></div>
+          <div><div class="stat-label">Language</div><div class="stat-val">JavaScript</div></div>
+          <div><div class="stat-label">License</div><div class="stat-val">AGPL-3.0</div></div>
+        </div>
+      </div>
+      <div class="card highlights-card">
+        <div class="card-label">Highlights</div>
+        <ul class="highlights"><li><div class="h-name">What it is</div><div class="h-desc">A pre-Wireshark triage step: it reads a file you captured (it does not sniff live traffic), flags problems such as an unanswered SYN to a database port, and phrases each as a lead to confirm.</div></li><li><div class="h-name">Caution</div><div class="h-desc">The author states diagnoses are “a lead to confirm, not forensic proof”, and that monitoring agents, updaters and CDNs can look like attacks. Accuracy numbers are the author’s, in <code>library/ACCURACY.md</code>; we did not check them.</div></li></ul>
+        <div class="sowhat"><span class="sowhat-label">So what?</span><p>Useful as a second pair of eyes for on-call network debugging. Do not paste sensitive captures into any hosted copy; use the offline file if the data matters.</p></div>
+      </div>
+    </div>
+  </div>
+</div>
+</section>
+
+<section id="r-02-gh" data-repo="r-02" data-type="github">
+<div class="panel">
+  <div class="panel-header">
+    <div class="ph-left">
+      <span class="rank">02</span>
+      <a class="repo-name" href="https://github.com/devzeroo/PacketTriage">
+        <span class="owner">devzeroo</span><span class="slash">/</span><span class="name">PacketTriage</span>
+      </a>
+    </div>
+    <div class="ph-dots">
+      <a class="dot" href="#r-02">Summary</a>
+      <a class="dot active" href="#r-02-gh">GitHub</a>
+    </div>
+  </div>
+  <div class="panel-body-centered">
+    <div class="github-card">
+      <img class="github-og" src="https://opengraph.githubassets.com/1/devzeroo/PacketTriage" alt="devzeroo/PacketTriage" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+      <div class="github-fallback">
+        <div class="gf-content">
+          <svg class="gf-octocat" width="64" height="64" viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56v-2.1c-3.2.7-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.18-3.09-.12-.29-.51-1.46.11-3.04 0 0 .97-.31 3.18 1.18.92-.26 1.91-.39 2.89-.39.98 0 1.97.13 2.89.39 2.2-1.49 3.17-1.18 3.17-1.18.63 1.58.23 2.75.12 3.04.74.8 1.18 1.83 1.18 3.09 0 4.42-2.69 5.39-5.25 5.68.41.35.78 1.04.78 2.1v3.11c0 .31.21.67.8.55C20.71 21.39 24 17.08 24 12 24 5.65 18.85.5 12 .5z"/></svg>
+          <div class="gf-name"><span class="gf-owner">devzeroo</span><span class="gf-slash">/</span><span class="gf-repo">PacketTriage</span></div>
+          <div class="gf-hint">github.com</div>
+        </div>
+      </div>
+      <div class="github-meta">
+        <div class="badges">
+          <span class="badge">JavaScript</span>
+          <span class="badge">AGPL-3.0</span>
+          <span class="badge" data-gh="devzeroo/PacketTriage" data-role="badge" data-base="957">★ 957</span>
+        </div>
+        <div class="btn-row">
+          <a class="vbtn" href="https://github.com/devzeroo/PacketTriage" target="_blank">View on GitHub</a>
+          <a class="vbtn cta-alt" href="https://github.com/devzeroo/PacketTriage" target="_blank">⭐ Star</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+</section>
+
+
+<!-- ═══════════ REPO 03 — zhinea/tinydroid ═══════════ -->
+<section id="r-03" data-repo="r-03" data-type="summary">
+<div class="panel">
+  <div class="panel-header">
+    <div class="ph-left">
+      <span class="rank">03</span>
+      <a class="repo-name" href="https://github.com/zhinea/tinydroid">
+        <span class="owner">zhinea</span><span class="slash">/</span><span class="name">tinydroid</span>
+      </a>
+    </div>
+    <div class="ph-dots">
+      <a class="dot active" href="#r-03">Summary</a>
+      <a class="dot" href="#r-03-gh">GitHub</a>
+    </div>
+  </div>
+  <div class="panel-body">
+    <div class="summary-left">
+      <div>
+        <div class="eyebrow">Hot Repos · #03 · C · PolyForm Noncommercial · Created Dec 28 · New · Android app compatibility layer</div>
+        <div class="title">Tinydroid: Android 11 Apps on Windows or Linux in a Few MB of RAM</div>
+        <div class="why-label">Why it matters</div>
+        <div class="why"><b>905 stars, 122 forks (~13%), C, created Dec 28, one day old.</b> The README (read) calls it “not an emulator” but a Wine-style compatibility layer: no virtual machine, no kernel to boot, drag an APK into a window. It claims 6 MB for Markor versus 2,962 MB in Android Studio’s emulator, and ~25 MB on average over 84 open-source apps. Of 368 F-Droid apps tried, it says 169 do what they are for, 179 start but want an account, a server or a second device, and 20 do not work. No camera, Bluetooth, Google Play or 32-bit libraries. GitHub shows the license as NOASSERTION because it is <b>PolyForm Noncommercial 1.0.0</b>: free for personal use, a paid license for business. The README also warns it is unrelated to any crypto token named Tinydroid.</div>
+      </div>
+      <a class="cta" href="https://github.com/zhinea/tinydroid" target="_blank">View on GitHub →</a>
+    </div>
+    <div class="summary-right">
+      <div class="card stats-card">
+        <div class="stats-row">
+          <div><div class="stat-label">Stars</div><div class="stat-val" data-gh="zhinea/tinydroid" data-role="stat" data-base="905">905</div></div>
+          <div><div class="stat-label">Language</div><div class="stat-val">C</div></div>
+          <div><div class="stat-label">License</div><div class="stat-val">NOASSERTION</div></div>
+        </div>
+      </div>
+      <div class="card highlights-card">
+        <div class="card-label">Highlights</div>
+        <ul class="highlights"><li><div class="h-name">What it is</div><div class="h-desc">A Windows/Linux (and browser) host that runs Android 11 (API 30) apps in one process. “Experimental”, per the author.</div></li><li><div class="h-name">Caution</div><div class="h-desc">Not open source in the usual sense (noncommercial license). Unsigned Windows binary that Defender may flag, per the README. The memory figures are the author’s and a day-old repo with 905 stars is worth treating warily; the README itself flags a token scam using the name.</div></li></ul>
+        <div class="sowhat"><span class="sowhat-label">So what?</span><p>If the numbers hold, it is a cheap way to try F-Droid apps on a PC. Verify on your own apps before relying on it, and read the license before any commercial use.</p></div>
+      </div>
+    </div>
+  </div>
+</div>
+</section>
+
+<section id="r-03-gh" data-repo="r-03" data-type="github">
+<div class="panel">
+  <div class="panel-header">
+    <div class="ph-left">
+      <span class="rank">03</span>
+      <a class="repo-name" href="https://github.com/zhinea/tinydroid">
+        <span class="owner">zhinea</span><span class="slash">/</span><span class="name">tinydroid</span>
+      </a>
+    </div>
+    <div class="ph-dots">
+      <a class="dot" href="#r-03">Summary</a>
+      <a class="dot active" href="#r-03-gh">GitHub</a>
+    </div>
+  </div>
+  <div class="panel-body-centered">
+    <div class="github-card">
+      <img class="github-og" src="https://opengraph.githubassets.com/1/zhinea/tinydroid" alt="zhinea/tinydroid" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+      <div class="github-fallback">
+        <div class="gf-content">
+          <svg class="gf-octocat" width="64" height="64" viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56v-2.1c-3.2.7-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.18-3.09-.12-.29-.51-1.46.11-3.04 0 0 .97-.31 3.18 1.18.92-.26 1.91-.39 2.89-.39.98 0 1.97.13 2.89.39 2.2-1.49 3.17-1.18 3.17-1.18.63 1.58.23 2.75.12 3.04.74.8 1.18 1.83 1.18 3.09 0 4.42-2.69 5.39-5.25 5.68.41.35.78 1.04.78 2.1v3.11c0 .31.21.67.8.55C20.71 21.39 24 17.08 24 12 24 5.65 18.85.5 12 .5z"/></svg>
+          <div class="gf-name"><span class="gf-owner">zhinea</span><span class="gf-slash">/</span><span class="gf-repo">tinydroid</span></div>
+          <div class="gf-hint">github.com</div>
+        </div>
+      </div>
+      <div class="github-meta">
+        <div class="badges">
+          <span class="badge">C</span>
+          <span class="badge">NOASSERTION</span>
+          <span class="badge" data-gh="zhinea/tinydroid" data-role="badge" data-base="905">★ 905</span>
+        </div>
+        <div class="btn-row">
+          <a class="vbtn" href="https://github.com/zhinea/tinydroid" target="_blank">View on GitHub</a>
+          <a class="vbtn cta-alt" href="https://github.com/zhinea/tinydroid" target="_blank">⭐ Star</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+</section>
+
+
+<!-- ═══════════ REPO 04 — Het-Bhavsar/loop0 ═══════════ -->
+<section id="r-04" data-repo="r-04" data-type="summary">
+<div class="panel">
+  <div class="panel-header">
+    <div class="ph-left">
+      <span class="rank">04</span>
+      <a class="repo-name" href="https://github.com/Het-Bhavsar/loop0">
+        <span class="owner">Het-Bhavsar</span><span class="slash">/</span><span class="name">loop0</span>
+      </a>
+    </div>
+    <div class="ph-dots">
+      <a class="dot active" href="#r-04">Summary</a>
+      <a class="dot" href="#r-04-gh">GitHub</a>
+    </div>
+  </div>
+  <div class="panel-body">
+    <div class="summary-left">
+      <div>
+        <div class="eyebrow">Hot Repos · #04 · C · CERN-OHL-S-2.0 · Created Dec 24 · New · Open hardware</div>
+        <div class="title">LOOPØ: An Open Wrist Band With No Screen and Your Raw Data</div>
+        <div class="why-label">Why it matters</div>
+        <div class="why"><b>733 stars, 136 forks (~19%), C, CERN-OHL-S-2.0, created Dec 24.</b> The README (read) describes a screenless band that records pulse light, ECG, motion and skin temperature and hands the raw data to you over Bluetooth in a documented format, with no account or cloud. It claims about 23 days of on-band storage “by calculation”, and carries an OSHWA certification mark. The design is not built yet: the “Where it stands” table says the boards are routed with zero design-rule errors but no maker has confirmed them, firmware has never run on a chip, and the antenna is only simulated. The 19% fork rate is the highest on this page; we did not verify the star history.</div>
+      </div>
+      <a class="cta" href="https://github.com/Het-Bhavsar/loop0" target="_blank">View on GitHub →</a>
+    </div>
+    <div class="summary-right">
+      <div class="card stats-card">
+        <div class="stats-row">
+          <div><div class="stat-label">Stars</div><div class="stat-val" data-gh="Het-Bhavsar/loop0" data-role="stat" data-base="733">733</div></div>
+          <div><div class="stat-label">Language</div><div class="stat-val">C</div></div>
+          <div><div class="stat-label">License</div><div class="stat-val">CERN-OHL-S-2.0</div></div>
+        </div>
+      </div>
+      <div class="card highlights-card">
+        <div class="card-label">Highlights</div>
+        <ul class="highlights"><li><div class="h-name">What it is</div><div class="h-desc">Schematics, routed boards, case CAD, firmware, phone app and data format, under CERN-OHL-S (hardware) and Apache-2.0 (software), per the README.</div></li><li><div class="h-name">Caution</div><div class="h-desc">Marked “for research, not a medical device”. Everything is paper-validated; the README’s own comparison with a WHOOP 5.0 is the author’s claim.</div></li></ul>
+        <div class="sowhat"><span class="sowhat-label">So what?</span><p>A real option for builders who want unfiltered biosignals, but expect a long road to a working band. Read <code>docs/open-items.md</code> before ordering boards.</p></div>
+      </div>
+    </div>
+  </div>
+</div>
+</section>
+
+<section id="r-04-gh" data-repo="r-04" data-type="github">
+<div class="panel">
+  <div class="panel-header">
+    <div class="ph-left">
+      <span class="rank">04</span>
+      <a class="repo-name" href="https://github.com/Het-Bhavsar/loop0">
+        <span class="owner">Het-Bhavsar</span><span class="slash">/</span><span class="name">loop0</span>
+      </a>
+    </div>
+    <div class="ph-dots">
+      <a class="dot" href="#r-04">Summary</a>
+      <a class="dot active" href="#r-04-gh">GitHub</a>
+    </div>
+  </div>
+  <div class="panel-body-centered">
+    <div class="github-card">
+      <img class="github-og" src="https://opengraph.githubassets.com/1/Het-Bhavsar/loop0" alt="Het-Bhavsar/loop0" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+      <div class="github-fallback">
+        <div class="gf-content">
+          <svg class="gf-octocat" width="64" height="64" viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56v-2.1c-3.2.7-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.18-3.09-.12-.29-.51-1.46.11-3.04 0 0 .97-.31 3.18 1.18.92-.26 1.91-.39 2.89-.39.98 0 1.97.13 2.89.39 2.2-1.49 3.17-1.18 3.17-1.18.63 1.58.23 2.75.12 3.04.74.8 1.18 1.83 1.18 3.09 0 4.42-2.69 5.39-5.25 5.68.41.35.78 1.04.78 2.1v3.11c0 .31.21.67.8.55C20.71 21.39 24 17.08 24 12 24 5.65 18.85.5 12 .5z"/></svg>
+          <div class="gf-name"><span class="gf-owner">Het-Bhavsar</span><span class="gf-slash">/</span><span class="gf-repo">loop0</span></div>
+          <div class="gf-hint">github.com</div>
+        </div>
+      </div>
+      <div class="github-meta">
+        <div class="badges">
+          <span class="badge">C</span>
+          <span class="badge">CERN-OHL-S-2.0</span>
+          <span class="badge" data-gh="Het-Bhavsar/loop0" data-role="badge" data-base="733">★ 733</span>
+        </div>
+        <div class="btn-row">
+          <a class="vbtn" href="https://github.com/Het-Bhavsar/loop0" target="_blank">View on GitHub</a>
+          <a class="vbtn cta-alt" href="https://github.com/Het-Bhavsar/loop0" target="_blank">⭐ Star</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+</section>
+
+
+<!-- ═══════════ REPO 05 — AliSharjeell/BUADive ═══════════ -->
+<section id="r-05" data-repo="r-05" data-type="summary">
+<div class="panel">
+  <div class="panel-header">
+    <div class="ph-left">
+      <span class="rank">05</span>
+      <a class="repo-name" href="https://github.com/AliSharjeell/BUADive">
+        <span class="owner">AliSharjeell</span><span class="slash">/</span><span class="name">BUADive</span>
+      </a>
+    </div>
+    <div class="ph-dots">
+      <a class="dot active" href="#r-05">Summary</a>
+      <a class="dot" href="#r-05-gh">GitHub</a>
+    </div>
+  </div>
+  <div class="panel-body">
+    <div class="summary-left">
+      <div>
+        <div class="eyebrow">Hot Repos · #05 · Rust · No license shown · Created Dec 25 · New · Computer-use agent</div>
+        <div class="title">BUA Dive: A Rust Computer-Use Agent That Reuses Your Existing AI Subscriptions</div>
+        <div class="why-label">Why it matters</div>
+        <div class="why"><b>698 stars, 111 forks (~16%), Rust, created Dec 25. GitHub shows no license.</b> The README (read) describes a voice-and-text desktop agent for Windows, macOS and Linux that can drive your apps while you talk (“Alt+Shift+Space”), with “bring your own subscription” provider login for Codex, Claude Code, Antigravity, Cursor, OpenCode, Grok, Kiro and Pi, or your own API key. It says it adds no subscription fee, and that your provider’s quotas and charges still apply. It lists benchmarks and a demo video; we ran nothing and did not check the numbers.</div>
+      </div>
+      <a class="cta" href="https://github.com/AliSharjeell/BUADive" target="_blank">View on GitHub →</a>
+    </div>
+    <div class="summary-right">
+      <div class="card stats-card">
+        <div class="stats-row">
+          <div><div class="stat-label">Stars</div><div class="stat-val" data-gh="AliSharjeell/BUADive" data-role="stat" data-base="698">698</div></div>
+          <div><div class="stat-label">Language</div><div class="stat-val">Rust</div></div>
+          <div><div class="stat-label">License</div><div class="stat-val">No license shown</div></div>
+        </div>
+      </div>
+      <div class="card highlights-card">
+        <div class="card-label">Highlights</div>
+        <ul class="highlights"><li><div class="h-name">What it is</div><div class="h-desc">A desktop agent that sends screen context and instructions to whichever model access you connect. Stops after three consecutive no-progress planning turns, per the README.</div></li><li><div class="h-name">Caution</div><div class="h-desc">No license means no clear right to reuse the code. A tool that can click and type in every app, wired to your logged-in coding agents, deserves the same caution as any computer-use agent; fork rate is high for a three-day-old repo.</div></li></ul>
+        <div class="sowhat"><span class="sowhat-label">So what?</span><p>Interesting for the subscription-reuse angle, but treat it as an unlicensed early project: do not run it on a machine with accounts you care about.</p></div>
+      </div>
+    </div>
+  </div>
+</div>
+</section>
+
+<section id="r-05-gh" data-repo="r-05" data-type="github">
+<div class="panel">
+  <div class="panel-header">
+    <div class="ph-left">
+      <span class="rank">05</span>
+      <a class="repo-name" href="https://github.com/AliSharjeell/BUADive">
+        <span class="owner">AliSharjeell</span><span class="slash">/</span><span class="name">BUADive</span>
+      </a>
+    </div>
+    <div class="ph-dots">
+      <a class="dot" href="#r-05">Summary</a>
+      <a class="dot active" href="#r-05-gh">GitHub</a>
+    </div>
+  </div>
+  <div class="panel-body-centered">
+    <div class="github-card">
+      <img class="github-og" src="https://opengraph.githubassets.com/1/AliSharjeell/BUADive" alt="AliSharjeell/BUADive" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+      <div class="github-fallback">
+        <div class="gf-content">
+          <svg class="gf-octocat" width="64" height="64" viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56v-2.1c-3.2.7-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.18-3.09-.12-.29-.51-1.46.11-3.04 0 0 .97-.31 3.18 1.18.92-.26 1.91-.39 2.89-.39.98 0 1.97.13 2.89.39 2.2-1.49 3.17-1.18 3.17-1.18.63 1.58.23 2.75.12 3.04.74.8 1.18 1.83 1.18 3.09 0 4.42-2.69 5.39-5.25 5.68.41.35.78 1.04.78 2.1v3.11c0 .31.21.67.8.55C20.71 21.39 24 17.08 24 12 24 5.65 18.85.5 12 .5z"/></svg>
+          <div class="gf-name"><span class="gf-owner">AliSharjeell</span><span class="gf-slash">/</span><span class="gf-repo">BUADive</span></div>
+          <div class="gf-hint">github.com</div>
+        </div>
+      </div>
+      <div class="github-meta">
+        <div class="badges">
+          <span class="badge">Rust</span>
+          <span class="badge">No license shown</span>
+          <span class="badge" data-gh="AliSharjeell/BUADive" data-role="badge" data-base="698">★ 698</span>
+        </div>
+        <div class="btn-row">
+          <a class="vbtn" href="https://github.com/AliSharjeell/BUADive" target="_blank">View on GitHub</a>
+          <a class="vbtn cta-alt" href="https://github.com/AliSharjeell/BUADive" target="_blank">⭐ Star</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+</section>
+
+
+<!-- ═══════════ REPO 06 — sherwinvishesh/bungee ═══════════ -->
+<section id="r-06" data-repo="r-06" data-type="summary">
+<div class="panel">
+  <div class="panel-header">
+    <div class="ph-left">
+      <span class="rank">06</span>
+      <a class="repo-name" href="https://github.com/sherwinvishesh/bungee">
+        <span class="owner">sherwinvishesh</span><span class="slash">/</span><span class="name">bungee</span>
+      </a>
+    </div>
+    <div class="ph-dots">
+      <a class="dot active" href="#r-06">Summary</a>
+      <a class="dot" href="#r-06-gh">GitHub</a>
+    </div>
+  </div>
+  <div class="panel-body">
+    <div class="summary-left">
+      <div>
+        <div class="eyebrow">Hot Repos · #06 · TypeScript · Apache-2.0 · Created Dec 23 · New · Desktop agent with undo</div>
+        <div class="title">Bungee: A Desktop Agent You Can Rewind</div>
+        <div class="why-label">Why it matters</div>
+        <div class="why"><b>695 stars, 112 forks (~16%), TypeScript, Apache-2.0, created Dec 23.</b> The README (read) describes an open-source desktop agent for macOS (Apple silicon, macOS 14+) and Linux (X11): speak or type a job, it clicks and types in your apps, and “snap back” undoes steps because each is recorded first. It can use a local model or a cloud model with your own key, claims no telemetry, and exposes itself to Claude Code, Codex and Antigravity over MCP. It says 107 of 118 benchmark runs on Dec 25 went right (the author’s own test). Status is “1.0.0, the first release. It is early”: built and tested on one Mac, the Linux app run once by its author, the Windows app never run.</div>
+      </div>
+      <a class="cta" href="https://github.com/sherwinvishesh/bungee" target="_blank">View on GitHub →</a>
+    </div>
+    <div class="summary-right">
+      <div class="card stats-card">
+        <div class="stats-row">
+          <div><div class="stat-label">Stars</div><div class="stat-val" data-gh="sherwinvishesh/bungee" data-role="stat" data-base="695">695</div></div>
+          <div><div class="stat-label">Language</div><div class="stat-val">TypeScript</div></div>
+          <div><div class="stat-label">License</div><div class="stat-val">Apache-2.0</div></div>
+        </div>
+      </div>
+      <div class="card highlights-card">
+        <div class="card-label">Highlights</div>
+        <ul class="highlights"><li><div class="h-name">What it is</div><div class="h-desc">An agent plus an action log that can restore text fields, toggles, clipboard, windows it opened and files it moved or binned (kept 7 days, up to 2 GB), per the README.</div></li><li><div class="h-name">Caution</div><div class="h-desc">The README lists what snap back will not undo (see “Snap back, and its limits”), so it is not a safety net for irreversible actions like sent messages. Test results are self-reported.</div></li></ul>
+        <div class="sowhat"><span class="sowhat-label">So what?</span><p>The undo idea is the useful part for anyone worried about agents acting on their desktop. Try it on a spare machine and read the limits first.</p></div>
+      </div>
+    </div>
+  </div>
+</div>
+</section>
+
+<section id="r-06-gh" data-repo="r-06" data-type="github">
+<div class="panel">
+  <div class="panel-header">
+    <div class="ph-left">
+      <span class="rank">06</span>
+      <a class="repo-name" href="https://github.com/sherwinvishesh/bungee">
+        <span class="owner">sherwinvishesh</span><span class="slash">/</span><span class="name">bungee</span>
+      </a>
+    </div>
+    <div class="ph-dots">
+      <a class="dot" href="#r-06">Summary</a>
+      <a class="dot active" href="#r-06-gh">GitHub</a>
+    </div>
+  </div>
+  <div class="panel-body-centered">
+    <div class="github-card">
+      <img class="github-og" src="https://opengraph.githubassets.com/1/sherwinvishesh/bungee" alt="sherwinvishesh/bungee" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+      <div class="github-fallback">
+        <div class="gf-content">
+          <svg class="gf-octocat" width="64" height="64" viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56v-2.1c-3.2.7-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.18-3.09-.12-.29-.51-1.46.11-3.04 0 0 .97-.31 3.18 1.18.92-.26 1.91-.39 2.89-.39.98 0 1.97.13 2.89.39 2.2-1.49 3.17-1.18 3.17-1.18.63 1.58.23 2.75.12 3.04.74.8 1.18 1.83 1.18 3.09 0 4.42-2.69 5.39-5.25 5.68.41.35.78 1.04.78 2.1v3.11c0 .31.21.67.8.55C20.71 21.39 24 17.08 24 12 24 5.65 18.85.5 12 .5z"/></svg>
+          <div class="gf-name"><span class="gf-owner">sherwinvishesh</span><span class="gf-slash">/</span><span class="gf-repo">bungee</span></div>
+          <div class="gf-hint">github.com</div>
+        </div>
+      </div>
+      <div class="github-meta">
+        <div class="badges">
+          <span class="badge">TypeScript</span>
+          <span class="badge">Apache-2.0</span>
+          <span class="badge" data-gh="sherwinvishesh/bungee" data-role="badge" data-base="695">★ 695</span>
+        </div>
+        <div class="btn-row">
+          <a class="vbtn" href="https://github.com/sherwinvishesh/bungee" target="_blank">View on GitHub</a>
+          <a class="vbtn cta-alt" href="https://github.com/sherwinvishesh/bungee" target="_blank">⭐ Star</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+</section>
+
+
+<section id="hot-models" data-type="section">
+<div class="panel panel-mc">
+  <div class="panel-header">
+    <div class="ph-left">
+      <span class="section-label">HM</span>
+      <span class="section-title">🧠 Hot Models</span>
+    </div>
+    <div class="ph-dots"><span class="dot active">Hot Models</span></div>
+  </div>
+  <div class="panel-inner">
+    <div class="section-header">
+      <span class="section-icon">🧠</span>
+      <div class="section-title">Hot Models</div>
+      <div class="section-sub">Unread this run: huggingface.co is blocked from the cloud runner (proxy HTTP 403). A gap, not a quiet day.</div>
+    </div>
+    <div class="multi-cards">
+<div class="mc-card"><div class="mc-eyebrow">Source unread · huggingface.co/api/models?sort=trendingScore</div><div class="mc-title">No Hot Models this issue</div><div class="mc-body">We do not infer models from second-hand mentions. Check <a href="https://huggingface.co/models?sort=trending" target="_blank">huggingface.co/models?sort=trending</a> directly. One open-weight model did surface through GitHub: see MAGI-2 under Lab Drops, where its weights page is unverified.</div></div>
+    </div>
+  </div>
+</div>
+</section>
+
+<section id="fresh-papers" data-type="section">
+<div class="panel panel-mc">
+  <div class="panel-header">
+    <div class="ph-left">
+      <span class="section-label">FP</span>
+      <span class="section-title">📄 Fresh Papers</span>
+    </div>
+    <div class="ph-dots"><span class="dot active">Fresh Papers</span></div>
+  </div>
+  <div class="panel-inner">
+    <div class="section-header">
+      <span class="section-icon">📄</span>
+      <div class="section-title">Fresh Papers</div>
+      <div class="section-sub">Unread this run: Hugging Face Daily Papers and arXiv are blocked from the cloud runner (proxy 403).</div>
+    </div>
+    <div class="multi-cards">
+<div class="mc-card"><div class="mc-eyebrow">Source unread · huggingface.co/api/daily_papers · export.arxiv.org</div><div class="mc-title">No Fresh Papers this issue</div><div class="mc-body">We list no papers we could not open. Check <a href="https://huggingface.co/papers" target="_blank">huggingface.co/papers</a> directly. The one research-style item we did read is the Anthropic alignment reports under Lab Drops.</div></div>
+    </div>
+  </div>
+</div>
+</section>
+
+<section id="lab-drops" data-type="section">
+<div class="panel panel-mc">
+  <div class="panel-header">
+    <div class="ph-left">
+      <span class="section-label">LD</span>
+      <span class="section-title">🚀 Lab Drops</span>
+    </div>
+    <div class="ph-dots"><span class="dot active">Lab Drops</span></div>
+  </div>
+  <div class="panel-inner">
+    <div class="section-header">
+      <span class="section-icon">🚀</span>
+      <div class="section-title">Lab Drops</div>
+      <div class="section-sub">Read: Anthropic newsroom (listing plus post pages; newest items Dec 21), the claude-code CHANGELOG, and the SandAI-org/MAGI-2 GitHub repo. Unread (blocked): OpenAI, Google/DeepMind, Mistral, Qwen, NVIDIA, Microsoft, AI2 and Hugging Face org feeds.</div>
+    </div>
+    <div class="multi-cards">
+<div class="mc-card"><div class="mc-eyebrow">Anthropic · Dec 21, 2026 · Models · Source: anthropic.com/claude-opus-5-6-and-sonnet-5-6</div><div class="mc-title">Claude Opus 5.6 and Sonnet 5.6</div><div class="mc-body">Per Anthropic’s post: Opus 5.6 is “a substantial improvement” on Opus 5.5 at the same price, with gains in vision, spatial work, front-end and 3D; Sonnet 5.6 is priced as Sonnet 5.5 and becomes the default on the Free plan. The post says safeguards cover biology, cybersecurity, LLM pretraining research and cryptography, usually by redirecting requests to an earlier model, and that general release of Opus 5.6 was held back to strengthen them. Holiday usage limits rise up to 2x on eligible paid plans Dec 21 to Jan 3. Benchmarks and the system card are Anthropic’s own and not independently checked. The claude-code CHANGELOG lists the new IDs (<code>claude-opus-5-6</code>, <code>claude-sonnet-5-6</code>) but its top entry is still 2.1.358.</div></div>
+<div class="mc-card"><div class="mc-eyebrow">Anthropic · Dec 17, 2026 · Science · Source: anthropic.com/conjectures</div><div class="mc-title">Claude Conjectures: an open catalog and up to $100M in grants</div><div class="mc-body">Anthropic says teams of Claude agents analysed public genomics data over two months, producing tens of thousands of candidate findings; several hundred curated “conjectures” are published in an open catalog, with grants of up to $100M for scientists to test them. Its own lab has “preliminary evidence” for four. Anthropic defines a conjecture as strongly supported but not experimentally confirmed, so treat these as leads, not results.</div></div>
+<div class="mc-card"><div class="mc-eyebrow">Anthropic · Dec 18 and Dec 21, 2026 · Safety/policy · Source: anthropic.com/news/expanding-safeguards-ai-research, /research/aligning-claude, /news/updating-claudes-constitution</div><div class="mc-title">Safeguards on AI research, two alignment reports, a constitution update</div><div class="mc-body">Dec 18: Anthropic says that starting with its next Opus model it will block pretraining research and has made training changes to slow how fast public models improve at LLM R&amp;D. Dec 21: it published two technical reports on alignment training and alignment evaluations (noting its evaluations are better at overt failures than subtle ones), and an updated constitution (v2) it describes as broadly similar to January’s v1. All first-party; no outside corroboration read.</div></div>
+<div class="mc-card"><div class="mc-eyebrow">Sand AI · repo created Dec 28, 2026 · Open-weight video · Source: github.com/SandAI-org/MAGI-2</div><div class="mc-title">MAGI-2 inference code: a 482B-parameter audio-video model</div><div class="mc-body">The README (read) describes MAGI-2 as a 482B-parameter model (about 27B active per token) that generates video and sound together from text, an image or references, at 540p or 720p. It needs eight GPUs with about 240 GB each. 428 stars, 24 forks. The LICENSE is the custom “MAGI Model Community License v1.0” (GitHub shows NOASSERTION) with commercial-use, distribution and training restrictions, so it is open-weight rather than open source. The Hugging Face weights page was unreachable, so the weights are unverified here.</div></div>
+    </div>
+  </div>
+</div>
+</section>
+
+<section id="the-buzz" data-type="section">
+<div class="panel panel-mc">
+  <div class="panel-header">
+    <div class="ph-left">
+      <span class="section-label">BZ</span>
+      <span class="section-title">💬 The Buzz</span>
+    </div>
+    <div class="ph-dots"><span class="dot active">The Buzz</span></div>
+  </div>
+  <div class="panel-inner">
+    <div class="section-header">
+      <span class="section-icon">💬</span>
+      <div class="section-title">The Buzz</div>
+      <div class="section-sub">Read: GitHub Search API metadata (snapshot Dec 29, ~06:00 UTC) and the a16z.news RSS (valid RSS with a browser User-Agent; 20 items, newest Dec 18). Unread (blocked): AI News, Hacker News, Import AI, Reddit, Latent Space, Speedrun, TLDR.</div>
+    </div>
+    <div class="multi-cards">
+<div class="mc-card"><div class="mc-eyebrow">Dec 28 · Observation · Source: GitHub Search API</div><div class="mc-title">A day-old “image resizer” with 1,043 stars and zero forks</div><div class="mc-body">Lavenderbytreat/Lossless-Scaling-Desktop was created at 16:09 UTC on Dec 28 and shows 1,043 stars, 0 forks, no license and no language. Stars with no forks on a repo hours old, using the name of a known paid app, match the lure pattern flagged in earlier issues. We did not open its downloads; do not run anything from it.</div></div>
+<div class="mc-card"><div class="mc-eyebrow">Dec 28 · Observation · Source: GitHub Search API</div><div class="mc-title">One account, several new “security utilities”, ~310–325 stars each</div><div class="mc-body">Within minutes of 16:00–16:20 UTC on Dec 28, the account kathaleenprahm published Local-grammar-guard (312 stars), Disk-sentinel-cli (312) and Sentinel-edr-lite (325), all with no language shown and MIT licenses. Two of them have identical star counts. Another account, elsyegvirre, shows the same style (“Clipboard-crypto-guard”, “Priv-esc-auditor”). Near-identical counts and launch timing look automated; we read no code. We kept all of them off the Hot Repos list.</div></div>
+<div class="mc-card"><div class="mc-eyebrow">a16z · Dec 18, 2026 · Investor analysis · Source: a16z.news feed</div><div class="mc-title">Nothing new from a16z since Dec 18</div><div class="mc-body">The feed’s newest item is still “Charts of the Break: Fresh Data On Paid Consumer AI” (Dec 18); the feed has not changed since the last issue, so we selected no a16z article today. Those pieces are investor commentary, not primary data.</div></div>
+    </div>
+  </div>
+</div>
+</section>
+
+<section id="watch" data-type="section">
+<div class="panel panel-mc">
+  <div class="panel-header">
+    <div class="ph-left">
+      <span class="section-label">WT</span>
+      <span class="section-title">📺 Watch</span>
+    </div>
+    <div class="ph-dots"><span class="dot active">Watch</span></div>
+  </div>
+  <div class="panel-inner">
+    <div class="section-header">
+      <span class="section-icon">📺</span>
+      <div class="section-title">Watch</div>
+      <div class="section-sub">Unread this run: youtube.com RSS feeds are blocked from the cloud runner (proxy HTTP 403).</div>
+    </div>
+    <div class="multi-cards">
+<div class="mc-card"><div class="mc-eyebrow">Source unread · youtube.com/feeds/videos.xml</div><div class="mc-title">No Watch picks this issue</div><div class="mc-body">We list no videos we could not see. Check the channels in sources.md §6 directly.</div></div>
+    </div>
+  </div>
+</div>
+</section>
+
+<section id="wanted" data-type="section">
+<div class="wp-panel">
+  <div class="wp-poster">
+    <div class="wp-header">
+      <div class="wp-wanted">WANTED</div>
+      <div class="wp-subhead">Hidden gems of the week — lower visibility, genuine signal</div>
+    </div>
+    <div class="wp-charges">
+
+      <div class="wp-charge">
+        <div class="wp-charge-name">alesha-pro/Tundra</div>
+        <div class="wp-charge-crime">CHARGE: An LLM inference engine tuned for NVIDIA Ampere GPUs (RTX 3090 / A6000 / A100) on Linux and Windows, loading GGUF weights, with a web chat, an OpenAI-compatible API, tensor parallelism over 1, 2 or 4 cards, and offload of experts to RAM or NVMe. README read: it quotes 420–455 tok/s on one RTX 3090 for a 30B mixture-of-experts model. 329 stars, 37 forks, C++, MIT, created Dec 26.<br><br>APPLICABILITY: Home-lab owners with older NVIDIA cards who want faster local models.</div>
+        <div class="wp-charge-reward">REWARD: MIT, prebuilt packages, a benchmark methodology doc. All tok/s figures are the author’s and we ran nothing. It states it is built on Niko1221/Strata, so it is a downstream fork rather than a from-scratch engine.</div>
+        <a class="wp-link" href="https://github.com/alesha-pro/Tundra" target="_blank">github.com/alesha-pro/Tundra</a>
+      </div>
+
+      <div class="wp-charge">
+        <div class="wp-charge-name">ashhart/HKV</div>
+        <div class="wp-charge-crime">CHARGE: HorizonKV, a KV-cache offloading and quantization layer for frozen models that keeps active GPU memory flat as context grows. README read: it quotes 16.16 MiB active GPU KV at 16K tokens versus 4,387.50 MiB stock (271.5×) on DeepSeek-Coder-V2-Lite-4bit, and ships a technical report with proofs. 786 stars, 79 forks, Python, MIT, created Dec 26.<br><br>APPLICABILITY: Inference engineers working on long-context memory on Apple Silicon or HIP/CUDA.</div>
+        <div class="wp-charge-reward">REWARD: MIT, CI badge, and a technical report you can check. The README is very long and dense, the numbers are the author’s, and nothing was reproduced. Hybrid-cls-v2, featured in the Dec 28 issue, builds on it.</div>
+        <a class="wp-link" href="https://github.com/ashhart/HKV" target="_blank">github.com/ashhart/HKV</a>
+      </div>
+
+    </div>
+  </div>
+</div>
+</section>
+
+<section id="outro" data-type="section">
+<div class="panel">
+  <div class="panel-outro">
+    <div class="outro-inner">
+      <div class="outro-logo">The Next New Thing</div>
+      <div class="outro-tagline">Daily AI digest · December 29, 2026</div>
+      <div class="outro-date">2026-12-29</div>
+      <div class="outro-note">REDUCED ISSUE — most sources were unreachable from the cloud runner again today (proxy HTTP 403): Hugging Face (models, spaces, papers), arXiv, the GitHub Trending RSS mirror, OpenAI, Hacker News, Import AI, AI News, Latent Space, YouTube and the other lab feeds. Reachable and read: GitHub Search API metadata (Dec 29 ~06:00 UTC snapshot), README files via raw.githubusercontent.com for the repos featured, the Anthropic newsroom and its post pages, the claude-code CHANGELOG (still 2.1.358) and the a16z.news feed (nothing newer than Dec 18). Hot Repos is six, not ten: the rest of the new-repo chart was repeats from earlier issues, star-inflated lures or spam bursts. Six of six featured repos are under a week old with 11–19% fork ratios except PacketTriage (~2%), so treat star counts as unverified. Wanted has two entries, not three. Star counts are Search snapshots; the live-stars Worker refreshes them. All repo claims are from READMEs and metadata; no code was run and no benchmark reproduced.</div>
+    </div>
+  </div>
+</div>
+</section>
+
+</body>
+</html>
